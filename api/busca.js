@@ -66,9 +66,10 @@ export default async function handler(req, res) {
 
     const textQuery = cidade ? `${nicho} em ${cidade}` : nicho;
 
-    // Pagina até 3 páginas (~60 negócios). Cada página = 1 requisição (SKU).
+    // Pagina até 3 páginas do Google (~60 negócios) por "página" do app.
+    // Se vier body.pageToken, continua de onde parou (próxima página do app).
     const places = [];
-    let pageToken = null;
+    let pageToken = (body.pageToken || "").trim() || null;
     for (let page = 0; page < 3; page++) {
       const reqBody = { textQuery, languageCode: "pt-BR", regionCode: "BR", pageSize: 20 };
       if (pageToken) reqBody.pageToken = pageToken;
@@ -129,7 +130,8 @@ export default async function handler(req, res) {
       prospects = prospects.filter(p => !p.site);
     }
 
-    return res.status(200).json({ prospects, total: prospects.length });
+    // pageToken aqui é o token da PRÓXIMA leva (se o Google ainda tiver mais).
+    return res.status(200).json({ prospects, total: prospects.length, nextPageToken: pageToken || null });
   } catch (err) {
     return res.status(502).json({ error: "Falha ao buscar no Google Places", detail: String(err) });
   }

@@ -49,7 +49,7 @@ function setView(view) {
   $$(".nav__item").forEach(b => b.classList.toggle("is-active", b.dataset.view === view));
   $$(".view").forEach(v => v.classList.toggle("is-active", v.id === `view-${view}`));
   if (view === "painel") renderDashboard();
-  if (view === "busca") renderProspects();
+  if (view === "busca") { renderProspects(); renderPagination(); }
   if (view === "crm") renderBoard();
 }
 
@@ -236,12 +236,40 @@ const SEARCH_STEPS = [
   "Separando quem precisa de você…"
 ];
 
+/* Uma "leva" da busca (até ~60 negócios). pageToken continua de onde parou.
+   Devolve { prospects, nextToken, usouDemo }. */
+async function fetchSearch(params, pageToken) {
+  try {
+    const res = await fetch(SEARCH_API.endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        nicho: params.nicho,
+        cidade: params.cidade,
+        filtro: params.filtro,
+        fontes: params.fontes,
+        pageToken: pageToken || undefined
+      })
+    });
+    if (!res.ok) throw new Error("backend respondeu " + res.status);
+    const data = await res.json();
+    const prospects = (data.prospects || []).map(p => ({ ...p, nicho: params.nicho }));
+    return { prospects, nextToken: data.nextPageToken || null, usouDemo: false };
+  } catch (err) {
+    // sem back-end/chave (ex.: rodando local) → modo demonstração
+    console.warn("Busca real indisponível, usando demonstração:", err);
+    let results = MOCK_PROSPECTS.filter(p => params.fontes.includes(p.fonte));
+    if (params.filtro === "sem-site") results = results.filter(p => !p.site);
+    else if (params.filtro === "precisa") results = results.filter(p => !p.site || p.siteScore < 70);
+    const prospects = results.map(p => ({ ...p, nicho: params.nicho, cidade: params.cidade || p.cidade }));
+    return { prospects, nextToken: null, usouDemo: true };
+  }
+}
+
 async function runSearch(params) {
   $("#searchHint").hidden = true;
-  const box = $("#searching");
-  box.hidden = false;
-  const btn = $("#searchBtn");
-  btn.disabled = true;
+  const box = $("#searching"); box.hidden = false;
+  const btn = $("#searchBtn"); if (btn) btn.disabled = true;
 
   // animação das etapas enquanto a busca acontece
   let i = 0;
@@ -251,49 +279,71 @@ async function runSearch(params) {
     $("#searchingText").textContent = SEARCH_STEPS[i];
   }, 650);
 
-  let prospects = [];
-  let usouDemo = false;
-
-  try {
-    // busca REAL: nosso back-end consulta o Google Places (chave fica no servidor)
-    const res = await fetch(SEARCH_API.endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        nicho: params.nicho,
-        cidade: params.cidade,
-        filtro: params.filtro,
-        fontes: params.fontes,
-        abrangencia: params.abrangencia
-      })
-    });
-    if (!res.ok) throw new Error("backend respondeu " + res.status);
-    const data = await res.json();
-    prospects = (data.prospects || []).map(p => ({ ...p, nicho: params.nicho }));
-  } catch (err) {
-    // sem back-end/chave (ex.: rodando local) → modo demonstração com os exemplos
-    console.warn("Busca real indisponível, usando demonstração:", err);
-    usouDemo = true;
-    let results = MOCK_PROSPECTS.filter(p => params.fontes.includes(p.fonte));
-    if (params.filtro === "sem-site") results = results.filter(p => !p.site);
-    else if (params.filtro === "precisa") results = results.filter(p => !p.site || p.siteScore < 70);
-    prospects = results.map(p => ({ ...p, nicho: params.nicho, cidade: params.cidade || p.cidade }));
-  }
+  const { prospects, nextToken, usouDemo } = await fetchSearch(params, null);
 
   clearInterval(timer);
   box.hidden = true;
-  btn.disabled = false;
+  if (btn) btn.disabled = false;
 
+  // guarda as páginas pra navegar depois sem repetir a busca
+  App.searchCtx = { params, pages: [prospects], tokens: [nextToken], page: 0 };
   App.prospects = prospects;
   App.searched = true;
   updateCounts();
   const scope = params.cidade || "sua busca";
   toast(usouDemo
-    ? `Modo demonstração · ${App.prospects.length} negócios`
-    : `${App.prospects.length} negócios · ${scope}`);
-  // resultados aparecem logo abaixo do formulário (continua na tela de busca)
+    ? `Modo demonstração · ${prospects.length} negócios`
+    : `${prospects.length} negócios · ${scope}`);
   if (App.activeView !== "busca") setView("busca");
   renderProspects();
+  renderPagination();
+}
+
+/* Vai pra uma página já carregada, ou busca a próxima leva usando o token. */
+async function goToSearchPage(n) {
+  const ctx = App.searchCtx;
+  if (!ctx) return;
+  if (n < ctx.pages.length) {
+    ctx.page = n;
+    App.prospects = ctx.pages[n];
+    renderProspects(); renderPagination();
+    const main = document.querySelector(".main") || window;
+    main.scrollTo ? main.scrollTo({ top: 0, behavior: "smooth" }) : window.scrollTo(0, 0);
+    return;
+  }
+  const lastToken = ctx.tokens[ctx.tokens.length - 1];
+  if (!lastToken) return;
+  const box = $("#searching"); if (box) box.hidden = false;
+  $("#searchingText") && ($("#searchingText").textContent = "Buscando mais negócios…");
+  const { prospects, nextToken } = await fetchSearch(ctx.params, lastToken);
+  if (box) box.hidden = true;
+  ctx.pages.push(prospects);
+  ctx.tokens.push(nextToken);
+  ctx.page = ctx.pages.length - 1;
+  App.prospects = prospects;
+  renderProspects(); renderPagination();
+  const main = document.querySelector(".main") || window;
+  main.scrollTo ? main.scrollTo({ top: 0, behavior: "smooth" }) : window.scrollTo(0, 0);
+}
+
+/* Barra de páginas: números das levas carregadas + "Próxima" se houver mais. */
+function renderPagination() {
+  const el = $("#pagination");
+  if (!el) return;
+  const ctx = App.searchCtx;
+  const loaded = ctx ? ctx.pages.length : 0;
+  const hasNext = ctx ? !!ctx.tokens[loaded - 1] : false;
+  if (!ctx || loaded === 0 || (loaded === 1 && !hasNext)) {
+    el.hidden = true; el.innerHTML = ""; return;
+  }
+  el.hidden = false;
+  let html = "";
+  for (let i = 0; i < loaded; i++) {
+    html += `<button class="page-btn${i === ctx.page ? " is-active" : ""}" data-page="${i}" type="button">${i + 1}</button>`;
+  }
+  if (hasNext) html += `<button class="page-btn page-btn--next" data-page="${loaded}" type="button">Próxima →</button>`;
+  el.innerHTML = html;
+  $$("#pagination .page-btn").forEach(b => b.addEventListener("click", () => goToSearchPage(Number(b.dataset.page))));
 }
 
 /* ============ PROSPECTS ============ */

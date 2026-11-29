@@ -269,6 +269,18 @@ select.field__input { background-image: none; }
 .tpl-card__body h3 { color: var(--ink); font-size: 1.15rem; margin-bottom: .35rem; font-weight: 500; }
 .tpl-card__body p { color: var(--text-2); font-size: .92rem; line-height: 1.5; }
 .tpl-card__open { display: inline-block; margin-top: 1rem; color: var(--brand); font-weight: 600; font-size: .92rem; }
+
+/* ====== paginação da busca ====== */
+.pagination { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 24px; }
+.page-btn { min-width: 40px; height: 40px; padding: 0 14px; border-radius: 12px; border: 1.5px solid transparent;
+  cursor: pointer; font-weight: 600; font-size: 14px; color: var(--text-2);
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--surface) 85%, #fff), color-mix(in srgb, var(--surface) 90%, #000)) padding-box,
+    linear-gradient(145deg, var(--rim-hi), var(--rim-lo)) border-box;
+  box-shadow: -4px -4px 10px var(--nm-hi), 5px 5px 13px var(--nm-lo); transition: transform .15s, color .15s; }
+.page-btn:hover { color: var(--ink); transform: translateY(-1px); }
+.page-btn.is-active { background: var(--grad); color: #fff; box-shadow: 0 4px 16px rgba(99,102,241,.4); }
+.page-btn--next { color: var(--brand); }
 .drawer__close { background: var(--surface-2); color: var(--text-2); box-shadow: var(--raise-sm); }
 .drawer__close:hover { color: var(--ink); }
 .drawer__meta { color: var(--text-2); }
