@@ -21,3 +21,7 @@ node_modules/
 # Fontes da marca (PSD/PNG pesados) — ficam no Google Drive, fora do deploy.
 # Os SVGs usados no app estão em assets/img/.
 Logotipo/
+
+# App desktop (Electron): não versionar dependências nem builds pesados
+desktop/node_modules/
+desktop/dist/

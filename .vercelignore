@@ -1,0 +1,5 @@
+# O app desktop (Electron) não faz parte do site — fora do deploy da web.
+desktop/
+
+# Fontes da marca (pesadas) — também não vão pro deploy.
+Logotipo/

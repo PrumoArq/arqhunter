@@ -1,0 +1,30 @@
+{
+  "name": "skadi-desktop",
+  "productName": "skadi",
+  "version": "0.1.0",
+  "description": "skadi — prospecção inteligente (app desktop)",
+  "author": "Lucas Prini",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --mac"
+  },
+  "build": {
+    "appId": "com.skadi.app",
+    "productName": "skadi",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "preload.js", "src/**/*"],
+    "mac": {
+      "category": "public.app-category.business",
+      "target": ["dmg"],
+      "icon": "build/icon.png"
+    },
+    "dmg": { "title": "skadi" }
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  }
+}
