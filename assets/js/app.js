@@ -236,9 +236,27 @@ const SEARCH_STEPS = [
   "Separando quem precisa de você…"
 ];
 
-/* Uma "leva" da busca (até ~60 negócios). pageToken continua de onde parou.
-   Devolve { prospects, nextToken, usouDemo }. */
-async function fetchSearch(params, pageToken) {
+/* rola o conteúdo pro topo ao trocar de página */
+function scrollMainTop() {
+  const main = document.querySelector(".main");
+  if (main && main.scrollTo) main.scrollTo({ top: 0, behavior: "smooth" });
+  else window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* remove negócios já vistos (dedup entre zonas) e marca os novos */
+function dedupPage(list, seen) {
+  const out = [];
+  for (const p of list) {
+    if (p.id && seen.has(p.id)) continue;
+    if (p.id) seen.add(p.id);
+    out.push(p);
+  }
+  return out;
+}
+
+/* Uma "leva" da busca. `tiles` = zonas que faltam (null na 1ª busca).
+   Devolve { prospects, tiles (zonas restantes), usouDemo }. */
+async function fetchSearch(params, tiles) {
   try {
     const res = await fetch(SEARCH_API.endpoint, {
       method: "POST",
@@ -248,13 +266,13 @@ async function fetchSearch(params, pageToken) {
         cidade: params.cidade,
         filtro: params.filtro,
         fontes: params.fontes,
-        pageToken: pageToken || undefined
+        tiles: tiles || undefined
       })
     });
     if (!res.ok) throw new Error("backend respondeu " + res.status);
     const data = await res.json();
     const prospects = (data.prospects || []).map(p => ({ ...p, nicho: params.nicho }));
-    return { prospects, nextToken: data.nextPageToken || null, usouDemo: false };
+    return { prospects, tiles: Array.isArray(data.tiles) ? data.tiles : [], usouDemo: false };
   } catch (err) {
     // sem back-end/chave (ex.: rodando local) → modo demonstração
     console.warn("Busca real indisponível, usando demonstração:", err);
@@ -262,7 +280,7 @@ async function fetchSearch(params, pageToken) {
     if (params.filtro === "sem-site") results = results.filter(p => !p.site);
     else if (params.filtro === "precisa") results = results.filter(p => !p.site || p.siteScore < 70);
     const prospects = results.map(p => ({ ...p, nicho: params.nicho, cidade: params.cidade || p.cidade }));
-    return { prospects, nextToken: null, usouDemo: true };
+    return { prospects, tiles: [], usouDemo: true };
   }
 }
 
@@ -271,7 +289,6 @@ async function runSearch(params) {
   const box = $("#searching"); box.hidden = false;
   const btn = $("#searchBtn"); if (btn) btn.disabled = true;
 
-  // animação das etapas enquanto a busca acontece
   let i = 0;
   $("#searchingText").textContent = SEARCH_STEPS[0];
   const timer = setInterval(() => {
@@ -279,60 +296,76 @@ async function runSearch(params) {
     $("#searchingText").textContent = SEARCH_STEPS[i];
   }, 650);
 
-  const { prospects, nextToken, usouDemo } = await fetchSearch(params, null);
+  const seen = new Set();
+  const { prospects, tiles, usouDemo } = await fetchSearch(params, null);
+  const page0 = dedupPage(prospects, seen);
 
   clearInterval(timer);
   box.hidden = true;
   if (btn) btn.disabled = false;
 
-  // guarda as páginas pra navegar depois sem repetir a busca
-  App.searchCtx = { params, pages: [prospects], tokens: [nextToken], page: 0 };
-  App.prospects = prospects;
+  // guarda as páginas (levas) e as zonas restantes pra navegar sem repetir
+  App.searchCtx = { params, pages: [page0], tilesAfter: [tiles], page: 0, seen };
+  App.prospects = page0;
   App.searched = true;
   updateCounts();
   const scope = params.cidade || "sua busca";
   toast(usouDemo
-    ? `Modo demonstração · ${prospects.length} negócios`
-    : `${prospects.length} negócios · ${scope}`);
+    ? `Modo demonstração · ${page0.length} negócios`
+    : `${page0.length} negócios · ${scope}`);
   if (App.activeView !== "busca") setView("busca");
   renderProspects();
   renderPagination();
 }
 
-/* Vai pra uma página já carregada, ou busca a próxima leva usando o token. */
+/* Vai pra uma página carregada, ou busca a próxima ZONA (pula zonas vazias/repetidas). */
 async function goToSearchPage(n) {
   const ctx = App.searchCtx;
   if (!ctx) return;
   if (n < ctx.pages.length) {
     ctx.page = n;
     App.prospects = ctx.pages[n];
-    renderProspects(); renderPagination();
-    const main = document.querySelector(".main") || window;
-    main.scrollTo ? main.scrollTo({ top: 0, behavior: "smooth" }) : window.scrollTo(0, 0);
+    renderProspects(); renderPagination(); scrollMainTop();
     return;
   }
-  const lastToken = ctx.tokens[ctx.tokens.length - 1];
-  if (!lastToken) return;
+  let tiles = ctx.tilesAfter[ctx.tilesAfter.length - 1];
+  if (!tiles || !tiles.length) return;
+
   const box = $("#searching"); if (box) box.hidden = false;
-  $("#searchingText") && ($("#searchingText").textContent = "Buscando mais negócios…");
-  const { prospects, nextToken } = await fetchSearch(ctx.params, lastToken);
+  $("#searchingText") && ($("#searchingText").textContent = "Buscando mais zonas da cidade…");
+
+  // busca a próxima zona; se vier vazia ou só repetidos, pula pra próxima até achar algo
+  let page = [];
+  let rest = tiles;
+  for (let guard = 0; guard < 12 && rest && rest.length; guard++) {
+    const r = await fetchSearch(ctx.params, rest);
+    rest = r.tiles || [];
+    page = dedupPage(r.prospects, ctx.seen);
+    if (page.length) break;
+  }
+
   if (box) box.hidden = true;
-  ctx.pages.push(prospects);
-  ctx.tokens.push(nextToken);
+
+  if (!page.length) {
+    ctx.tilesAfter[ctx.tilesAfter.length - 1] = [];   // acabou
+    renderPagination();
+    toast("Acabaram os negócios novos nessa cidade.");
+    return;
+  }
+  ctx.pages.push(page);
+  ctx.tilesAfter.push(rest || []);
   ctx.page = ctx.pages.length - 1;
-  App.prospects = prospects;
-  renderProspects(); renderPagination();
-  const main = document.querySelector(".main") || window;
-  main.scrollTo ? main.scrollTo({ top: 0, behavior: "smooth" }) : window.scrollTo(0, 0);
+  App.prospects = page;
+  renderProspects(); renderPagination(); scrollMainTop();
 }
 
-/* Barra de páginas: números das levas carregadas + "Próxima" se houver mais. */
+/* Barra de páginas: números das zonas carregadas + "Próxima" se houver mais zonas. */
 function renderPagination() {
   const el = $("#pagination");
   if (!el) return;
   const ctx = App.searchCtx;
   const loaded = ctx ? ctx.pages.length : 0;
-  const hasNext = ctx ? !!ctx.tokens[loaded - 1] : false;
+  const hasNext = ctx ? ((ctx.tilesAfter[loaded - 1] || []).length > 0) : false;
   if (!ctx || loaded === 0 || (loaded === 1 && !hasNext)) {
     el.hidden = true; el.innerHTML = ""; return;
   }
