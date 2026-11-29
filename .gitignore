@@ -25,3 +25,6 @@ Logotipo/
 # App desktop (Electron): não versionar dependências nem builds pesados
 desktop/node_modules/
 desktop/dist/
+
+# Servidor MCP: dependências fora do git
+mcp/node_modules/

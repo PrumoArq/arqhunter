@@ -440,6 +440,28 @@ function buildClaudePrompt(p) {
   ].filter(Boolean).join("\n");
 }
 
+/* Prompt pra gerar o SITE no Claude Code (via conector MCP): reconstrói e publica. */
+function buildSitePrompt(p) {
+  const slug = (p.nome || "cliente").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 50) || "cliente";
+  const site = siteUrl(p);
+  const nota = notaStr(p);
+  return [
+    "Reconstrua o site do negócio abaixo seguindo a skill arqhunter-site-builder: 1 arquivo HTML (CSS e JS inline), rápido e mobile-first (PageSpeed 90+).",
+    site
+      ? `REAPROVEITE o site atual dele (${site}) — mesmo logo, mesmas cores, a copy e as fotos reais. Só mais bonito e rápido. NÃO invente do zero.`
+      : "Ele NÃO tem site: monte do zero com os dados abaixo + fotos do Google.",
+    "",
+    `Negócio: ${p.nome}`,
+    `Categoria: ${p.categoria}${p.cidade ? ` · ${p.cidade}` : ""}`,
+    p.telefone ? `Telefone/WhatsApp: ${p.telefone}${p.whatsapp ? ` (${p.whatsapp})` : ""}` : "",
+    nota ? `Avaliações: ${p.avaliacoes} (${nota}★ no Google)` : "",
+    p.refLink ? `Referência de estilo: ${p.refLink}` : "",
+    "",
+    `Ao terminar, PUBLIQUE com a tool \`save_preview\` do skadi (slug: "${slug}") e me devolva a URL.`
+  ].filter((x) => x !== null && x !== undefined).join("\n");
+}
+
 /* Exclui o lead do CRM (memória + Supabase). */
 async function crmDelete(id) {
   const sb = window.ARQHUNTER_SB;
@@ -523,6 +545,10 @@ function openDrawer(id) {
 
   const refHtml = `
     <div class="siteref">
+      <span class="field__label">Gerar o site novo</span>
+      <button class="btn btn--sm btn--claude btn--block" id="genSiteBtn" type="button">✦ Gerar site no Claude <small>sem API</small></button>
+      <p class="siteref__hint">Copia um prompt pronto. Cole no seu <b>Claude Code</b> (neste projeto, com o conector skadi ativo) — ele reconstrói o site, publica e te devolve a URL pra colar abaixo.</p>
+      <div class="siteref__div"></div>
       <span class="field__label">Referência pro site novo</span>
       <input class="field__input" id="refLink" placeholder="Cole um link de referência (site que você curtiu)…" value="${(p.refLink || "").replace(/"/g, "&quot;")}" />
       <div class="siteref__row">
@@ -697,6 +723,10 @@ function openDrawer(id) {
     try { await navigator.clipboard.writeText(buildClaudePrompt(p)); } catch (e) {}
     window.open("https://claude.ai/new", "_blank");
     toast("Prompt copiado — cola no Claude (sem gastar a chave). ✦");
+  });
+  $("#genSiteBtn")?.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(buildSitePrompt(p)); } catch (e) {}
+    toast("Prompt de geração copiado — cole no seu Claude Code (projeto skadi). ✦");
   });
   $("#ownerUseBtn")?.addEventListener("click", () => {
     p.nomeDono = ($("#ownerName").value || "").trim() || null;
