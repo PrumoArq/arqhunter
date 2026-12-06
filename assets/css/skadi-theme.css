@@ -14,6 +14,7 @@
   --border-2:  rgba(255,255,255,.08);
 
   --ink:    #eceef5;
+  --text:   #eceef5;   /* cor de texto base (o tema antigo deixava quase preto) */
   --text-2: #9aa0b2;
   --text-3: #646b7d;
 
@@ -51,6 +52,7 @@
   --border-2:  rgba(20,28,56,.09);
 
   --ink:    #191c27;
+  --text:   #191c27;
   --text-2: #565d70;
   --text-3: #8690a1;
 
