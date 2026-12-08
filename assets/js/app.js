@@ -564,24 +564,17 @@ function buildClaudePrompt(p) {
 
 /* Prompt pra gerar o SITE no Claude Code (via conector MCP): reconstrói e publica. */
 function buildSitePrompt(p) {
-  const slug = (p.nome || "cliente").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+  const slug = (p.nome || "cliente").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 50) || "cliente";
-  const site = siteUrl(p);
-  const nota = notaStr(p);
   return [
-    "Reconstrua o site do negócio abaixo seguindo a skill arqhunter-site-builder: 1 arquivo HTML (CSS e JS inline), rápido e mobile-first (PageSpeed 90+).",
-    site
-      ? `REAPROVEITE o site atual dele (${site}) — mesmo logo, mesmas cores, a copy e as fotos reais. Só mais bonito e rápido. NÃO invente do zero.`
-      : "Ele NÃO tem site: monte do zero com os dados abaixo + fotos do Google.",
-    "",
-    `Negócio: ${p.nome}`,
-    `Categoria: ${p.categoria}${p.cidade ? ` · ${p.cidade}` : ""}`,
-    p.telefone ? `Telefone/WhatsApp: ${p.telefone}${p.whatsapp ? ` (${p.whatsapp})` : ""}` : "",
-    nota ? `Avaliações: ${p.avaliacoes} (${nota}★ no Google)` : "",
-    p.refLink ? `Referência de estilo: ${p.refLink}` : "",
-    "",
-    `Ao terminar, PUBLIQUE com a tool \`save_preview\` do skadi (slug: "${slug}") e me devolva a URL.`
-  ].filter((x) => x !== null && x !== undefined).join("\n");
+    `Use o conector skadi. Gere o site do lead "${p.nome}" (lead_id: ${p.id}).`,
+    "1) Chame ver_lead com esse lead_id pra pegar os dados, a referência e o guia de geração.",
+    siteUrl(p)
+      ? `2) REAPROVEITE o site atual dele (${siteUrl(p)}): mesmo logo, cores, textos e fotos reais. Só mais bonito e rápido.`
+      : "2) Ele não tem site: monte do zero com os dados do lead.",
+    "3) Gere 1 arquivo HTML (CSS e JS inline), rápido e mobile-first (PageSpeed 90+).",
+    `4) Publique com publicar_site (lead_id: ${p.id}, slug: ${slug}) e me devolva a URL.`
+  ].join("\n");
 }
 
 /* Exclui o lead do CRM (memória + Supabase). */
@@ -669,7 +662,7 @@ function openDrawer(id, tab = "geral") {
     <div class="siteref">
       <span class="field__label">Gerar o site novo</span>
       <button class="btn btn--sm btn--claude btn--block" id="genSiteBtn" type="button">✦ Gerar site no Claude <small>sem API</small></button>
-      <p class="siteref__hint">Copia um prompt pronto. Cole no seu <b>Claude Code</b> (neste projeto, com o conector skadi ativo) — ele reconstrói o site, publica e te devolve a URL pra colar abaixo.</p>
+      <p class="siteref__hint">Copia um pedido pronto. Cole no seu <b>Claude</b> ou <b>Codex</b> com o conector skadi ligado: ele gera o site, publica e a prévia aparece sozinha aqui. <a href="#" class="mcp-open-link">Conectar Claude / Codex</a></p>
       <div class="siteref__div"></div>
       <span class="field__label">Referência pro site novo</span>
       <input class="field__input" id="refLink" placeholder="Cole um link de referência (site que você curtiu)…" value="${esc(p.refLink || "")}" />
@@ -1044,7 +1037,7 @@ function openDrawer(id, tab = "geral") {
   // gerar site no Claude
   $("#genSiteBtn")?.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(buildSitePrompt(p)); } catch (e) {}
-    toast("Prompt de geração copiado — cole no seu Claude Code (projeto skadi). ✦");
+    toast("Pedido copiado. Cole no seu Claude ou Codex com o conector skadi ligado. ✦");
   });
 
   // medir o site atual
