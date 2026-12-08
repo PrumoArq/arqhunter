@@ -7,6 +7,7 @@
 const App = {
   prospects: [],          // resultados da última busca
   crm: {},                // { prospectId: { stage, prospect } }
+  reqs: { bySlug: {}, at: 0 }, // ajustes pedidos pelos clientes (link de revisão), por site
   activeView: "busca",
   prospectFilter: "todos",
   prospectQuery: "",
@@ -42,6 +43,33 @@ function previewSlug(url) {
   return m ? m[1].toLowerCase() : null;
 }
 
+/* ajustes abertos que o cliente pediu pelo link de revisão (por site) */
+function openReqs(url) {
+  const slug = previewSlug(url);
+  return slug && App.reqs.bySlug[slug] ? App.reqs.bySlug[slug].open : 0;
+}
+async function reviewsLoad(force) {
+  const sb = window.ARQHUNTER_SB;
+  if (!sb) return;
+  if (!force && Date.now() - App.reqs.at < 30000) return;
+  App.reqs.at = Date.now();
+  try {
+    const { data: revs, error } = await sb.from("site_reviews").select("slug, token");
+    if (error) throw error;
+    const bySlug = {};
+    const slugOf = {};
+    (revs || []).forEach(r => { bySlug[r.slug] = { open: 0, token: r.token }; slugOf[r.token] = r.slug; });
+    if (revs && revs.length) {
+      const { data: reqs, error: e2 } = await sb.from("site_requests").select("token").eq("status", "aberto");
+      if (e2) throw e2;
+      (reqs || []).forEach(q => { const sl = slugOf[q.token]; if (sl) bySlug[sl].open++; });
+    }
+    App.reqs.bySlug = bySlug;
+    updateCounts();
+    if (App.activeView === "crm") renderBoard();
+  } catch (e) { console.warn("Ajustes do cliente:", e.message || e); }
+}
+
 function toast(msg) {
   const t = $("#toast");
   t.textContent = msg;
@@ -57,7 +85,7 @@ function setView(view) {
   $$(".view").forEach(v => v.classList.toggle("is-active", v.id === `view-${view}`));
   if (view === "painel") renderDashboard();
   if (view === "busca") { renderProspects(); renderPagination(); }
-  if (view === "crm") renderBoard();
+  if (view === "crm") { renderBoard(); reviewsLoad(); }
 }
 
 /* ============ PAINEL / DASHBOARD ============ */
@@ -662,6 +690,8 @@ function openDrawer(id, tab = "geral") {
         <a class="btn btn--sm btn--brand" href="${p.previewUrl}" target="_blank" rel="noopener">🔗 Abrir prévia</a>
         <button class="btn btn--sm btn--ghost" id="medirNovoBtn">⚡ Medir site novo</button>
       </div>
+      ${openReqs(p.previewUrl) ? `
+      <div class="req-note">💬 O cliente pediu <b>${openReqs(p.previewUrl)} ${openReqs(p.previewUrl) === 1 ? "ajuste" : "ajustes"}</b> no site. Abra o editor, aba <b>Pedidos</b>.</div>` : ""}
       ${previewSlug(p.previewUrl) ? `
       <a class="btn btn--sm btn--block editsite-btn" href="editor.html?slug=${previewSlug(p.previewUrl)}" target="_blank" rel="noopener">✏️ Editar site · mandar pro cliente revisar</a>` : ""}
       ${typeof p.previewScore === "number"
@@ -878,7 +908,7 @@ function openDrawer(id, tab = "geral") {
       <button class="lead-tab" data-tab="wa" type="button">WhatsApp</button>
       <button class="lead-tab" data-tab="call" type="button">Ligação</button>
       <button class="lead-tab" data-tab="diag" type="button">Diagnóstico</button>
-      <button class="lead-tab" data-tab="prev" type="button">Prévia</button>
+      <button class="lead-tab" data-tab="prev" type="button">Prévia${openReqs(p.previewUrl) ? ` <span class="tab-req">${openReqs(p.previewUrl)}</span>` : ""}</button>
     </div>
 
     <div class="lead-panel" data-panel="geral">${geralHtml}</div>
@@ -1220,6 +1250,7 @@ async function crmLoad() {
     updateCounts();
     renderBoard();
     if (App.activeView === "painel") renderDashboard();
+    reviewsLoad(true);
   } catch (e) { console.warn("CRM carregar:", e.message || e); }
 }
 
@@ -1251,22 +1282,38 @@ function renderBoard() {
     const contatados  = c.abordado + responderam;
     const paraHoje    = all.filter(isDueToday).length;
     const pct = (part, whole) => whole ? Math.round(part / whole * 100) + "%" : "—";
+    const ajustes = Object.values(App.reqs.bySlug).reduce((n, r) => n + r.open, 0);
     const cards = [
       { label: "Ativos",           num: ativos },
       { label: "Em contato",       num: emContato },
       { label: "Para hoje",        num: paraHoje, hot: paraHoje > 0 },
+      { label: "Ajustes do cliente", num: ajustes, hot: ajustes > 0, req: true },
       { label: "Ganhos",           num: c.fechado },
       { label: "Taxa de resposta", num: pct(responderam, contatados) },
       { label: "Descartados",      num: c.descartado }
     ];
     crmStats.innerHTML = cards.map(k => `
-      <div class="crm-stat${k.hot ? " crm-stat--hot" : ""}">
+      <div class="crm-stat${k.hot ? (k.req ? " crm-stat--req" : " crm-stat--hot") : ""}">
         <div class="crm-stat__label">${k.label}</div>
         <div class="crm-stat__num">${k.num}</div>
       </div>`).join("");
   }
 
+  // faixa com os sites que têm ajuste pedido pelo cliente (inclui prévias sem lead no CRM)
   const board = $("#board");
+  let strip = $("#crmReqs");
+  if (!strip) { strip = document.createElement("div"); strip.id = "crmReqs"; strip.className = "crm-reqs"; board.before(strip); }
+  const comAjuste = Object.entries(App.reqs.bySlug).filter(([, r]) => r.open > 0);
+  if (comAjuste.length) {
+    const nomeDo = slug => {
+      const e = all.find(x => previewSlug(x.prospect.previewUrl) === slug);
+      return e ? e.prospect.nome : slug.replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+    };
+    strip.hidden = false;
+    strip.innerHTML = `<span class="crm-reqs__t">💬 Clientes pediram ajustes</span>` + comAjuste.map(([slug, r]) =>
+      `<a class="crm-reqs__chip" href="editor.html?slug=${slug}" target="_blank" rel="noopener">${esc(nomeDo(slug))} <b>${r.open} ${r.open === 1 ? "ajuste" : "ajustes"}</b> →</a>`).join("");
+  } else { strip.hidden = true; strip.innerHTML = ""; }
+
   board.innerHTML = CRM_STAGES.map(stage => {
     // atrasados/hoje primeiro, depois pela nota
     const cards = all.filter(c => c.stage === stage.id)
@@ -1292,8 +1339,9 @@ function cardCrm(entry) {
   const score = leadScore(p), grade = leadGrade(score);
   const due = isDueToday(entry);
   const prox = p.proximoContato;
+  const ajustes = openReqs(p.previewUrl);
   return `
-  <div class="card" draggable="true" data-id="${p.id}">
+  <div class="card${ajustes ? " card--req" : ""}" draggable="true" data-id="${p.id}">
     <div class="card__top">
       <div class="card__name">${p.nome}</div>
       <span class="card__score card__score--${gradeClass(grade)}">${score}</span>
@@ -1302,6 +1350,7 @@ function cardCrm(entry) {
     <div class="card__meta">
       <span>${p.categoria}</span>
       ${prox ? `<span class="card__due${due ? " is-due" : ""}">${due ? (prox < isoDate(0) ? "Atrasado · " + fmtDia(prox) : "Hoje") : "📅 " + fmtDia(prox)}</span>` : ""}
+      ${ajustes ? `<span class="card__req">💬 ${ajustes} ${ajustes === 1 ? "ajuste" : "ajustes"}</span>` : ""}
     </div>
   </div>`;
 }
@@ -1354,6 +1403,9 @@ function setupDragDrop() {
 function updateCounts() {
   const npc = $("#navProspectsCount"); if (npc) npc.textContent = App.prospects.length;
   $("#navCrmCount").textContent = Object.values(App.crm).filter(e => e.stage !== "descartado").length;
+  const aj = Object.values(App.reqs.bySlug).reduce((n, r) => n + r.open, 0);
+  const nav = $("#navCrmCount");
+  if (nav) { nav.classList.toggle("nav__badge--req", aj > 0); nav.title = aj ? `${aj} ajuste(s) pedido(s) pelo cliente` : ""; }
 }
 
 /* ============ COMBOBOX (nicho e cidade) ============

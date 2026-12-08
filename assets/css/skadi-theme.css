@@ -716,3 +716,18 @@ h1, h2, h3, h4 { font-weight: 500; letter-spacing: -.015em; }
 /* ---------- editor de site: botão na ficha ---------- */
 .editsite-btn { margin-top: 10px; background: var(--grad); color: #fff !important; border: 0; text-align: center; }
 .editsite-btn:hover { filter: brightness(1.08); }
+
+/* ---------- ajustes pedidos pelo cliente (link de revisão) ---------- */
+.crm-stat--req { box-shadow: var(--raise-sm), inset 0 0 0 1px rgba(34,211,238,.45); }
+.crm-stat--req .crm-stat__num { color: var(--cyan); }
+.crm-reqs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; padding: 10px 12px; border-radius: 14px; background: var(--surface); box-shadow: var(--raise-sm), inset 0 0 0 1px rgba(34,211,238,.3); }
+.crm-reqs[hidden] { display: none; }
+.crm-reqs__t { font-size: 13px; font-weight: 700; color: var(--ink); margin-right: 4px; }
+.crm-reqs__chip { font-size: 12.5px; color: var(--text-2); text-decoration: none; padding: 6px 10px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--border-2); }
+.crm-reqs__chip b { color: var(--cyan); font-weight: 700; }
+.crm-reqs__chip:hover { border-color: var(--cyan); color: var(--ink); }
+.card--req { box-shadow: var(--raise-sm), inset 3px 0 0 var(--cyan); }
+.card__req { font-size: 11px; font-weight: 700; color: #04212a; background: var(--cyan); padding: 1px 7px; border-radius: 6px; }
+.tab-req { display: inline-grid; place-items: center; min-width: 17px; height: 17px; padding: 0 4px; margin-left: 3px; border-radius: 99px; background: var(--cyan); color: #04212a; font-size: 10.5px; font-weight: 800; vertical-align: 1px; }
+.req-note { margin-top: 10px; padding: 10px 12px; border-radius: 12px; font-size: 13px; line-height: 1.45; color: var(--ink); background: rgba(34,211,238,.1); border: 1px solid rgba(34,211,238,.35); }
+.nav__badge--req { background: var(--cyan) !important; color: #04212a !important; }

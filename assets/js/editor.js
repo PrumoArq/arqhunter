@@ -345,7 +345,9 @@
     b.onclick = () => {
       const m = S.src.querySelector('meta[name="arqhunter-criado"]'); if (!m) return;
       pushHistory(); m.setAttribute("content", today()); markDirty(); renderSel();
-      toast(S.canSave ? "Renovada. Clique em “Gravar no site” pra valer." : "Renovada (grave pra valer).");
+      // renovar já grava sozinho (antes dependia de clicar em "Gravar no site" e confundia)
+      if (S.canSave) { save().then(() => { if (!S.dirty) toast("Renovada e gravada ✓ O site volta pro ar em ~1 minuto.", 4500); }); }
+      else toast("Renovada aqui, mas sem permissão pra gravar: " + (S.saveBlock || ""));
     };
   }
 
