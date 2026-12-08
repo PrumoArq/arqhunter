@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Revisão do seu site</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/editor.css?v=sk25" />
+  <style>body.rv{background:#f4f5f9;color:#191c27;font-family:'Manrope',system-ui,sans-serif}</style>
+</head>
+<body class="rv">
+  <header class="rv-top">
+    <div class="rv-top__t">
+      <b>Revisão do seu site</b>
+      <span id="rvRound">Clique em “Pedir ajuste” e depois no ponto do site que quer mudar</span>
+    </div>
+    <div class="rv-modes" role="group">
+      <button class="rv-mode" data-mode="browse">Navegar</button>
+      <button class="rv-mode is-on" data-mode="mark">＋ Pedir ajuste</button>
+    </div>
+    <button class="rv-listbtn" id="rvToggle">Pedidos <span id="rvCount">0</span></button>
+  </header>
+
+  <main class="rv-main" id="rvMain">
+    <section class="rv-stage">
+      <iframe id="rvFrame" title="Seu site"></iframe>
+      <div class="rv-tip" id="rvTip">👆 Clique no texto, foto ou parte do site que você quer mudar</div>
+    </section>
+    <aside class="rv-side" id="rvSide">
+      <h3>Seus pedidos</h3>
+      <p class="rv-sub">Cada clique vira um pedido numerado. A gente recebe tudo e ajusta o site.</p>
+      <div id="rvList"></div>
+    </aside>
+  </main>
+
+  <div class="rv-pop" id="rvPop" hidden>
+    <h4>Pedido <span id="rvPopN"></span></h4>
+    <small id="rvPopTarget"></small>
+    <textarea id="rvNote" placeholder="O que você quer mudar aqui? Ex.: trocar essa foto pela da fachada nova; mudar o texto para…"></textarea>
+    <div class="rv-pop__row">
+      <label class="rv-btn rv-btn--ghost" for="rvFile">📎 Anexar foto</label>
+      <input type="file" id="rvFile" accept="image/*" hidden />
+      <span class="rv-pop__file" id="rvFileName"></span>
+    </div>
+    <div class="rv-pop__row">
+      <button class="rv-btn rv-btn--ghost" id="rvCancel">Cancelar</button>
+      <button class="rv-btn rv-btn--main" id="rvSend" style="margin-left:auto">Enviar pedido</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/config.js?v=sk25"></script>
+  <script src="assets/js/revisao.js?v=sk25"></script>
+</body>
+</html>

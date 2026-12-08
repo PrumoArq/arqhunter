@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editor de site · skadi</title>
+  <meta name="robots" content="noindex" />
+  <script>(function(){try{var t=localStorage.getItem('skadi-theme')||'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=sk25" />
+  <link rel="stylesheet" href="assets/css/skadi-theme.css?v=sk25" />
+  <link rel="stylesheet" href="assets/css/editor.css?v=sk25" />
+</head>
+<body class="ed">
+  <header class="ed-top">
+    <a class="ed-back" href="/" title="Voltar pro skadi">←</a>
+    <div class="ed-title">
+      <b id="edSlug">site</b>
+      <span id="edStatus" class="ed-status">Carregando…</span>
+    </div>
+    <div class="ed-devices" role="group" aria-label="Tamanho da tela">
+      <button class="ed-dev is-on" data-dev="desk" title="Computador">🖥</button>
+      <button class="ed-dev" data-dev="tab" title="Tablet">▭</button>
+      <button class="ed-dev" data-dev="cel" title="Celular">📱</button>
+    </div>
+    <div class="ed-actions">
+      <button class="btn btn--sm btn--ghost" id="edUndo" title="Desfazer (Ctrl+Z)" disabled>↶ Desfazer</button>
+      <button class="btn btn--sm btn--ghost" id="edCompare" title="Ver o site como estava antes das edições">Comparar</button>
+      <a class="btn btn--sm btn--ghost" id="edOpen" target="_blank" rel="noopener">Abrir site ↗</a>
+      <button class="btn btn--sm btn--brand" id="edSave" disabled>Gravar no site</button>
+    </div>
+  </header>
+
+  <main class="ed-main">
+    <section class="ed-stage">
+      <div class="ed-compare-tag" id="edCompareTag" hidden>Original (antes das edições)</div>
+      <div class="ed-frame-wrap" id="edWrap">
+        <iframe id="edFrame" title="Site em edição"></iframe>
+      </div>
+    </section>
+
+    <aside class="ed-side">
+      <nav class="ed-tabs" role="tablist">
+        <button class="ed-tab is-on" data-tab="edit">Editar</button>
+        <button class="ed-tab" data-tab="style">Estilo</button>
+        <button class="ed-tab" data-tab="req">Pedidos <span class="ed-badge" id="edReqCount" hidden></span></button>
+      </nav>
+
+      <div class="ed-pane" data-pane="edit">
+        <div class="ed-modes" role="group">
+          <button class="ed-mode is-on" data-mode="select">✎ Editar</button>
+          <button class="ed-mode" data-mode="browse">☝ Navegar</button>
+        </div>
+        <div id="edSel"></div>
+      </div>
+
+      <div class="ed-pane" data-pane="style" hidden>
+        <h4 class="ed-h">Cores do site</h4>
+        <p class="ed-hint">Mudar uma cor aqui muda em todos os lugares onde ela é usada.</p>
+        <div id="edColors"></div>
+        <h4 class="ed-h">Fontes</h4>
+        <div id="edFonts"></div>
+      </div>
+
+      <div class="ed-pane" data-pane="req" hidden>
+        <div id="edReq"></div>
+      </div>
+    </aside>
+  </main>
+
+  <input type="file" id="edFile" accept="image/*" hidden />
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/config.js?v=sk25"></script>
+  <script src="assets/js/editor.js?v=sk25"></script>
+</body>
+</html>

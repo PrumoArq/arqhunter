@@ -36,6 +36,12 @@ const hasScore = (p) => typeof p.siteScore === "number";   // site já medido (P
 const notaStr  = (p) => (typeof p.notaGoogle === "number") ? p.notaGoogle.toFixed(1) : null;
 const siteUrl  = (p) => p.site ? (/^https?:\/\//.test(p.site) ? p.site : "https://" + p.site) : null;
 
+/* slug da prévia (arqhunter.vercel.app/p/<slug>/) — pro editor de site */
+function previewSlug(url) {
+  const m = String(url || "").match(/\/p\/([a-z0-9][a-z0-9-]{0,80})\/?(?:index\.html)?(?:[?#].*)?$/i);
+  return m ? m[1].toLowerCase() : null;
+}
+
 function toast(msg) {
   const t = $("#toast");
   t.textContent = msg;
@@ -656,6 +662,8 @@ function openDrawer(id, tab = "geral") {
         <a class="btn btn--sm btn--brand" href="${p.previewUrl}" target="_blank" rel="noopener">🔗 Abrir prévia</a>
         <button class="btn btn--sm btn--ghost" id="medirNovoBtn">⚡ Medir site novo</button>
       </div>
+      ${previewSlug(p.previewUrl) ? `
+      <a class="btn btn--sm btn--block editsite-btn" href="editor.html?slug=${previewSlug(p.previewUrl)}" target="_blank" rel="noopener">✏️ Editar site · mandar pro cliente revisar</a>` : ""}
       ${typeof p.previewScore === "number"
         ? `<p class="siteref__hint">✅ Site novo: <b style="color:var(--good)">${p.previewScore}/100</b>${hasScore(p) ? ` &nbsp;·&nbsp; hoje <b>${p.siteScore}</b> → depois <b style="color:var(--good)">${p.previewScore}</b>` : ""}</p>`
         : `<p class="siteref__hint">Clique em “Medir site novo” pra preencher o “depois” real.</p>`}

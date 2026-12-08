@@ -712,3 +712,7 @@ h1, h2, h3, h4 { font-weight: 500; letter-spacing: -.015em; }
 /* rótulos da barra de etapas: mais legíveis e sem encavalar */
 .stepper__dot span { font-size: 9px; letter-spacing: -.01em; }
 .stepper__dot.is-current span { font-size: 9.5px; }
+
+/* ---------- editor de site: botão na ficha ---------- */
+.editsite-btn { margin-top: 10px; background: var(--grad); color: #fff !important; border: 0; text-align: center; }
+.editsite-btn:hover { filter: brightness(1.08); }
