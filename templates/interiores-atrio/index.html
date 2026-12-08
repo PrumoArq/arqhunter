@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Átrio Interiores — Projetos de interiores e arquitetura | São Paulo</title>
+<meta name="description" content="Projetos de interiores residenciais e comerciais que unem beleza e função. 320+ projetos entregues, nota 4,9. Agende uma consultoria gratuita.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=70" imagesrcset="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=640&q=70 640w, https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=70 1000w, https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1500&q=70 1500w" imagesizes="(max-width:900px) 100vw, 55vw">
+<style>
+:root{
+  --bg:#f7f2eb;--bg-2:#efe7dc;--paper:#fffdf9;--ink:#1c1a18;--muted:#6f675e;--line:#d9cfc2;
+  --brand:#a47b52;--brand-2:#8a6440;--sand:#e6cfa8;--dark:#1d1b19;--dark-2:#2a2724;
+  --head:"Bebas Neue",Impact,"Arial Narrow",sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --wrap:1240px;--pad:clamp(20px,4.5vw,48px);--sec:clamp(72px,10vw,128px)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1;letter-spacing:.01em;text-transform:uppercase}
+h1{font-size:clamp(3.2rem,7.4vw,5.6rem)}
+h2{font-size:clamp(2.4rem,5vw,3.6rem)}
+h3{font-size:clamp(1.5rem,2.2vw,1.9rem)}
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);margin-bottom:1.1rem}
+.eyebrow::before{content:"";width:14px;height:1px;background:currentColor;box-shadow:0 -4px 0 currentColor}
+.lead{color:var(--muted);max-width:34rem}
+
+/* botões com marcas de canto (assinatura do template) */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:1rem 1.5rem;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;transition:background .25s,color .25s,transform .25s}
+.btn::before,.btn::after{content:"";position:absolute;width:6px;height:6px;background:var(--ink);transition:transform .25s}
+.btn::before{left:-3px;top:-3px}.btn::after{right:-3px;bottom:-3px}
+.btn--brand{background:var(--brand);color:#fff}
+.btn--brand:hover{background:var(--brand-2)}
+.btn--sand{background:var(--sand);color:var(--ink)}
+.btn--sand:hover{background:#dcc092}
+.btn--dark{background:var(--ink);color:#fff}
+.btn--dark::before,.btn--dark::after{background:var(--sand)}
+.btn:hover::before{transform:translate(-2px,-2px)}.btn:hover::after{transform:translate(2px,2px)}
+
+/* régua (divisor) */
+.ruler{height:26px;background:
+  repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 64px) bottom/100% 100% no-repeat,
+  repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 16px) bottom/100% 45% no-repeat;
+  border-bottom:1px solid var(--line)}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:50;background:rgba(247,242,235,.86);backdrop-filter:saturate(1.2) blur(12px);-webkit-backdrop-filter:saturate(1.2) blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.is-scrolled{border-color:var(--line)}
+.nav__in{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:.6rem;font-family:var(--head);font-size:1.6rem;letter-spacing:.04em}
+.logo__mark{width:30px;height:30px;display:grid;place-items:center;background:var(--ink);color:var(--sand)}
+.nav__links{display:flex;gap:2.2rem;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.nav__links a{position:relative;padding:.3rem 0}
+.nav__links a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--brand);transition:right .3s}
+.nav__links a:hover::after{right:0}
+.nav__burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.nav__burger span{display:block;width:24px;height:2px;background:var(--ink);margin:5px auto;transition:.3s}
+
+/* HERO */
+.hero{padding:clamp(40px,7vw,90px) 0 clamp(56px,8vw,100px)}
+.hero__grid{display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1{margin-bottom:1.4rem}
+.hero__cta{display:flex;flex-wrap:wrap;gap:1.1rem;margin:2.2rem 0 2.6rem}
+.proof{display:flex;align-items:center;gap:1rem;padding-top:1.6rem;border-top:1px solid var(--line)}
+.avatars{display:flex}
+.avatars span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:600;color:#fff;border:2px solid var(--bg);margin-left:-10px}
+.avatars span:first-child{margin-left:0}
+.proof b{font-family:var(--head);font-size:1.8rem;font-weight:400;line-height:1;display:block}
+.proof small{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hero__media{position:relative}
+.hero__img{aspect-ratio:4/4.3;object-fit:cover;width:100%}
+.hero__badge{position:absolute;left:clamp(-28px,-2vw,-12px);bottom:clamp(20px,4vw,44px);background:var(--paper);padding:1rem 1.2rem;box-shadow:0 18px 40px rgba(28,26,24,.14);display:flex;gap:.9rem;align-items:center}
+.hero__badge b{font-family:var(--head);font-size:2.2rem;font-weight:400;line-height:1}
+.stars{color:#c9932e;letter-spacing:2px;font-size:.85rem}
+.hero__badge small{display:block;font-size:.72rem;color:var(--muted)}
+
+/* SOBRE */
+.about{padding:var(--sec) 0;background:var(--paper)}
+.about__grid{display:grid;grid-template-columns:2.1fr 1fr;gap:clamp(20px,3vw,32px)}
+.about__img{width:100%;height:100%;min-height:340px;object-fit:cover}
+.stats{display:grid;gap:clamp(14px,2vw,20px)}
+.stat{padding:1.4rem 1.4rem 1.2rem;border:1px solid var(--line);background:var(--bg);display:flex;justify-content:space-between;align-items:flex-end;gap:1rem}
+.stat--dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stat__lbl{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.4rem}
+.stat--dark .stat__lbl{color:#bfb3a4}
+.stat b{font-family:var(--head);font-size:clamp(2.6rem,4vw,3.4rem);font-weight:400;line-height:1;display:block}
+.stat p{font-size:.82rem;color:var(--muted)}
+.stat--dark p{color:#cfc5b8}
+.stat svg{width:42px;height:42px;flex:none;color:var(--brand)}
+.about__txt{display:grid;grid-template-columns:2.1fr 1fr;gap:clamp(20px,3vw,32px);margin-top:clamp(28px,4vw,44px)}
+.about__txt p{color:var(--muted)}
+
+/* SERVIÇOS */
+.services{padding:var(--sec) 0}
+.center{text-align:center}
+.center .lead{margin:1rem auto 0}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,22px);margin-top:clamp(36px,5vw,56px)}
+.svc__card{position:relative;min-height:clamp(320px,34vw,430px);overflow:hidden;color:#fff;padding:clamp(20px,2.6vw,30px);display:flex;flex-direction:column;isolation:isolate}
+.svc__card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.svc__card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,16,14,.86) 0%,rgba(18,16,14,.35) 52%,rgba(18,16,14,.2) 100%)}
+.svc__card:hover img{transform:scale(1.06)}
+.svc__top{display:flex;justify-content:space-between;gap:1rem}
+.svc__card p{font-size:.88rem;color:rgba(255,255,255,.78);max-width:26rem;margin-top:.5rem}
+.svc__n{font-family:var(--head);font-size:clamp(3.4rem,6vw,5rem);line-height:.85;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.7)}
+
+/* PORTFÓLIO */
+.works{padding:var(--sec) 0;background:var(--bg-2)}
+.works__grid{display:grid;grid-template-columns:1fr 2.2fr;gap:clamp(28px,5vw,72px);align-items:start}
+.works__side{position:sticky;top:110px}
+.works__side .btn{margin-top:2rem}
+.work + .work{margin-top:clamp(36px,5vw,56px)}
+.work__img{overflow:hidden}
+.work__img img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.work:hover .work__img img{transform:scale(1.04)}
+.work__cap{display:grid;grid-template-columns:1.2fr 2fr auto;gap:1rem;align-items:center;padding-top:1rem;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase}
+.work__cap b{font-family:var(--head);font-size:1.25rem;font-weight:400;letter-spacing:.03em}
+.work__cap span{color:var(--muted)}
+.work__cap em{font-style:normal;color:var(--brand)}
+
+/* DEPOIMENTOS */
+.testi{padding:var(--sec) 0}
+.testi__track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2*22px)/3);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:clamp(36px,5vw,56px);padding-bottom:8px;scrollbar-width:none}
+.testi__track::-webkit-scrollbar{display:none}
+.tcard{scroll-snap-align:start;background:var(--paper);padding:clamp(22px,2.6vw,30px);display:flex;flex-direction:column;gap:1.4rem;border:1px solid var(--line)}
+.tcard q{font-family:var(--head);font-size:1.25rem;line-height:1.25;letter-spacing:.02em;text-transform:uppercase;quotes:"“" "”"}
+.tcard__foot{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;margin-top:auto}
+.tcard__foot b{font-family:var(--head);font-size:1.15rem;font-weight:400;display:block}
+.tcard__foot small{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
+.tcard__foot img{width:104px;height:78px;object-fit:cover}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:22px}
+.dots button{width:8px;height:8px;border-radius:50%;border:0;background:var(--line);cursor:pointer;padding:0;transition:background .3s,width .3s}
+.dots button.is-on{background:var(--brand);width:22px;border-radius:6px}
+
+/* PROCESSO */
+.process{padding:var(--sec) 0;background:var(--paper)}
+.process__head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap}
+.process__head h2{max-width:44rem}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,30px);margin-top:clamp(40px,5vw,64px);align-items:start}
+.step{position:relative;background:var(--bg);border:1px solid var(--line);padding:clamp(22px,2.4vw,30px);min-height:240px;display:flex;flex-direction:column}
+.step:nth-child(2){margin-top:clamp(0px,5vw,64px)}
+.step:nth-child(3){margin-top:clamp(0px,10vw,128px)}
+.step::before,.step::after{content:"";position:absolute;width:7px;height:7px;background:var(--brand)}
+.step::before{left:-4px;top:-4px}.step::after{right:-4px;bottom:-4px}
+.step__n{font-family:var(--head);font-size:4.2rem;line-height:.9;color:transparent;-webkit-text-stroke:1px var(--brand)}
+.step__of{position:absolute;right:20px;top:18px;font-size:.7rem;color:var(--muted);letter-spacing:.1em}
+.step h3{margin:auto 0 .5rem;padding-top:2.4rem}
+.step p{font-size:.88rem;color:var(--muted)}
+
+/* MARCAS */
+.brands{border-block:1px solid var(--line);overflow:hidden;padding:26px 0;background:var(--paper)}
+.marquee{display:flex;gap:4.5rem;width:max-content;animation:mq 32s linear infinite}
+.brands:hover .marquee{animation-play-state:paused}
+.marquee span{display:flex;align-items:center;gap:.6rem;font-family:var(--head);font-size:1.5rem;letter-spacing:.06em;color:#9b9186;white-space:nowrap}
+.marquee span i{width:10px;height:10px;background:var(--sand);transform:rotate(45deg)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ORÇAMENTO */
+.quote{position:relative;padding:var(--sec) 0;color:#fff;isolation:isolate}
+.quote>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.quote::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,18,16,.88),rgba(20,18,16,.55))}
+.quote__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.quote .eyebrow{color:var(--sand)}
+.quote p{color:rgba(255,255,255,.8);margin-top:1.2rem;max-width:30rem}
+.contacts{display:grid;gap:.9rem;margin-top:2rem;font-size:.95rem}
+.contacts a,.contacts span{display:flex;gap:.8rem;align-items:center}
+.contacts svg{width:20px;height:20px;color:var(--sand);flex:none}
+.form{background:var(--paper);color:var(--ink);padding:clamp(24px,3vw,38px);display:grid;gap:1rem}
+.form h3{font-size:1.9rem}
+.form label{display:grid;gap:.4rem;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.form input,.form select,.form textarea{font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:.85rem .9rem;border-radius:0;width:100%;text-transform:none;letter-spacing:0}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--brand);outline-offset:-1px}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form .btn{width:100%;border:0;cursor:pointer;font-family:var(--body)}
+
+/* RODAPÉ */
+.footer{background:var(--dark);color:#d9d1c6;padding-top:clamp(56px,8vw,96px);overflow:hidden}
+.footer__grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(32px,5vw,72px)}
+.footer__img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.footer__lbl{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#8f857a;margin-bottom:1.2rem;display:block}
+.footer__links{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 2rem;font-family:var(--head);font-size:1.2rem;letter-spacing:.04em;color:#fff}
+.footer__links a:hover{color:var(--sand)}
+.footer__info{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2.4rem;padding-top:1.6rem;border-top:1px solid #3a3632}
+.footer__info b{font-family:var(--head);font-size:1.25rem;font-weight:400;color:#fff;letter-spacing:.04em}
+.giant{font-family:var(--head);font-size:clamp(5rem,23vw,21rem);line-height:.78;color:transparent;-webkit-text-stroke:1px #5a534b;text-align:center;margin-top:clamp(36px,5vw,64px);letter-spacing:.02em;user-select:none}
+.footer__bar{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.4rem 0 1.8rem;font-size:.75rem;color:#8f857a;border-top:1px solid #3a3632;position:relative;margin-top:-2px}
+.social{display:flex;gap:1rem}
+.social a:hover{color:#fff}
+
+/* WhatsApp flutuante */
+.wa{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 28px rgba(0,0,0,.25);transition:transform .25s}
+.wa:hover{transform:scale(1.07)}
+.wa svg{width:30px;height:30px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+
+@media (max-width:960px){
+  .nav__links,.nav .btn{display:none}
+  .nav__burger{display:block}
+  .nav.open .nav__links{display:flex;position:absolute;top:74px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:.5rem var(--pad) 1.2rem}
+  .nav.open .nav__links a{padding:1rem 0;border-bottom:1px solid var(--line)}
+  .nav.open .nav__burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav.open .nav__burger span:nth-child(2){opacity:0}
+  .nav.open .nav__burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .hero__grid,.works__grid,.quote__grid,.footer__grid{grid-template-columns:1fr}
+  .hero__badge{left:12px}
+  .about__grid,.about__txt{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .works__side{position:static}
+  .testi__track{grid-auto-columns:78%}
+  .steps{grid-template-columns:1fr}
+  .step:nth-child(2),.step:nth-child(3){margin-top:0}
+}
+@media (max-width:640px){
+  .svc{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+  .work__cap{grid-template-columns:1fr auto}
+  .work__cap span{display:none}
+  .testi__track{grid-auto-columns:88%}
+  .form .row,.footer__info,.footer__links{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none;transition:none}
+  .marquee{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a href="#topo" class="logo" aria-label="Átrio Interiores — início"><span class="logo__mark">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 2 9v13h7v-7h6v7h7V9z"/></svg></span>Átrio</a>
+    <nav class="nav__links" aria-label="Menu">
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#processo">Como funciona</a>
+      <a href="#orcamento">Contato</a>
+    </nav>
+    <a class="btn btn--sand" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20falar%20sobre%20um%20projeto%20de%20interiores." target="_blank" rel="noopener">Fale conosco</a>
+    <button class="nav__burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="topo">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div>
+      <span class="eyebrow rv">Projetos de interiores</span>
+      <h1 class="rv d1">Transformamos espaços.<br>Inspiramos vidas.</h1>
+      <p class="lead rv d2">Design bonito é o que melhora o seu dia a dia. Da casa aconchegante ao escritório que impressiona, a gente projeta cada detalhe pensando em como você vive.</p>
+      <div class="hero__cta rv d3">
+        <a class="btn btn--brand" href="#servicos">Nossos serviços</a>
+        <a class="btn btn--sand" href="#orcamento">Agendar consultoria</a>
+      </div>
+      <div class="proof rv d3">
+        <div class="avatars" aria-hidden="true">
+          <span style="background:#a47b52">MC</span><span style="background:#6f675e">RS</span><span style="background:#2a2724">AL</span><span style="background:#c9932e">JP</span>
+        </div>
+        <div><b>320+</b><small>projetos entregues</small></div>
+      </div>
+    </div>
+    <div class="hero__media rv d2">
+      <img class="hero__img" src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=70"
+        srcset="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=640&q=70 640w, https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=70 1000w, https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1500&q=70 1500w"
+        sizes="(max-width:900px) 100vw, 55vw" width="1000" height="1075" alt="Sala de estar com sofá cinza, poltronas de couro e luz natural" fetchpriority="high">
+      <div class="hero__badge">
+        <b>4,9</b>
+        <div><span class="stars" aria-label="5 estrelas">★★★★★</span><small>128 avaliações no Google</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ruler" aria-hidden="true"></div>
+
+<!-- SOBRE -->
+<section class="about" id="sobre">
+  <div class="wrap">
+    <div class="about__grid">
+      <img class="about__img rv" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1300&q=70" width="1300" height="860" loading="lazy" alt="Sala integrada com painel de madeira e cozinha ao fundo">
+      <div class="stats">
+        <div class="stat rv d1"><div><span class="stat__lbl">Projetos</span><b data-count="320">320+</b><p>ambientes projetados</p></div>
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="6" y="10" width="36" height="28"/><path d="M6 30l10-9 9 8 6-5 11 9M30 18h.01"/></svg></div>
+        <div class="stat stat--dark rv d2"><div><span class="stat__lbl">Obras entregues</span><b data-count="180">180+</b><p>no prazo combinado</p></div>
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 40V20l16-12 16 12v20H8zM19 40V28h10v12"/></svg></div>
+        <div class="stat rv d3"><div><span class="stat__lbl">Avaliação</span><b>4,9</b><p>de 5,0 no Google</p></div>
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M24 7l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/></svg></div>
+      </div>
+    </div>
+    <div class="about__txt">
+      <div class="rv"><span class="eyebrow">Sobre nós</span><h2>Arquitetura, obra e decoração<br>no mesmo time</h2></div>
+      <p class="rv d1">Somos um estúdio de interiores que cuida do projeto à entrega das chaves. Você fala com uma equipe só, do primeiro desenho à última almofada, sem dor de cabeça com fornecedor.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="services" id="servicos">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow rv">Nossos serviços</span>
+      <h2 class="rv d1">O que fazemos</h2>
+    </div>
+    <div class="svc">
+      <article class="svc__card rv">
+        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=65" width="900" height="640" loading="lazy" alt="Sala residencial com sofá de couro e quadros">
+        <div class="svc__top"><div><h3>Interiores residenciais</h3><p>Casas e apartamentos com a sua cara: layout, marcenaria, iluminação e decoração.</p></div><span class="svc__n">01</span></div>
+      </article>
+      <article class="svc__card rv d1">
+        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=65" width="900" height="640" loading="lazy" alt="Escritório claro com poltronas e luminária">
+        <div class="svc__top"><div><h3>Interiores comerciais</h3><p>Lojas, clínicas e restaurantes que encantam o cliente e trabalham a favor da equipe.</p></div><span class="svc__n">02</span></div>
+      </article>
+      <article class="svc__card rv">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=65" width="900" height="640" loading="lazy" alt="Casa moderna iluminada à noite">
+        <div class="svc__top"><div><h3>Projeto arquitetônico</h3><p>Da planta à aprovação na prefeitura, com fachada e áreas externas pensadas junto.</p></div><span class="svc__n">03</span></div>
+      </article>
+      <article class="svc__card rv d1">
+        <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=900&q=65" width="900" height="640" loading="lazy" alt="Sala de jantar com cadeiras verdes e luminária">
+        <div class="svc__top"><div><h3>Consultoria de decoração</h3><p>Para quem quer renovar sem obra: escolha de móveis, cores, tecidos e objetos.</p></div><span class="svc__n">04</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETOS -->
+<section class="works" id="projetos">
+  <div class="wrap works__grid">
+    <div class="works__side">
+      <span class="eyebrow rv">Projetos</span>
+      <h2 class="rv d1">Espaços pensados<br>pra viver melhor</h2>
+      <p class="lead rv d2" style="margin-top:1rem">Alguns trabalhos recentes. Cada um começou com uma conversa sobre a rotina de quem mora ali.</p>
+      <a class="btn btn--sand rv d3" href="#orcamento">Quero um projeto assim</a>
+    </div>
+    <div>
+      <article class="work rv">
+        <div class="work__img"><img src="https://images.unsplash.com/photo-1618219908412-a29a1bb7b86e?auto=format&fit=crop&w=1300&q=70" width="1300" height="812" loading="lazy" alt="Hall com aparador de palhinha, espelho redondo e plantas"></div>
+        <div class="work__cap"><b>Apartamento Jardins</b><span>Residencial · Marcenaria · Decoração</span><em>2026</em></div>
+      </article>
+      <article class="work rv">
+        <div class="work__img"><img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1300&q=70" width="1300" height="812" loading="lazy" alt="Quarto claro com portas de vidro para o jardim"></div>
+        <div class="work__cap"><b>Casa Alto da Boa Vista</b><span>Residencial · Arquitetura</span><em>2025</em></div>
+      </article>
+      <article class="work rv">
+        <div class="work__img"><img src="https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&fit=crop&w=1300&q=70" width="1300" height="812" loading="lazy" alt="Sala com luminárias de palha e tons terrosos"></div>
+        <div class="work__cap"><b>Living Vila Madalena</b><span>Decoração · Iluminação</span><em>2025</em></div>
+      </article>
+      <article class="work rv">
+        <div class="work__img"><img src="https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=1300&q=70" width="1300" height="812" loading="lazy" alt="Sala com escada vazada e vista para a piscina"></div>
+        <div class="work__cap"><b>Casa da Piscina</b><span>Arquitetura · Interiores</span><em>2024</em></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="ruler" aria-hidden="true"></div>
+
+<!-- DEPOIMENTOS -->
+<section class="testi">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow rv">Depoimentos</span>
+      <h2 class="rv d1">O que dizem<br>nossos clientes</h2>
+    </div>
+    <div class="testi__track" id="track">
+      <article class="tcard"><span class="stars">★★★★★</span><q>Redesenharam nossa sala e a cozinha. O espaço ficou muito mais aberto e acolhedor. Cada detalhe foi pensado.</q>
+        <div class="tcard__foot"><div><b>Mariana Costa</b><small>Apartamento · Moema</small></div><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=220&q=60" width="104" height="78" loading="lazy" alt="Sala projetada"></div></article>
+      <article class="tcard"><span class="stars">★★★★★</span><q>Cumpriram o prazo e o orçamento. A clínica ficou linda e os pacientes comentam toda semana.</q>
+        <div class="tcard__foot"><div><b>Dr. Rafael Souza</b><small>Clínica · Pinheiros</small></div><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=220&q=60" width="104" height="78" loading="lazy" alt="Recepção projetada"></div></article>
+      <article class="tcard"><span class="stars">★★★★★</span><q>Eu não sabia por onde começar. Eles traduziram o que eu queria e o quarto virou meu lugar preferido.</q>
+        <div class="tcard__foot"><div><b>Ana Lima</b><small>Casa · Alphaville</small></div><img src="https://images.unsplash.com/photo-1615874959474-d609969a20ed?auto=format&fit=crop&w=220&q=60" width="104" height="78" loading="lazy" alt="Quarto projetado"></div></article>
+      <article class="tcard"><span class="stars">★★★★★</span><q>Atendimento impecável do começo ao fim. Recomendo de olhos fechados pra quem vai reformar.</q>
+        <div class="tcard__foot"><div><b>João Pedro Alves</b><small>Cobertura · Itaim</small></div><img src="https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=220&q=60" width="104" height="78" loading="lazy" alt="Living projetado"></div></article>
+    </div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section class="process" id="processo">
+  <div class="wrap">
+    <div class="process__head">
+      <div><span class="eyebrow rv">Como funciona</span>
+        <h2 class="rv d1">Um processo simples, do primeiro contato à casa pronta</h2></div>
+      <a class="btn btn--sand rv d2" href="#orcamento">Começar agora</a>
+    </div>
+    <div class="steps">
+      <div class="step rv"><span class="step__n">01</span><span class="step__of">/03</span><h3>Agende uma conversa</h3><p>Conte o que você imagina. A primeira consultoria é gratuita e sem compromisso.</p></div>
+      <div class="step rv d1"><span class="step__n">02</span><span class="step__of">/03</span><h3>Receba o projeto</h3><p>Plantas, imagens 3D e lista de compras. Você aprova cada ambiente antes da obra.</p></div>
+      <div class="step rv d2"><span class="step__n">03</span><span class="step__of">/03</span><h3>A gente executa</h3><p>Acompanhamos obra e montagem até o último detalhe. Você só recebe as chaves.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARCAS -->
+<div class="brands" aria-label="Marcas parceiras">
+  <div class="marquee">
+    <span><i></i>Portobello</span><span><i></i>Deca</span><span><i></i>Tok&amp;Stok</span><span><i></i>Suvinil</span><span><i></i>Duratex</span><span><i></i>Lumini</span>
+    <span aria-hidden="true"><i></i>Portobello</span><span aria-hidden="true"><i></i>Deca</span><span aria-hidden="true"><i></i>Tok&amp;Stok</span><span aria-hidden="true"><i></i>Suvinil</span><span aria-hidden="true"><i></i>Duratex</span><span aria-hidden="true"><i></i>Lumini</span>
+  </div>
+</div>
+
+<!-- ORÇAMENTO -->
+<section class="quote" id="orcamento">
+  <img src="https://images.unsplash.com/photo-1616137466211-f939a420be84?auto=format&fit=crop&w=1600&q=60" width="1600" height="1000" loading="lazy" alt="">
+  <div class="wrap quote__grid">
+    <div>
+      <span class="eyebrow rv">Orçamento grátis</span>
+      <h2 class="rv d1">Vamos conversar sobre o seu espaço?</h2>
+      <p class="rv d2">Mande uma mensagem e a gente retorna em até 24 horas com uma proposta personalizada.</p>
+      <div class="contacts rv d3">
+        <a href="https://wa.me/5511999999999" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>(11) 99999-9999</a>
+        <a href="mailto:contato@atriointeriores.com.br"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="m22 6-10 7L2 6"/></svg>contato@atriointeriores.com.br</a>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Rua Oscar Freire, 1000 · São Paulo, SP</span>
+      </div>
+    </div>
+    <form class="form rv d2" id="form">
+      <h3>Agende sua consultoria</h3>
+      <div class="row">
+        <label>Nome<input name="nome" required autocomplete="name" placeholder="Seu nome"></label>
+        <label>WhatsApp<input name="tel" required inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000"></label>
+      </div>
+      <label>Tipo de projeto<select name="tipo"><option>Residencial</option><option>Comercial</option><option>Projeto arquitetônico</option><option>Consultoria de decoração</option></select></label>
+      <label>Conte um pouco<textarea name="msg" rows="3" placeholder="Ex.: apartamento de 80 m², quero integrar sala e cozinha"></textarea></label>
+      <button class="btn btn--dark" type="submit">Enviar pelo WhatsApp</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- RODAPÉ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <img class="footer__img" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=60" width="1000" height="625" loading="lazy" alt="Cozinha clara com bancada de mármore">
+      <div>
+        <span class="footer__lbl">Navegue</span>
+        <nav class="footer__links" aria-label="Rodapé">
+          <a href="#sobre">Sobre nós</a><a href="#projetos">Projetos</a>
+          <a href="#servicos">Serviços</a><a href="#processo">Como funciona</a>
+          <a href="#orcamento">Orçamento</a><a href="https://wa.me/5511999999999" target="_blank" rel="noopener">WhatsApp</a>
+        </nav>
+        <div class="footer__info">
+          <div><span class="footer__lbl">Seg a sex · 8h às 18h</span><b>(11) 99999-9999</b></div>
+          <div><span class="footer__lbl">Tem um projeto em mente?</span><b>contato@atriointeriores.com.br</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="giant" aria-hidden="true">ÁTRIO</div>
+    <div class="footer__bar">
+      <span>© 2026 Átrio Interiores · CNPJ 00.000.000/0001-00</span>
+      <div class="social"><a href="#" aria-label="Instagram">Instagram</a><a href="#" aria-label="Pinterest">Pinterest</a><a href="#" aria-label="LinkedIn">LinkedIn</a></div>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Vim%20pelo%20site." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.7 14.3c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.5-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>
+</a>
+
+<script>
+(function(){
+  // nav: borda ao rolar + menu do celular
+  var nav=document.getElementById('nav'),burger=document.getElementById('burger');
+  addEventListener('scroll',function(){nav.classList.toggle('is-scrolled',scrollY>10)},{passive:true});
+  burger.addEventListener('click',function(){var o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+  nav.querySelectorAll('.nav__links a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open')})});
+
+  // reveal no scroll
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('in')});
+
+  // contagem dos números
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    if(reduce)return;
+    var end=+el.dataset.count,done=false;
+    new IntersectionObserver(function(es,o){if(!es[0].isIntersecting||done)return;done=true;o.disconnect();
+      var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1400);el.textContent=Math.round(end*(1-Math.pow(1-k,3)))+'+';if(k<1)requestAnimationFrame(f)})(t0)}).observe(el);
+  });
+
+  // depoimentos: bolinhas
+  var track=document.getElementById('track'),dots=document.getElementById('dots'),cards=track.children;
+  for(var i=0;i<cards.length;i++){(function(i){var b=document.createElement('button');b.addEventListener('click',function(){track.scrollTo({left:cards[i].offsetLeft-track.offsetLeft,behavior:'smooth'})});dots.appendChild(b)})(i)}
+  function upd(){var x=track.scrollLeft,best=0,d=1e9;for(var i=0;i<cards.length;i++){var dd=Math.abs(cards[i].offsetLeft-track.offsetLeft-x);if(dd<d){d=dd;best=i}}
+    [].forEach.call(dots.children,function(b,j){b.classList.toggle('is-on',j===best)})}
+  track.addEventListener('scroll',upd,{passive:true});upd();
+
+  // formulário → WhatsApp
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();var f=e.target;
+    var txt='Olá! Sou '+f.nome.value+'. Quero um orçamento: '+f.tipo.value+'.'+(f.msg.value?' '+f.msg.value:'')+' Meu WhatsApp: '+f.tel.value;
+    window.open('https://wa.me/5511999999999?text='+encodeURIComponent(txt),'_blank','noopener');
+  });
+})();
+</script>
+</body>
+</html>
