@@ -35,6 +35,8 @@
     mode: "select",
     comparing: false,
     nextId: 1,
+    device: "desk",
+    scope: null,
     review: null,         // { token, round }
     requests: []
   };
@@ -80,17 +82,15 @@
     return r.text();
   }
 
-  const TEXT_SKIP = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE", "IFRAME", "svg", "SVG"]);
-  function annotate(doc) {
-    const body = doc.body;
+  const TEXT_SKIP = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE", "IFRAME", "LINK", "META"]);
+  // todo elemento visível do site ganha um data-sk (assim dá pra subir pro bloco/seção de cima)
+  function annotate(root) {
+    const body = root.body || root;
     if (!body) return;
     const walk = el => {
-      if (TEXT_SKIP.has(el.tagName) || el.closest("svg")) return;
-      const hasText = Array.from(el.childNodes).some(n => n.nodeType === 3 && n.textContent.trim());
-      const t = el.tagName;
-      if (hasText || t === "IMG" || t === "A" || t === "BUTTON") {
-        if (!el.hasAttribute("data-sk")) el.setAttribute("data-sk", String(S.nextId++));
-      }
+      if (TEXT_SKIP.has(el.tagName)) return;
+      if (!el.hasAttribute("data-sk")) el.setAttribute("data-sk", String(S.nextId++));
+      if (el.tagName.toLowerCase() === "svg") return; // não entra nos desenhos
       Array.from(el.children).forEach(walk);
     };
     Array.from(body.children).forEach(walk);
@@ -256,6 +256,279 @@
   /* ---------------- painel "Editar" ---------------- */
   const TAG_NAMES = { H1: "Título principal", H2: "Título", H3: "Subtítulo", H4: "Subtítulo", P: "Parágrafo", A: "Link / botão", BUTTON: "Botão", IMG: "Foto", LI: "Item de lista", SPAN: "Texto", BLOCKQUOTE: "Citação", FIGCAPTION: "Legenda", LABEL: "Rótulo", SMALL: "Texto pequeno", STRONG: "Destaque", EM: "Ênfase", DIV: "Texto", LEGEND: "Texto" };
 
+  /* ---------- ajustes de estilo por elemento (todas as telas / só celular / só computador) ----------
+     Ficam num <style id="skadi-edits"> no <head> do site, com o "modelo" em JSON no data-model.
+     Cada elemento ajustado ganha um data-ske="kxxxxx" (esse fica no site salvo). */
+  const SCOPES = { all: "Todas as telas", cel: "Só celular", desk: "Só computador" };
+  const MQ = { cel: "(max-width: 767px)", desk: "(min-width: 768px)" };
+  function editsStyle(doc, create) {
+    let st = doc.getElementById("skadi-edits");
+    if (!st && create) {
+      st = doc.createElement("style"); st.id = "skadi-edits"; st.setAttribute("data-model", "{}");
+      doc.head.appendChild(st);
+    }
+    return st;
+  }
+  function getModel() {
+    const st = editsStyle(S.src, false);
+    try { return st ? JSON.parse(st.getAttribute("data-model") || "{}") : {}; } catch (e) { return {}; }
+  }
+  function modelCss(m) {
+    const rule = (k, props) => {
+      const body = Object.entries(props || {}).map(([p, v]) => `${p}:${v} !important`).join(";");
+      return body ? `[data-ske="${k}"]{${body}}` : "";
+    };
+    const keys = Object.keys(m);
+    let css = keys.map(k => rule(k, m[k].all)).join("");
+    ["desk", "cel"].forEach(sc => {
+      const r = keys.map(k => rule(k, m[k][sc])).join("");
+      if (r) css += `@media ${MQ[sc]}{${r}}`;
+    });
+    return css;
+  }
+  function setModel(m) {
+    // limpa entradas vazias
+    Object.keys(m).forEach(k => {
+      Object.keys(m[k]).forEach(sc => { if (!Object.keys(m[k][sc] || {}).length) delete m[k][sc]; });
+      if (!Object.keys(m[k]).length) delete m[k];
+    });
+    const css = modelCss(m);
+    const st = editsStyle(S.src, true);
+    st.setAttribute("data-model", JSON.stringify(m));
+    st.textContent = css;
+    const d = fdoc();
+    if (d) { const lv = editsStyle(d, true); lv.setAttribute("data-model", JSON.stringify(m)); lv.textContent = css; }
+  }
+  function keyOf(id, create) {
+    const src = srcEl(id); if (!src) return null;
+    let k = src.getAttribute("data-ske");
+    if (!k && create) {
+      k = "k" + Math.random().toString(36).slice(2, 7);
+      src.setAttribute("data-ske", k);
+      const l = liveEl(id); l && l.setAttribute("data-ske", k);
+    }
+    return k;
+  }
+  function setProp(id, scope, prop, value) {
+    const k = keyOf(id, true);
+    const m = getModel();
+    m[k] = m[k] || {}; m[k][scope] = m[k][scope] || {};
+    if (value === null || value === "") delete m[k][scope][prop]; else m[k][scope][prop] = value;
+    setModel(m); markDirty();
+  }
+  function propOf(id, scope, prop) {
+    const k = keyOf(id, false); if (!k) return undefined;
+    const m = getModel(); return m[k] && m[k][scope] ? m[k][scope][prop] : undefined;
+  }
+  const rgbToHex = c => {
+    const m = String(c).match(/\d+(\.\d+)?/g); if (!m || m.length < 3) return "#000000";
+    if (m.length >= 4 && +m[3] === 0) return "#ffffff";
+    return "#" + m.slice(0, 3).map(n => (+n).toString(16).padStart(2, "0")).join("");
+  };
+  const px = v => Math.round(parseFloat(v) || 0);
+
+  function describeEl(el) {
+    if (!el) return "elemento";
+    if (el.tagName === "IMG") return "Foto" + (el.alt ? ": " + el.alt.slice(0, 30) : "");
+    const t = (el.textContent || "").replace(/\s+/g, " ").trim();
+    return t ? (t.length > 40 ? t.slice(0, 38) + "…" : t) : (el.tagName.toLowerCase() === "section" ? "Seção" : "Bloco");
+  }
+  function hiddenList() {
+    const m = getModel();
+    return Object.entries(m).filter(([, v]) => Object.values(v).some(sc => sc && sc.display === "none"))
+      .map(([k, v]) => ({ k, el: S.src.querySelector(`[data-ske="${k}"]`), scopes: Object.keys(v).filter(sc => v[sc] && v[sc].display === "none") }));
+  }
+  function hiddenHtml() {
+    const list = hiddenList().filter(h => h.el);
+    if (!list.length) return "";
+    return `<div class="ed-card"><label class="ed-lbl" style="margin-top:0">👁 Escondidos</label>
+      ${list.map(h => `<div class="ed-hidrow"><span>${esc(describeEl(h.el))} <small>(${h.scopes.map(sc => SCOPES[sc].toLowerCase()).join(", ")})</small></span>
+        <button class="ed-link" data-unhide="${h.k}">Mostrar</button></div>`).join("")}</div>`;
+  }
+  function wireHidden() {
+    $$("[data-unhide]").forEach(b => (b.onclick = () => {
+      pushHistory();
+      const m = getModel(), k = b.dataset.unhide;
+      Object.keys(m[k] || {}).forEach(sc => { if (m[k][sc]) delete m[k][sc].display; });
+      setModel(m); markDirty(); renderSel(); toast("Voltou a aparecer ✓");
+    }));
+  }
+
+  function sectionOf(el) {
+    let x = el;
+    while (x && x.parentElement && x.parentElement !== S.src.body && !/^(MAIN)$/.test(x.parentElement.tagName)) x = x.parentElement;
+    return x && x !== S.src.body ? x : null;
+  }
+  const isMovable = el => el && !/^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT|LINK|META)$/.test(el.tagName);
+  function sibling(el, dir) {
+    let x = dir < 0 ? el.previousElementSibling : el.nextElementSibling;
+    while (x && !isMovable(x)) x = dir < 0 ? x.previousElementSibling : x.nextElementSibling;
+    return x;
+  }
+  function moveSel(dir) {
+    const src = srcEl(S.selId); if (!src) return;
+    const sib = sibling(src, dir);
+    if (!sib) { toast(dir < 0 ? "Já é o primeiro aqui dentro." : "Já é o último aqui dentro."); return; }
+    pushHistory();
+    if (dir < 0) sib.before(src); else sib.after(src);
+    markDirty(); render(true); renderSel();
+    setTimeout(() => { const l = liveEl(S.selId); l && l.scrollIntoView({ block: "center", behavior: "smooth" }); }, 250);
+  }
+  function duplicateSel() {
+    const src = srcEl(S.selId); if (!src || src === S.src.body) return;
+    pushHistory();
+    const clone = src.cloneNode(true);
+    const m = getModel();
+    [clone, ...clone.querySelectorAll("*")].forEach(el => {
+      if (el.hasAttribute("data-sk")) el.setAttribute("data-sk", String(S.nextId++));
+      if (el.id) el.removeAttribute("id");               // não repetir âncoras
+      const k = el.getAttribute("data-ske");
+      if (k) { const nk = "k" + Math.random().toString(36).slice(2, 7); el.setAttribute("data-ske", nk); if (m[k]) m[nk] = JSON.parse(JSON.stringify(m[k])); }
+    });
+    src.after(clone);
+    setModel(m);
+    S.selId = clone.getAttribute("data-sk");
+    markDirty(); render(true); renderSel(); toast("Duplicado ✓ (a cópia ficou logo abaixo)");
+  }
+
+  function styleControls(src, live) {
+    const textual = isTextual(src), isImg = src.tagName === "IMG", block = !textual && !isImg;
+    const sc = S.scope;
+    const cs = live ? getComputedStyle(live) : null;
+    const val = (prop, fallback) => propOf(S.selId, sc, prop) ?? fallback;
+    const hidden = val("display") === "none";
+    let h = `<div class="ed-sect">Estilo deste elemento</div>
+      <div class="ed-scope" role="group">${Object.entries(SCOPES).map(([k, l]) => `<button class="ed-scope__b ${k === sc ? "is-on" : ""}" data-scope="${k}">${l}</button>`).join("")}</div>
+      ${sc !== "all" ? `<p class="ed-hint">Esses ajustes valem <b>${sc === "cel" ? "só no celular" : "só no computador"}</b>. ${sc === "cel" ? "Use o botão 📱 lá em cima pra ver como fica." : ""}</p>` : ""}`;
+    const range = (prop, label, min, max, cur) => `
+      <div class="ed-ctl"><label>${label}</label><input type="range" min="${min}" max="${max}" step="1" value="${cur}" data-prop="${prop}" data-unit="px" /><span class="ed-ctl__v">${cur}px</span>
+      <button class="ed-ctl__r" data-reset="${prop}" title="Voltar ao original">↺</button></div>`;
+    if (textual) {
+      h += range("font-size", "Tamanho do texto", 10, 120, px(val("font-size", cs && cs.fontSize)));
+      const al = val("text-align", cs && cs.textAlign);
+      h += `<div class="ed-ctl"><label>Alinhamento</label><div class="ed-seg">${[["left", "⟸"], ["center", "≡"], ["right", "⟹"]].map(([a, i]) => `<button class="${(al === a || (a === "left" && al === "start")) ? "is-on" : ""}" data-align="${a}" title="${a}">${i}</button>`).join("")}</div>
+        <button class="ed-ctl__r" data-reset="text-align" title="Voltar ao original">↺</button></div>`;
+      h += `<div class="ed-ctl"><label>Cor do texto</label><input type="color" value="${rgbToHex(val("color", cs && cs.color))}" data-color="color" /><button class="ed-ctl__r" data-reset="color" title="Voltar ao original">↺</button></div>`;
+    }
+    if (block) {
+      h += `<div class="ed-ctl"><label>Cor de fundo</label><input type="color" value="${rgbToHex(val("background-color", cs && cs.backgroundColor))}" data-color="background-color" /><button class="ed-ctl__r" data-reset="background-color" title="Voltar ao original">↺</button></div>`;
+      h += range("padding-top", "Espaço interno em cima", 0, 240, px(val("padding-top", cs && cs.paddingTop)));
+      h += range("padding-bottom", "Espaço interno embaixo", 0, 240, px(val("padding-bottom", cs && cs.paddingBottom)));
+    }
+    if (isImg) h += range("max-height", "Altura máxima", 60, 1000, px(val("max-height", cs && cs.height)));
+    h += range("margin-top", "Espaço acima", 0, 200, px(val("margin-top", cs && cs.marginTop)));
+    h += range("margin-bottom", "Espaço abaixo", 0, 200, px(val("margin-bottom", cs && cs.marginBottom)));
+    h += `<div class="ed-row">
+      <button class="btn btn--sm btn--ghost" id="edHide">${hidden ? "👁 Mostrar" : "🙈 Esconder"} ${sc === "all" ? "em todas as telas" : SCOPES[sc].toLowerCase().replace("só ", "no ")}</button>
+      ${keyOf(S.selId, false) ? `<button class="btn btn--sm btn--ghost" id="edClear" title="Tira todos os ajustes de estilo deste elemento">Limpar ajustes</button>` : ""}
+    </div>`;
+    return h;
+  }
+
+  function wireStyleControls() {
+    let snap = false;
+    const start = () => { if (!snap) { pushHistory(); snap = true; } };
+    $$(".ed-scope__b").forEach(b => (b.onclick = () => { S.scope = b.dataset.scope; renderSel(); }));
+    $$("#edSel input[type=range][data-prop]").forEach(r => {
+      const out = r.parentElement.querySelector(".ed-ctl__v");
+      r.oninput = () => {
+        start(); out.textContent = r.value + "px"; setProp(S.selId, S.scope, r.dataset.prop, r.value + "px");
+        if (r.dataset.prop === "max-height") setProp(S.selId, S.scope, "object-fit", "cover"); // não deforma a foto
+      };
+      r.onchange = () => { snap = false; };
+    });
+    $$("#edSel input[type=color][data-color]").forEach(c => {
+      c.oninput = () => { start(); setProp(S.selId, S.scope, c.dataset.color, c.value); };
+      c.onchange = () => { snap = false; };
+    });
+    $$("#edSel [data-align]").forEach(b => (b.onclick = () => { pushHistory(); setProp(S.selId, S.scope, "text-align", b.dataset.align); renderSel(); }));
+    $$("#edSel [data-reset]").forEach(b => (b.onclick = () => { pushHistory(); setProp(S.selId, S.scope, b.dataset.reset, null); renderSel(); }));
+    const hide = $("#edHide");
+    if (hide) hide.onclick = () => {
+      pushHistory();
+      const on = propOf(S.selId, S.scope, "display") === "none";
+      setProp(S.selId, S.scope, "display", on ? null : "none");
+      if (!on) { toast(`Escondido ${S.scope === "all" ? "em todas as telas" : SCOPES[S.scope].toLowerCase().replace("só ", "no ")}. Pra voltar: lista “Escondidos”.`); deselect(); }
+      else renderSel();
+    };
+    const clr = $("#edClear");
+    if (clr) clr.onclick = () => {
+      pushHistory();
+      const k = keyOf(S.selId, false), m = getModel(); delete m[k]; setModel(m); markDirty(); renderSel(); toast("Ajustes de estilo removidos.");
+    };
+  }
+
+  /* ---------- biblioteca de fotos ---------- */
+  function bgUrlOf(el) {
+    const st = el.getAttribute("style") || "";
+    const m = st.match(/url\((['"]?)([^'")]+)\1\)/);
+    return m ? m[2] : null;
+  }
+  async function libraryHtml() {
+    const cur = srcEl(S.selId);
+    const curUrl = cur && (cur.tagName === "IMG" ? cur.getAttribute("src") : bgUrlOf(cur));
+    const groups = [];
+    const cliente = (S.requests || []).filter(q => q.image_url).map(q => ({ url: q.image_url, label: `Pedido #${q.n}` }));
+    if (cliente.length) groups.push(["Fotos que o cliente mandou", cliente]);
+    let enviadas = [];
+    try {
+      const sess = sb && (await sb.auth.getSession()).data.session;
+      if (sess) {
+        const dir = `${sess.user.id}/sites/${slug}`;
+        const { data } = await sb.storage.from("referencias").list(dir, { limit: 60, sortBy: { column: "created_at", order: "desc" } });
+        enviadas = (data || []).filter(f => /\.(webp|jpe?g|png|avif)$/i.test(f.name))
+          .map(f => ({ url: sb.storage.from("referencias").getPublicUrl(`${dir}/${f.name}`).data.publicUrl, label: "enviada" }));
+      }
+    } catch (e) { /* sem lista */ }
+    if (enviadas.length) groups.push(["Já enviadas pra este site", enviadas]);
+    const doSite = [...new Set([
+      ...$$("img[src]", S.src).map(i => i.getAttribute("src")),
+      ...$$("[style*='url(']", S.src).map(bgUrlOf)
+    ].filter(u => u && !u.startsWith("data:") && !/\.svg($|\?)/i.test(u)))].map(u => ({ url: u, label: "do site" }));
+    if (doSite.length) groups.push(["Fotos que já estão no site", doSite]);
+    return `<div class="ed-lib">
+      <button class="btn btn--sm btn--brand btn--block" id="edUpload">⬆ Enviar foto do computador</button>
+      ${groups.map(([t, list]) => `<div class="ed-lib__t">${t}</div><div class="ed-lib__grid">${list.map(f =>
+        `<button class="ed-lib__it ${f.url === curUrl ? "is-cur" : ""}" data-url="${esc(f.url)}" title="${esc(f.label)}"><img src="${esc(absUrl(f.url))}" alt="" loading="lazy" /></button>`).join("")}</div>`).join("")}
+    </div>`;
+  }
+  async function openLibrary() {
+    const box = $("#edLibBox"); if (!box) return;
+    if (box.dataset.open === "1") { box.innerHTML = ""; box.dataset.open = ""; return; }
+    box.dataset.open = "1";
+    box.innerHTML = `<p class="ed-hint">Carregando fotos…</p>`;
+    box.innerHTML = await libraryHtml();
+    $("#edUpload").onclick = () => $("#edFile").click();
+    $$(".ed-lib__it", box).forEach(b => (b.onclick = () => applyImage(b.dataset.url)));
+  }
+  function imgSize(url) {
+    return new Promise(res => { const i = new Image(); i.onload = () => res({ w: i.naturalWidth, h: i.naturalHeight }); i.onerror = () => res(null); i.src = absUrl(url); });
+  }
+  async function applyImage(url, dims) {
+    const src = srcEl(S.selId); if (!src) return;
+    dims = dims || await imgSize(url);
+    pushHistory();
+    if (src.tagName === "IMG") {
+      src.setAttribute("src", url);
+      src.removeAttribute("srcset");
+      const pic = src.closest("picture");
+      if (pic) pic.querySelectorAll("source").forEach(s => s.remove());
+      // mantém a proporção certa pra não dar "pulo" de layout
+      if (dims && (src.hasAttribute("width") || src.hasAttribute("height"))) {
+        const ow = +src.getAttribute("width") || 0;
+        if (ow) src.setAttribute("height", String(Math.round(ow * dims.h / dims.w)));
+        else { src.setAttribute("width", String(dims.w)); src.setAttribute("height", String(dims.h)); }
+      }
+    } else {
+      const st = src.getAttribute("style") || "";
+      src.setAttribute("style", st.replace(/url\((['"]?)([^'")]+)\1\)/, `url('${url}')`));
+    }
+    markDirty();
+    render(true);
+    renderSel();
+    toast("Foto trocada ✓");
+  }
+
   function renderSel() {
     const box = $("#edSel");
     if (!S.selId) {
@@ -264,24 +537,29 @@
           <div class="ed-empty__ico">✎</div>
           <p><b>Clique em qualquer texto, foto ou botão do site.</b></p>
           <p class="ed-hint">Texto: digite direto na página (Enter termina). Foto: troque pelo botão aqui do lado. Use “Navegar” pra rolar e clicar no site normalmente.</p>
-        </div>${expiryHtml()}`;
-      wireExpiry();
+        </div>${expiryHtml()}${hiddenHtml()}`;
+      wireExpiry(); wireHidden();
       return;
     }
     const src = srcEl(S.selId);
     if (!src) { box.innerHTML = ""; return; }
+    const live = liveEl(S.selId);
     const tag = src.tagName;
-    const name = tag === "IMG" || isTextual(src) ? (TAG_NAMES[tag] || "Texto") : "Bloco / seção";
+    const textual = isTextual(src);
+    const name = tag === "IMG" || textual ? (TAG_NAMES[tag] || "Texto") : (/^(SECTION|HEADER|FOOTER|NAV)$/.test(tag) ? "Seção" : "Bloco");
     const link = src.closest("a[href]");
-    let html = `<div class="ed-card"><div class="ed-card__head"><span class="ed-chip">${name}</span><button class="ed-x" id="edDesel" title="Fechar">×</button></div>`;
+    const bg = tag !== "IMG" && bgUrlOf(src);
+    if (!S.scope) S.scope = S.device === "cel" ? "cel" : "all";
+    let html = `<div class="ed-card"><div class="ed-card__head"><span class="ed-chip">${name}</span><span class="ed-card__what">${esc(describeEl(src))}</span><button class="ed-x" id="edDesel" title="Fechar">×</button></div>`;
 
-    if (tag === "IMG") {
+    if (tag === "IMG" || bg) {
       html += `
-        <div class="ed-imgprev"><img src="${esc(absUrl(src.getAttribute("src")))}" alt="" /></div>
-        <button class="btn btn--sm btn--brand btn--block" id="edImgBtn">Trocar foto</button>
-        <label class="ed-lbl">Descrição da foto (Google e acessibilidade)</label>
-        <input class="field__input" id="edAlt" value="${esc(src.getAttribute("alt") || "")}" />`;
-    } else if (isTextual(src)) {
+        <div class="ed-imgprev"><img src="${esc(absUrl(tag === "IMG" ? src.getAttribute("src") : bg))}" alt="" /></div>
+        <button class="btn btn--sm btn--brand btn--block" id="edImgBtn">${tag === "IMG" ? "Trocar foto" : "Trocar imagem de fundo"}</button>
+        <div id="edLibBox"></div>
+        ${tag === "IMG" ? `<label class="ed-lbl">Descrição da foto (Google e acessibilidade)</label>
+        <input class="field__input" id="edAlt" value="${esc(src.getAttribute("alt") || "")}" />` : ""}`;
+    } else if (textual) {
       html += `<p class="ed-hint">Digite direto no site. <b>Enter</b> termina · <b>Shift+Enter</b> quebra linha.</p>`;
     }
     if (link) {
@@ -291,14 +569,23 @@
         <p class="ed-hint">WhatsApp: https://wa.me/55DDDNÚMERO · Telefone: tel:+55DDDNÚMERO</p>`;
     }
     html += `
-      <div class="ed-row">
+      <div class="ed-sect">Posição</div>
+      <div class="ed-row ed-row--tight">
+        <button class="btn btn--sm btn--ghost" id="edSection" title="Selecionar a seção inteira (faixa do site)">▣ Seção inteira</button>
         <button class="btn btn--sm btn--ghost" id="edParent" title="Selecionar o bloco em volta">⬑ Bloco de cima</button>
+      </div>
+      <div class="ed-row ed-row--tight">
+        <button class="btn btn--sm btn--ghost" id="edUp" title="Mover pra cima">↑ Subir</button>
+        <button class="btn btn--sm btn--ghost" id="edDown" title="Mover pra baixo">↓ Descer</button>
+        <button class="btn btn--sm btn--ghost" id="edDup" title="Duplicar">⧉ Duplicar</button>
         <button class="btn btn--sm btn--ghost ed-danger" id="edDel">Apagar</button>
-      </div></div>`;
+      </div>
+      ${styleControls(src, live)}
+    </div>`;
     box.innerHTML = html;
 
     $("#edDesel").onclick = deselect;
-    $("#edImgBtn") && ($("#edImgBtn").onclick = () => $("#edFile").click());
+    const ib = $("#edImgBtn"); if (ib) ib.onclick = openLibrary;
     const alt = $("#edAlt");
     if (alt) alt.onchange = () => { pushHistory(); src.setAttribute("alt", alt.value.trim()); const l = liveEl(S.selId); l && l.setAttribute("alt", alt.value.trim()); markDirty(); };
     const href = $("#edHref");
@@ -316,15 +603,18 @@
       S.selId = null; markDirty(); renderSel(); toast("Apagado. Ctrl+Z desfaz.");
     };
     $("#edParent").onclick = () => {
-      let p = src.parentElement;
-      while (p && p !== S.src.body && !p.hasAttribute("data-sk")) {
-        p.setAttribute("data-sk", String(S.nextId++));
-        const lp = liveEl(S.selId) && liveEl(S.selId).parentElement;
-        // o vivo precisa ganhar o mesmo id no mesmo nível
-        if (lp) lp.setAttribute("data-sk", p.getAttribute("data-sk"));
-      }
-      if (p && p !== S.src.body) select(p.getAttribute("data-sk"));
+      const p = src.parentElement;
+      if (p && p !== S.src.body && p.hasAttribute("data-sk")) select(p.getAttribute("data-sk"));
+      else toast("Já está no bloco mais de fora.");
     };
+    $("#edSection").onclick = () => {
+      const sec = sectionOf(src);
+      if (sec && sec.hasAttribute("data-sk")) { select(sec.getAttribute("data-sk")); const l = liveEl(S.selId); l && l.scrollIntoView({ block: "start", behavior: "smooth" }); }
+    };
+    $("#edUp").onclick = () => moveSel(-1);
+    $("#edDown").onclick = () => moveSel(1);
+    $("#edDup").onclick = duplicateSel;
+    wireStyleControls();
   }
 
   /* validade da prévia (meta arqhunter-criado: some depois de 7 dias) */
@@ -378,7 +668,6 @@
     const file = e.target.files && e.target.files[0];
     e.target.value = "";
     if (!file || !S.selId) return;
-    const src = srcEl(S.selId); if (!src || src.tagName !== "IMG") return;
     try {
       setStatus("Enviando foto…");
       const { blob, w, h } = await resizeToWebp(file);
@@ -393,21 +682,7 @@
         url = URL.createObjectURL(blob); // local, sem login: só pré-visualiza
         toast("Sem login: a foto aparece aqui, mas não dá pra gravar.");
       }
-      pushHistory();
-      src.setAttribute("src", url);
-      src.removeAttribute("srcset");
-      const pic = src.closest("picture");
-      if (pic) pic.querySelectorAll("source").forEach(s => s.remove());
-      // mantém a proporção certa pra não dar "pulo" de layout
-      if (src.hasAttribute("width") || src.hasAttribute("height")) {
-        const ow = +src.getAttribute("width") || 0;
-        if (ow) { src.setAttribute("height", String(Math.round(ow * h / w))); }
-        else { src.setAttribute("width", String(w)); src.setAttribute("height", String(h)); }
-      }
-      markDirty();
-      render(true);
-      setStatus(S.dirty ? "Edições não gravadas" : "", S.dirty ? "warn" : "");
-      toast("Foto trocada ✓");
+      await applyImage(url, { w, h });
     } catch (err) {
       setStatus("Falha ao enviar foto", "bad");
       toast("Não consegui enviar a foto: " + (err.message || err));
@@ -752,6 +1027,9 @@ Depois de aplicar, publique a prévia de novo (tool save_preview do skadi, ou co
   const DEV = { desk: "100%", tab: "820px", cel: "390px" };
   $$(".ed-dev").forEach(b => (b.onclick = () => {
     $$(".ed-dev").forEach(x => x.classList.toggle("is-on", x === b));
+    S.device = b.dataset.dev;
+    S.scope = S.device === "cel" ? "cel" : "all";   // no celular, os ajustes valem só pro celular
+    if (S.selId) setTimeout(renderSel, 300);
     $("#edWrap").style.width = DEV[b.dataset.dev];
     $("#edWrap").classList.toggle("is-device", b.dataset.dev !== "desk");
   }));
