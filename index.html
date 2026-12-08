@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=sk23" />
-  <link rel="stylesheet" href="assets/css/skadi-theme.css?v=sk23" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=sk24" />
+  <link rel="stylesheet" href="assets/css/skadi-theme.css?v=sk24" />
 </head>
 <body>
   <div class="layout">
@@ -129,6 +129,10 @@
           <button class="filter" data-filter="sem-site">Sem site</button>
           <button class="filter" data-filter="site-fraco">Só link (fraco)</button>
         </div>
+        <div class="sortseg" id="prospectSort" role="group" aria-label="Ordenar">
+          <button class="sortseg__btn is-active" data-sort="nota" type="button">Melhor nota</button>
+          <button class="sortseg__btn" data-sort="google" type="button">Ordem do Google</button>
+        </div>
         <input class="search-input" id="prospectSearch" placeholder="Filtrar por nome…" />
       </div>
       <div class="prospect-list" id="prospectList"></div>
@@ -235,10 +239,11 @@
 
   <!-- cliente do Supabase (chaves públicas) + autenticação -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="assets/js/config.js?v=sk23"></script>
-  <script src="assets/js/data.js?v=sk23"></script>
-  <script src="assets/js/app.js?v=sk23"></script>
-  <script src="assets/js/auth.js?v=sk23"></script>
+  <script src="assets/js/config.js?v=sk24"></script>
+  <script src="assets/js/data.js?v=sk24"></script>
+  <script src="assets/js/lead.js?v=sk24"></script>
+  <script src="assets/js/app.js?v=sk24"></script>
+  <script src="assets/js/auth.js?v=sk24"></script>
   <script>
     /* troca de tema (dark/light) + salva a preferência */
     (function(){

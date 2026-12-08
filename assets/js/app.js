@@ -10,6 +10,7 @@ const App = {
   activeView: "busca",
   prospectFilter: "todos",
   prospectQuery: "",
+  prospectSort: "nota",    // "nota" (ranking de oportunidade) ou "google" (ordem da busca)
   searched: false         // já rodou alguma busca? (pra mensagem de "vazio")
 };
 
@@ -390,6 +391,7 @@ function renderProspects() {
     if (App.prospectQuery && !p.nome.toLowerCase().includes(App.prospectQuery.toLowerCase())) return false;
     return true;
   });
+  if (App.prospectSort === "nota") items = [...items].sort((a, b) => leadScore(b) - leadScore(a));
 
   // dica inicial some depois da 1ª busca; toolbar só com resultados; "vazio" só pós-busca sem resultado
   const hint = $("#searchHint"); if (hint) hint.hidden = App.searched;
@@ -424,38 +426,36 @@ function renderProspects() {
 }
 
 function cardProspect(p) {
-  const inCrm = !!App.crm[p.id];
+  const entry = App.crm[p.id];
+  const inCrm = !!entry;
   const fraco = !p.site && !!p.siteFraco;   // só link (WhatsApp/Linktree) = oportunidade
-  // sem site / site fraco = oportunidade; com site = "a medir" até rodar o PageSpeed
   const siteTag = p.site
-    ? (hasScore(p) ? `<span class="tag tag--warn">Site ruim</span>` : `<span class="tag tag--src">Com site</span>`)
-    : (fraco ? `<span class="tag tag--warn">Site fraco</span>` : `<span class="tag tag--bad">Sem site</span>`);
-  const srcTag = `<span class="tag tag--src">${FONTES[p.fonte] || "Maps"}</span>`;
-  const crmTag = inCrm ? `<span class="tag tag--good">No CRM</span>` : "";
+    ? (hasScore(p) ? (p.siteScore < 70 ? `<span class="tag tag--warn">Site ${p.siteScore}/100</span>` : `<span class="tag tag--src">Site ${p.siteScore}/100</span>`) : `<span class="tag tag--src">Com site</span>`)
+    : (fraco ? `<span class="tag tag--warn">Só link</span>` : `<span class="tag tag--bad">Sem site</span>`);
+  const crmTag = !inCrm ? "" : (entry.stage === "descartado"
+    ? `<span class="tag tag--src">Descartado</span>`
+    : `<span class="tag tag--good">No CRM</span>`);
 
-  // bloco do score
-  const sc = p.site ? (hasScore(p) ? scoreClass(p.siteScore) : "na") : (fraco ? "warn" : "bad");
-  const scoreNum = (p.site && hasScore(p)) ? p.siteScore : "–";
-  const scoreLbl = p.site ? (hasScore(p) ? "site" : "a medir") : (fraco ? "só link" : "sem site");
-
+  const score = leadScore(p), grade = leadGrade(score);
+  const rank = App.prospectSort === "nota" ? leadRank(p) : null;
   const nota = notaStr(p);
   const avalTxt = nota ? `★ ${nota} · ${p.avaliacoes} aval.` : (p.avaliacoes ? `${p.avaliacoes} aval.` : "sem avaliações");
 
   return `
-  <article class="prospect" data-id="${p.id}">
+  <article class="prospect${inCrm && entry.stage === "descartado" ? " is-discarded" : ""}" data-id="${p.id}">
     <div class="prospect__main">
-      <div class="prospect__name">${p.nome} ${siteTag} ${srcTag} ${crmTag}</div>
+      <div class="prospect__name">${rank ? `<span class="rank">${rank.pos}º</span>` : ""}${p.nome} ${siteTag} ${crmTag}</div>
+      <div class="prospect__why"><span class="why-dot why-dot--${gradeClass(grade)}"></span>${leadMotivo(p)}</div>
       <div class="prospect__meta">
         <span>${p.categoria}</span>
         <span>${avalTxt}</span>
-        <span>${p.telefone || "sem telefone"}</span>
-        <span>${p.site || (fraco ? "só link (WhatsApp/Linktree)" : "sem site")}</span>
+        <span>${p.telefone ? `${p.telefone}${phoneKind(p) === "fixo" ? " (fixo)" : ""}` : "sem telefone"}</span>
       </div>
     </div>
     <div class="prospect__right">
-      <div class="score score--${sc}">
-        <div class="score__num">${scoreNum}</div>
-        <div class="score__label">${scoreLbl}</div>
+      <div class="score score--${gradeClass(grade)}" title="Nota de oportunidade: quanto maior, melhor o lead pra vender um site">
+        <div class="score__num">${score}</div>
+        <div class="score__label">nota ${grade}</div>
       </div>
     </div>
   </article>`;
@@ -519,6 +519,10 @@ function buildClaudePrompt(p) {
     p.nomeDono ? `Dono: ${p.nomeDono}` : "",
     p.anotacoes ? `Anotações: ${p.anotacoes}` : "",
     "",
+    `Nota de oportunidade: ${leadScore(p)} (${leadGrade(leadScore(p))}) — ${leadMotivo(p)}`,
+    `Gancho: ${leadHook(p)}`,
+    getSender() ? `Quem assina: ${getSender()}` : "",
+    "",
     "Ângulo: ofereça um diagnóstico rápido + uma prévia de um site novo (mais rápido e bonito), sem compromisso."
   ].filter(Boolean).join("\n");
 }
@@ -562,8 +566,17 @@ async function crmDelete(id) {
   } catch (e) { console.warn("CRM excluir:", e.message || e); }
 }
 
-/* ============ DRAWER (detalhe + abordagem) ============ */
-function openDrawer(id) {
+/* ============ DRAWER (ficha do lead) ============ */
+const esc = (t) => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+function addDaysIso(iso, n) {
+  const [y, m, d] = iso.split("-").map(Number);
+  const dt = new Date(y, m - 1, d + n);
+  return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+}
+const stageIndex = (st) => CRM_STAGES.findIndex(s => s.id === st);
+const STAGE_SHORT = { novo: "Novo", diagnostico: "Diagnóstico", abordado: "Abordado", conversa: "Conversa", followup: "Follow-up", fechado: "Fechado" };
+
+function openDrawer(id, tab = "geral") {
   // procura na última busca; se não achar, pega do CRM (negócio já salvo)
   const p = App.prospects.find(x => x.id === id) || (App.crm[id] && App.crm[id].prospect);
   if (!p) return;
@@ -572,7 +585,12 @@ function openDrawer(id) {
   const proj = projectedScore(p);
   const nota = notaStr(p);
   const site = siteUrl(p);
+  const entry = App.crm[id];
+  const inCrm = !!entry;
+  const stage = entry?.stage || "";
+  const descartado = stage === "descartado";
 
+  /* ---- diagnóstico do site (igual antes) ---- */
   let diagnosticoHtml;
   if (temDiag) {
     const now = p.site ? p.siteScore : 0;
@@ -599,33 +617,19 @@ function openDrawer(id) {
       </div>
       <div class="diag">${diagRows}</div>`;
   } else {
-    // dados reais do Google: o site ainda não foi medido (PageSpeed = próxima etapa)
     const fraco = !p.site && p.siteFraco;
     diagnosticoHtml = `
       <div class="section-label">Diagnóstico do site</div>
       <div class="diag-pending">
         ${p.site
-          ? `Site encontrado: <a href="${site}" target="_blank" rel="noopener">${p.site.replace(/^https?:\/\//, "")}</a>.<br>Meça agora pra ver o score real e o “hoje × depois”.<div style="margin-top:12px"><button class="btn btn--sm btn--brand" id="medirBtn">⚡ Medir site (~20s)</button></div>`
+          ? `Site encontrado: <a href="${site}" target="_blank" rel="noopener">${p.site.replace(/^https?:\/\//, "")}</a>.<br>Meça agora pra ver o score real e o “hoje × depois”.<div style="margin-top:12px"><button class="btn btn--sm btn--brand medir-btn" type="button">⚡ Medir site (~20s)</button></div>`
           : (fraco
               ? `Este negócio <b>não tem site de verdade</b> — só um link (<a href="${p.siteFraco}" target="_blank" rel="noopener">${p.siteFraco.replace(/^https?:\/\//, "").slice(0, 40)}…</a>). Oportunidade clara pra criar um site profissional. 🎯`
               : `Este negócio <b>não tem site</b> — oportunidade clara pra criar um do zero. 🎯`)}
       </div>`;
   }
 
-  const stage = App.crm[id]?.stage || "";
-  const stageOptions = CRM_STAGES.map(s =>
-    `<option value="${s.id}" ${s.id === stage ? "selected" : ""}>${s.label}</option>`).join("");
-  const inCrm = !!App.crm[id];
-  const sc = p.site ? (hasScore(p) ? scoreClass(p.siteScore) : "na") : (p.siteFraco ? "warn" : "bad");
-  const scoreNum = (p.site && hasScore(p)) ? p.siteScore : "–";
-  const scoreWord = (p.site && hasScore(p))
-    ? (p.siteScore < 50 ? "Fraco" : p.siteScore < 70 ? "Ok" : p.siteScore < 90 ? "Bom" : "Ótimo")
-    : (p.site ? "a medir" : (p.siteFraco ? "só link" : "sem site"));
-  const insight = leadInsight(p);
-  const lgC = 226.19;  // circunferência do anel (2π·36)
-  const lgPct = (p.site && hasScore(p)) ? p.siteScore / 100 : 0;
-  const lgOff = (lgC * (1 - lgPct)).toFixed(1);
-
+  /* ---- prévia / referência (igual antes) ---- */
   const refHtml = `
     <div class="siteref">
       <span class="field__label">Gerar o site novo</span>
@@ -633,7 +637,7 @@ function openDrawer(id) {
       <p class="siteref__hint">Copia um prompt pronto. Cole no seu <b>Claude Code</b> (neste projeto, com o conector skadi ativo) — ele reconstrói o site, publica e te devolve a URL pra colar abaixo.</p>
       <div class="siteref__div"></div>
       <span class="field__label">Referência pro site novo</span>
-      <input class="field__input" id="refLink" placeholder="Cole um link de referência (site que você curtiu)…" value="${(p.refLink || "").replace(/"/g, "&quot;")}" />
+      <input class="field__input" id="refLink" placeholder="Cole um link de referência (site que você curtiu)…" value="${esc(p.refLink || "")}" />
       <div class="siteref__row">
         <label class="btn btn--sm btn--ghost" for="refFile">📎 Anexar imagem</label>
         <input type="file" id="refFile" accept="image/*" hidden />
@@ -645,7 +649,7 @@ function openDrawer(id) {
 
       <div class="siteref__div"></div>
       <span class="field__label">Prévia do site novo</span>
-      <input class="field__input" id="previewUrl" placeholder="Cole o link da prévia gerada (arqhunter.vercel.app/p/…)" value="${(p.previewUrl || "").replace(/"/g, "&quot;")}" />
+      <input class="field__input" id="previewUrl" placeholder="Cole o link da prévia gerada (arqhunter.vercel.app/p/…)" value="${esc(p.previewUrl || "")}" />
       <button class="btn btn--sm btn--block" id="previewSaveBtn">Salvar prévia</button>
       ${p.previewUrl ? `
       <div class="siteref__row">
@@ -658,48 +662,88 @@ function openDrawer(id) {
       ` : ""}
     </div>`;
 
-  $("#drawerInner").innerHTML = `
-    <div class="drawer__head">
-      <h2 class="drawer__title">${p.nome}</h2>
-      <button class="drawer__close" id="drawerClose">×</button>
-    </div>
-    <div class="drawer__meta">
-      <span>${p.categoria}${p.cidade ? " · " + p.cidade : ""}</span>
-    </div>
+  /* ---- nota de oportunidade ---- */
+  const parts = leadScoreParts(p);
+  const score = parts.total, grade = leadGrade(score);
+  const rank = leadRank(p);
+  const lgC = 226.19;                                   // circunferência do anel (2π·36)
+  const lgOff = (lgC * (1 - score / 100)).toFixed(1);
+  const kind = phoneKind(p);
+  const digits = phoneDigits(p);
+  const canal = leadCanal(p);
 
-    <div class="lead-top">
-      <div class="lead-gauge score--${sc}">
-        <svg viewBox="0 0 84 84" aria-hidden="true">
-          <defs>
-            <linearGradient id="lgGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#d44afe"/><stop offset="1" stop-color="#002fff"/>
-            </linearGradient>
-          </defs>
-          <circle class="lg-track" cx="42" cy="42" r="36"/>
-          <circle class="lg-arc" cx="42" cy="42" r="36" stroke="url(#lgGrad)" stroke-dasharray="${lgC}" stroke-dashoffset="${lgOff}" transform="rotate(-90 42 42)"/>
-        </svg>
-        <div class="lg-center"><b>${scoreNum}</b><small>${scoreWord}</small></div>
-      </div>
-      <div class="lead-top__right">
-        <div class="lead-insight">${insight}</div>
-        <div class="lead-links">
-          ${p.whatsapp ? `<button class="lead-link" id="waIco" type="button">🟢 WhatsApp</button>` : ""}
-          ${p.instagram ? `<button class="lead-link" id="igIco" type="button">📸 Instagram</button>` : ""}
-          ${p.site ? `<button class="lead-link" id="siteIco" type="button">🌐 Site</button>` : ""}
-          ${p.mapsUrl ? `<button class="lead-link" id="mapsIco" type="button">📍 Maps</button>` : ""}
+  /* ---- barra de etapas ---- */
+  const curIdx = stageIndex(stage);
+  const stepperHtml = descartado
+    ? `<div class="discard-banner">Descartado${p.descarteMotivo ? ` · ${esc(p.descarteMotivo)}` : ""}
+         <button class="btn btn--sm" id="reativarBtn" type="button">Reativar</button></div>`
+    : `<div class="stepper">
+        <div class="stepper__track">
+          ${CRM_STAGES.map((s, i) => `
+            <button class="stepper__dot${i <= curIdx ? " is-done" : ""}${i === curIdx ? " is-current" : ""}" data-stage="${s.id}" type="button" title="${s.label}">
+              <span>${STAGE_SHORT[s.id] || s.label}</span>
+            </button>`).join("")}
         </div>
+        <div class="discard">
+          <button class="discard__btn" id="discardBtn" type="button">Descartar ▾</button>
+          <div class="discard__menu" id="discardMenu" hidden>
+            ${DESCARTE_MOTIVOS.map(m => `<button type="button" data-motivo="${esc(m)}">${esc(m)}</button>`).join("")}
+          </div>
+        </div>
+      </div>`;
+
+  /* ---- Visão geral ---- */
+  const bar = (v, max) => `<span class="wbar"><i style="width:${Math.round(v / max * 100)}%"></i></span>`;
+  const siteFato = !p.site
+    ? (p.siteFraco ? `Só ${siteFracoTipo(p)}` : "Sem site próprio")
+    : (hasScore(p) ? `${p.siteScore}/100 no celular` : "Tem site (a medir)");
+  const geralHtml = `
+    <div class="hook">
+      <div class="hook__head"><span class="hook__label">Gancho da abordagem</span>
+        <button class="hook__copy" id="hookCopy" type="button" title="Copiar">⧉</button></div>
+      <p class="hook__txt">${esc(leadHook(p))}</p>
+    </div>
+
+    <div class="whyscore">
+      <div class="whyscore__title">Por que nota ${score} (${grade})</div>
+      <div class="whyscore__row"><span>Precisa de site</span>${bar(parts.site, 45)}<b>${parts.site}/45</b></div>
+      <div class="whyscore__row"><span>Reputação no Google</span>${bar(parts.reputacao, 35)}<b>${parts.reputacao}/35</b></div>
+      <div class="whyscore__row"><span>Dá pra contatar</span>${bar(parts.contato, 20)}<b>${parts.contato}/20</b></div>
+    </div>
+
+    <div class="facts">
+      <div class="fact">
+        <span class="fact__label">Reputação no Google</span>
+        <b class="fact__val">${nota ? `${nota.replace(".", ",")} ★` : "—"}</b>
+        <span class="fact__sub">${p.avaliacoes ? `${p.avaliacoes} avaliações` : "Sem avaliações visíveis"}</span>
+      </div>
+      <div class="fact">
+        <span class="fact__label">Site</span>
+        <b class="fact__val">${siteFato}</b>
+        <span class="fact__sub">${p.site ? p.site.replace(/^https?:\/\//, "").slice(0, 32) : "Oportunidade de site novo"}</span>
+      </div>
+      <div class="fact">
+        <span class="fact__label">Contato</span>
+        <b class="fact__val">${p.telefone || "Sem telefone"}</b>
+        <span class="fact__sub">${kind === "celular" ? "Celular (tem WhatsApp)" : kind === "fixo" ? "Fixo (sem WhatsApp)" : "Não encontrado no Google"}</span>
+      </div>
+      <div class="fact">
+        <span class="fact__label">Instagram</span>
+        <b class="fact__val">${p.instagram ? esc(p.instagram) : "Não conferido"}</b>
+        <span class="fact__sub">${p.instagram ? "Perfil encontrado" : "Confira antes de abordar"}</span>
       </div>
     </div>
 
-    <div class="crm-quick">
-      <div class="field field--half">
-        <span class="field__label">Etapa</span>
-        <select class="field__input" id="stageSelect">
-          <option value="">— escolher —</option>
-          ${stageOptions}
-        </select>
+    <div class="decisor">
+      <span class="field__label">Quem decide</span>
+      <div class="owner-row">
+        <input class="field__input" id="ownerName" placeholder="Nome do dono ou responsável" value="${esc(p.nomeDono || "")}" />
       </div>
-      <div class="field field--half">
+      <p class="decisor__canal">Canal indicado: <b>${canal.canal}</b> — ${canal.dica}</p>
+    </div>
+
+    <div class="crm-quick crm-quick--one">
+      <div class="field">
         <span class="field__label">Próximo contato</span>
         <input class="field__input" type="date" id="proxContato" value="${p.proximoContato || ""}" />
         <div class="chips-row">
@@ -711,125 +755,262 @@ function openDrawer(id) {
     </div>
     <div class="field">
       <span class="field__label">Anotações</span>
-      <textarea class="field__input" id="notas" rows="2" placeholder="O que o dono disse, o que ele quer, quando ligar…">${p.anotacoes || ""}</textarea>
+      <textarea class="field__input" id="notas" rows="2" placeholder="O que o dono disse, o que ele quer, quando ligar…">${esc(p.anotacoes || "")}</textarea>
+    </div>`;
+
+  /* ---- WhatsApp ---- */
+  const seq = p.seq || {};
+  const base = seq.d0 || null;
+  const seqHtml = leadSequence(p).map(st => {
+    const sent = seq[st.id];
+    const planned = base && st.dia > 0 ? addDaysIso(base, st.dia) : null;
+    const status = sent ? `<span class="seq__status is-sent">✓ Enviada em ${fmtDia(sent)}</span>`
+      : (planned ? `<span class="seq__status${planned <= isoDate(0) ? " is-due" : ""}">${planned <= isoDate(0) ? "Mandar hoje" : `Previsto ${fmtDia(planned)}`}</span>`
+        : `<span class="seq__status">A enviar</span>`);
+    return `
+      <div class="seq${sent ? " is-sent" : ""}" data-step="${st.id}">
+        <div class="seq__head"><b>${st.titulo}</b><span class="seq__day">dia ${st.dia}</span>${status}</div>
+        <p class="seq__goal">${st.objetivo}</p>
+        <textarea class="bubble" rows="3">${esc(st.texto)}</textarea>
+        <div class="seq__actions">
+          ${kind === "celular" ? `<button class="btn btn--sm btn--wa seq-wa" type="button">Abrir no WhatsApp</button>` : ""}
+          <button class="btn btn--sm seq-copy" type="button">Copiar</button>
+          <button class="btn btn--sm ${sent ? "btn--ghost" : "btn--brand"} seq-mark" type="button">${sent ? "Desmarcar" : "✓ Marcar como enviada"}</button>
+        </div>
+      </div>`;
+  }).join("");
+  const repliesHtml = leadReplies(p).map(r => `
+      <details class="reply">
+        <summary>${r.titulo}</summary>
+        <textarea class="bubble" rows="3">${esc(r.texto)}</textarea>
+        <div class="seq__actions">
+          ${kind === "celular" ? `<button class="btn btn--sm btn--wa seq-wa" type="button">Abrir no WhatsApp</button>` : ""}
+          <button class="btn btn--sm seq-copy" type="button">Copiar</button>
+        </div>
+      </details>`).join("");
+  const waHtml = `
+    <div class="sender-row">
+      <span class="field__label">Seu nome nas mensagens</span>
+      <input class="field__input" id="senderName" placeholder="Ex.: Lucas, da ODI" value="${esc(getSender())}" />
     </div>
+    <div class="wa-goal${kind === "celular" ? "" : " is-warn"}">
+      <b>${kind === "celular" ? "WhatsApp" : "Sem WhatsApp"}</b>
+      <span>${kind === "celular" ? "Celular encontrado no Google." : (kind === "fixo" ? "Só tem fixo — peça o número direto na ligação." : "Sem telefone — use Instagram ou o Maps.")}</span>
+      <span class="wa-goal__obj">Objetivo: conseguir um “pode mandar” e transformar a resposta numa prévia do site aceita.</span>
+    </div>
+    ${seqHtml}
+    <div class="section-label">Depois do primeiro contato</div>
+    ${repliesHtml}
+    <div class="seq__claude">
+      <button class="btn btn--sm btn--claude btn--block" id="claudeBtn" type="button">✦ Escrever outra no Claude <small>sem usar a chave</small></button>
+    </div>`;
+
+  /* ---- Ligação ---- */
+  const call = leadCallScript(p);
+  const callHtml = `
+    <div class="callnav">${call.etapas.map(e => `<button class="callnav__chip" data-go="call-${e.id}" type="button">${e.titulo}</button>`).join("")}</div>
+    <div class="callcard">
+      <div class="callcard__title">Antes de ligar</div>
+      <div class="callnum"><b>${esc(call.antes.numero)}</b>${call.antes.tipo ? `<span>${call.antes.tipo}</span>` : ""}
+        ${digits ? `<a class="btn btn--sm btn--brand" href="tel:+55${digits}">📞 Ligar</a>` : ""}</div>
+      <div class="callrow"><span>Pergunte por</span><b>${esc(call.antes.quem)}</b></div>
+      <div class="callrow"><span>Objetivo</span><b>${call.antes.objetivo}</b></div>
+      ${call.antes.alertas.length ? `<ul class="alerts">${call.antes.alertas.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
+    </div>
+    ${call.etapas.map(e => `
+      <div class="callcard" id="call-${e.id}">
+        <div class="callcard__title">${e.titulo}<button class="hook__copy call-copy" type="button" title="Copiar">⧉</button></div>
+        <p class="callcard__txt">${esc(e.texto)}</p>
+      </div>`).join("")}
+    <div class="section-label">Objeções comuns</div>
+    ${leadObjections(p).map(o => `
+      <details class="reply">
+        <summary>“${esc(o.q)}”</summary>
+        <p class="callcard__txt">${esc(o.a)}</p>
+      </details>`).join("")}`;
+
+  $("#drawerInner").innerHTML = `
+    <div class="drawer__head">
+      <h2 class="drawer__title">${p.nome}</h2>
+      <button class="drawer__close" id="drawerClose">×</button>
+    </div>
+    <div class="drawer__meta">
+      <span>${p.categoria}${p.cidade ? " · " + p.cidade : ""}${rank ? ` · <b>${rank.pos}º de ${rank.total}</b> no ranking` : ""}</span>
+    </div>
+
+    <div class="lead-top">
+      <div class="lead-gauge score--${gradeClass(grade)}" title="Nota de oportunidade">
+        <svg viewBox="0 0 84 84" aria-hidden="true">
+          <defs>
+            <linearGradient id="lgGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#d44afe"/><stop offset="1" stop-color="#002fff"/>
+            </linearGradient>
+          </defs>
+          <circle class="lg-track" cx="42" cy="42" r="36"/>
+          <circle class="lg-arc" cx="42" cy="42" r="36" stroke="url(#lgGrad)" stroke-dasharray="${lgC}" stroke-dashoffset="${lgOff}" transform="rotate(-90 42 42)"/>
+        </svg>
+        <div class="lg-center"><b>${score}</b><small>nota ${grade}</small></div>
+      </div>
+      <div class="lead-top__right">
+        <div class="lead-insight">${leadMotivo(p)}</div>
+        <div class="lead-links">
+          ${digits ? `<a class="lead-link lead-link--call" href="tel:+55${digits}">📞 ${p.telefone}</a>` : ""}
+          ${kind === "celular" && p.whatsapp ? `<button class="lead-link" id="waIco" type="button">🟢 WhatsApp</button>` : ""}
+          ${p.instagram ? `<button class="lead-link" id="igIco" type="button">📸 Instagram</button>` : ""}
+          ${p.site ? `<button class="lead-link" id="siteIco" type="button">🌐 Site</button>` : ""}
+          ${p.mapsUrl ? `<button class="lead-link" id="mapsIco" type="button">📍 Maps</button>` : ""}
+        </div>
+      </div>
+    </div>
+
+    ${stepperHtml}
 
     <div class="lead-tabs" id="tabs">
-      <button class="lead-tab is-active" data-tab="msg" type="button">Mensagem</button>
+      <button class="lead-tab" data-tab="geral" type="button">Visão geral</button>
+      <button class="lead-tab" data-tab="wa" type="button">WhatsApp</button>
+      <button class="lead-tab" data-tab="call" type="button">Ligação</button>
       <button class="lead-tab" data-tab="diag" type="button">Diagnóstico</button>
       <button class="lead-tab" data-tab="prev" type="button">Prévia</button>
-      <button class="lead-tab" data-tab="score" type="button">Score</button>
     </div>
 
-    <div class="lead-panel is-active" data-panel="msg">
-      <div class="owner-row">
-        <input class="field__input" id="ownerName" placeholder="Nome do dono (opcional)" value="${(p.nomeDono || "").replace(/"/g, "&quot;")}" />
-        <button class="btn btn--sm" id="ownerUseBtn" type="button">Usar</button>
-      </div>
-      <p class="connector-hint">Escreva no app ou no <b>Claude, pelo conector</b> — que <b>não gasta a sua chave</b>.</p>
-      <textarea class="message" id="messageBox">${generateMessage(p)}</textarea>
-      <div class="actions-grid">
-        ${p.whatsapp ? `<button class="btn btn--sm btn--wa" id="waSendBtn" type="button">Enviar no WhatsApp</button>` : ""}
-        <button class="btn btn--sm" id="copyBtn" type="button">Copiar</button>
-        <button class="btn btn--sm btn--claude" id="claudeBtn" type="button">✦ Escrever no Claude <small>sem usar a chave</small></button>
-        <button class="btn btn--sm btn--ghost" id="appWriteBtn" type="button">Escrever no app</button>
-      </div>
-    </div>
-
-    <div class="lead-panel" data-panel="diag">
-      ${diagnosticoHtml}
-    </div>
-
-    <div class="lead-panel" data-panel="prev">
-      ${refHtml}
-    </div>
-
-    <div class="lead-panel" data-panel="score">
-      <div class="score-detail">
-        <div class="score score--${sc} score--xl">
-          <div class="score__num">${scoreNum}</div>
-          <div class="score__label">${scoreWord}</div>
-        </div>
-        <div>
-          <p class="score-detail__txt">${insight}</p>
-          <p class="muted">${p.site ? `🌐 ${p.site}` : "Sem site"}${p.telefone ? ` · ${p.telefone}` : ""}</p>
-        </div>
-      </div>
-    </div>
+    <div class="lead-panel" data-panel="geral">${geralHtml}</div>
+    <div class="lead-panel" data-panel="wa">${waHtml}</div>
+    <div class="lead-panel" data-panel="call">${callHtml}</div>
+    <div class="lead-panel" data-panel="diag">${diagnosticoHtml}</div>
+    <div class="lead-panel" data-panel="prev">${refHtml}</div>
 
     <div class="drawer__foot">
-      <button class="btn btn--primary btn--block" id="toCrmBtn" type="button">
-        ${inCrm ? "Atualizar no CRM" : "Adicionar ao CRM"}
-      </button>
-      <div class="foot-row">
-        <button class="btn btn--sm" id="prospectadoBtn" type="button">✓ Marcar como prospectado</button>
-        ${inCrm ? `<button class="btn btn--sm btn--danger" id="excluirBtn" type="button">🗑 Excluir lead</button>` : ""}
-      </div>
+      ${!inCrm
+        ? `<button class="btn btn--primary btn--block" id="toCrmBtn" type="button">Adicionar ao CRM</button>`
+        : `<div class="foot-row">
+            ${stageIndex(stage) < stageIndex("abordado") && !descartado ? `<button class="btn btn--sm" id="prospectadoBtn" type="button">✓ Marcar como prospectado</button>` : ""}
+            <button class="btn btn--sm btn--danger" id="excluirBtn" type="button">🗑 Excluir lead</button>
+          </div>`}
     </div>
   `;
 
-  // listeners
+  /* ===== comportamento ===== */
+  const root = $("#drawerInner");
   $("#drawerClose").addEventListener("click", closeDrawer);
 
-  // salva os campos rápidos (nome do dono, anotações, próximo contato) no lead
+  // salva o lead (cria no CRM se preciso) e atualiza as telas
+  function persist(newStage) {
+    if (!App.crm[p.id]) App.crm[p.id] = { stage: newStage || "novo", prospect: p };
+    else if (newStage) App.crm[p.id].stage = newStage;
+    App.crm[p.id].prospect = p;
+    crmSave(App.crm[p.id]);
+    updateCounts(); renderProspects(); renderBoard();
+    if (App.activeView === "painel") renderDashboard();
+  }
+  // sobe de etapa, mas nunca rebaixa (ex.: "Em conversa" não volta pra "Abordados")
+  const stageAtLeast = (target) => {
+    const cur = App.crm[p.id]?.stage;
+    return (cur && cur !== "descartado" && stageIndex(cur) >= stageIndex(target)) ? cur : target;
+  };
+  const activeTab = () => $("#tabs .lead-tab.is-active")?.dataset.tab || "geral";
+  const reopen = () => { const t = activeTab(), y = $("#drawer").scrollTop; openDrawer(p.id, t); $("#drawer").scrollTop = y; };
+
+  // campos rápidos (nome do dono, anotações, próximo contato)
   function syncQuick() {
     p.nomeDono = ($("#ownerName")?.value || "").trim() || null;
     p.anotacoes = ($("#notas")?.value || "") || null;
     p.proximoContato = $("#proxContato")?.value || null;
-    if (App.crm[p.id]) { App.crm[p.id].prospect = p; crmSave(App.crm[p.id]); }
+    if (App.crm[p.id]) { App.crm[p.id].prospect = p; crmSave(App.crm[p.id]); renderBoard(); }
   }
 
-  // abas (Mensagem · Diagnóstico · Prévia · Score)
-  $$("#tabs .lead-tab").forEach(t => t.addEventListener("click", () => {
-    const name = t.dataset.tab;
-    $$("#tabs .lead-tab").forEach(x => x.classList.toggle("is-active", x === t));
-    $$("#drawerInner .lead-panel").forEach(pane =>
-      pane.classList.toggle("is-active", pane.dataset.panel === name));
-  }));
+  // abas
+  const showTab = (name) => {
+    $$("#tabs .lead-tab").forEach(x => x.classList.toggle("is-active", x.dataset.tab === name));
+    $$(".lead-panel", root).forEach(pane => pane.classList.toggle("is-active", pane.dataset.panel === name));
+  };
+  $$("#tabs .lead-tab").forEach(t => t.addEventListener("click", () => showTab(t.dataset.tab)));
+  showTab(tab);
 
-  // atalhos de contato (ícones do topo)
+  // atalhos de contato
   $("#siteIco")?.addEventListener("click", () => window.open(siteUrl(p), "_blank"));
   $("#waIco")?.addEventListener("click", () => window.open(`https://wa.me/${p.whatsapp}`, "_blank"));
   $("#igIco")?.addEventListener("click", () => window.open("https://instagram.com/" + p.instagram.replace("@", ""), "_blank"));
   $("#mapsIco")?.addEventListener("click", () => window.open(p.mapsUrl, "_blank"));
 
-  // mensagem — copiar / gerar no app / levar pro Claude / personalizar com o nome
-  $("#copyBtn").addEventListener("click", () => {
-    navigator.clipboard?.writeText($("#messageBox").value);
-    toast("Mensagem copiada.");
+  // etapas e descarte
+  $$(".stepper__dot", root).forEach(b => b.addEventListener("click", () => {
+    persist(b.dataset.stage); reopen();
+    toast(`${p.nome} → ${CRM_STAGES.find(s => s.id === b.dataset.stage)?.label}`);
+  }));
+  $("#discardBtn")?.addEventListener("click", () => { $("#discardMenu").hidden = !$("#discardMenu").hidden; });
+  $$("#discardMenu button").forEach(b => b.addEventListener("click", () => {
+    p.descarteMotivo = b.dataset.motivo;
+    p.proximoContato = null;
+    persist("descartado");
+    closeDrawer();
+    toast(`${p.nome} descartado (${b.dataset.motivo}).`);
+  }));
+  $("#reativarBtn")?.addEventListener("click", () => {
+    delete p.descarteMotivo;
+    persist("novo"); reopen();
+    toast("Lead reativado.");
   });
-  $("#appWriteBtn")?.addEventListener("click", () => {
-    $("#messageBox").value = generateMessage(p, true);
-    toast("Nova mensagem gerada no app.");
-  });
+
+  // gancho
+  $("#hookCopy")?.addEventListener("click", () => { navigator.clipboard?.writeText(leadHook(p)); toast("Gancho copiado."); });
+
+  // campos rápidos
+  $("#proxContato")?.addEventListener("change", syncQuick);
+  $("#notas")?.addEventListener("change", syncQuick);
+  $("#ownerName")?.addEventListener("change", () => { syncQuick(); reopen(); });   // nome entra nas mensagens
+  $$(".datechip", root).forEach(ch => ch.addEventListener("click", () => {
+    $("#proxContato").value = isoDate(Number(ch.dataset.days));
+    $$(".datechip", root).forEach(x => x.classList.toggle("is-on", x === ch));
+    syncQuick();
+  }));
+
+  // WhatsApp: seu nome, copiar, abrir, marcar como enviada
+  $("#senderName")?.addEventListener("change", (e) => { setSender(e.target.value); reopen(); toast("Seu nome foi salvo nas mensagens."); });
+  $$(".seq-copy", root).forEach(b => b.addEventListener("click", () => {
+    const txt = b.closest(".seq, .reply").querySelector(".bubble").value;
+    navigator.clipboard?.writeText(txt); toast("Mensagem copiada.");
+  }));
+  $$(".seq-wa", root).forEach(b => b.addEventListener("click", () => {
+    const txt = b.closest(".seq, .reply").querySelector(".bubble").value;
+    window.open(`https://wa.me/${p.whatsapp}?text=${encodeURIComponent(txt)}`, "_blank");
+  }));
+  $$(".seq-mark", root).forEach(b => b.addEventListener("click", () => {
+    const step = b.closest(".seq").dataset.step;
+    p.seq = p.seq || {};
+    let next = null;
+    if (p.seq[step]) delete p.seq[step];
+    else {
+      p.seq[step] = isoDate(0);
+      if (step === "d0") { next = stageAtLeast("abordado"); p.proximoContato = isoDate(3); }
+      if (step === "d3") { next = stageAtLeast("followup"); p.proximoContato = isoDate(4); }
+      if (step === "d7") p.proximoContato = null;
+    }
+    persist(next); reopen();
+    toast(p.seq[step] ? (p.proximoContato ? `Enviada ✓ Próximo contato: ${fmtDia(p.proximoContato)}` : "Enviada ✓ Sequência encerrada.") : "Marcação desfeita.");
+  }));
   $("#claudeBtn")?.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(buildClaudePrompt(p)); } catch (e) {}
     window.open("https://claude.ai/new", "_blank");
     toast("Prompt copiado — cola no Claude (sem gastar a chave). ✦");
   });
+
+  // Ligação: atalhos das etapas e copiar
+  $$(".callnav__chip", root).forEach(c => c.addEventListener("click", () =>
+    document.getElementById(c.dataset.go)?.scrollIntoView({ behavior: "smooth", block: "start" })));
+  $$(".call-copy", root).forEach(b => b.addEventListener("click", () => {
+    navigator.clipboard?.writeText(b.closest(".callcard").querySelector(".callcard__txt").textContent);
+    toast("Roteiro copiado.");
+  }));
+
+  // gerar site no Claude
   $("#genSiteBtn")?.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(buildSitePrompt(p)); } catch (e) {}
     toast("Prompt de geração copiado — cole no seu Claude Code (projeto skadi). ✦");
   });
-  $("#ownerUseBtn")?.addEventListener("click", () => {
-    p.nomeDono = ($("#ownerName").value || "").trim() || null;
-    $("#messageBox").value = generateMessage(p);
-    syncQuick();
-    toast(p.nomeDono ? "Mensagem personalizada com o nome." : "Nome removido.");
-  });
 
-  // próximo contato + anotações
-  $("#proxContato")?.addEventListener("change", syncQuick);
-  $("#notas")?.addEventListener("change", syncQuick);
-  $("#ownerName")?.addEventListener("change", syncQuick);
-  $$(".crm-quick .datechip").forEach(ch => ch.addEventListener("click", () => {
-    const d = new Date(); d.setDate(d.getDate() + Number(ch.dataset.days));
-    $("#proxContato").value = d.toISOString().slice(0, 10);
-    $$(".crm-quick .datechip").forEach(x => x.classList.toggle("is-on", x === ch));
-    syncQuick();
-  }));
-  $("#medirBtn")?.addEventListener("click", async () => {
-    const btn = $("#medirBtn");
+  // medir o site atual
+  $(".medir-btn", root)?.addEventListener("click", async () => {
+    const btn = $(".medir-btn", root);
     btn.disabled = true;
     btn.textContent = "Medindo o site… (~20s)";
     try {
@@ -841,10 +1022,9 @@ function openDrawer(id) {
       if (!r.ok) throw new Error(d.error || "falhou");
       p.siteScore = d.siteScore;
       p.diagnostico = Array.isArray(d.diagnostico) ? d.diagnostico : [];
-      // se já está no CRM, salva a medição junto (persiste no Supabase)
       if (App.crm[p.id]) { App.crm[p.id].prospect = p; crmSave(App.crm[p.id]); }
       renderProspects();
-      openDrawer(p.id);                 // re-renderiza já com o "hoje × depois" real
+      openDrawer(p.id, "diag");          // re-renderiza já com o "hoje × depois" real
       toast(`Site medido: ${d.siteScore}/100`);
     } catch (e) {
       btn.disabled = false;
@@ -853,10 +1033,7 @@ function openDrawer(id) {
       console.warn("medir:", e.message || e);
     }
   });
-  $("#waSendBtn")?.addEventListener("click", () => {
-    const msg = encodeURIComponent($("#messageBox").value);
-    window.open(`https://wa.me/${p.whatsapp}?text=${msg}`, "_blank");
-  });
+
   // referência pro site novo (link + imagem)
   $("#refFile")?.addEventListener("change", (e) => {
     const f = e.target.files[0];
@@ -884,12 +1061,8 @@ function openDrawer(id) {
       }
       p.refLink = link || null;
       p.refImageUrl = imgUrl;
-      // persiste junto do negócio (cria no CRM se ainda não estiver)
-      if (!App.crm[p.id]) App.crm[p.id] = { stage: "novo", prospect: p };
-      App.crm[p.id].prospect = p;
-      crmSave(App.crm[p.id]);
-      updateCounts(); renderProspects();
-      openDrawer(p.id);
+      persist();
+      openDrawer(p.id, "prev");
       toast("Referência salva. ✓");
     } catch (err) {
       btn.disabled = false; btn.textContent = "Salvar referência";
@@ -906,11 +1079,8 @@ function openDrawer(id) {
     const url = $("#previewUrl").value.trim();
     p.previewUrl = url || null;
     if (!url) p.previewScore = null;
-    if (!App.crm[p.id]) App.crm[p.id] = { stage: "novo", prospect: p };
-    App.crm[p.id].prospect = p;
-    crmSave(App.crm[p.id]);
-    updateCounts(); renderProspects(); renderBoard();
-    openDrawer(p.id);
+    persist();
+    openDrawer(p.id, "prev");
     toast(url ? "Prévia salva. ✓" : "Prévia removida.");
   });
   $("#medirNovoBtn")?.addEventListener("click", async () => {
@@ -926,7 +1096,7 @@ function openDrawer(id) {
       p.previewScore = d.siteScore;
       if (App.crm[p.id]) { App.crm[p.id].prospect = p; crmSave(App.crm[p.id]); }
       renderProspects();
-      openDrawer(p.id);
+      openDrawer(p.id, "prev");
       toast(`Site novo: ${d.siteScore}/100 🎉`);
     } catch (e) {
       btn.disabled = false; btn.textContent = "⚡ Medir site novo";
@@ -934,15 +1104,9 @@ function openDrawer(id) {
     }
   });
 
-  $("#toCrmBtn").addEventListener("click", () => {
-    syncQuick();
-    const st = $("#stageSelect").value || "novo";
-    addToCrm(p, st);
-  });
-  $("#prospectadoBtn")?.addEventListener("click", () => {
-    syncQuick();
-    addToCrm(p, "abordado");
-  });
+  // rodapé
+  $("#toCrmBtn")?.addEventListener("click", () => { syncQuick(); addToCrm(p, "novo"); });
+  $("#prospectadoBtn")?.addEventListener("click", () => { syncQuick(); addToCrm(p, "abordado"); });
   $("#excluirBtn")?.addEventListener("click", () => {
     if (confirm(`Excluir ${p.nome} do CRM? Isso não dá pra desfazer.`)) crmDelete(p.id);
   });
@@ -955,41 +1119,6 @@ function closeDrawer() {
   $("#drawer").hidden = true;
   $("#drawerOverlay").hidden = true;
   document.body.classList.remove("has-drawer");
-}
-
-/* ---- gerador de abordagem (placeholder da IA) ---- */
-function generateMessage(p, variant = false) {
-  /* TODO BACK-END:
-     Trocar por chamada à IA no servidor (a chave NUNCA fica no front):
-       const r = await fetch("/api/abordagem", { method:"POST", body: JSON.stringify(p) });
-       return (await r.json()).mensagem;
-     Abaixo, só um texto montado com os dados do diagnóstico. */
-  const pontos = (p.diagnostico || []).filter(d => d.status !== "good").map(d => d.nome.toLowerCase()).slice(0, 2).join(" e ");
-  const problema = !p.site
-    ? "não achei um site de vocês — hoje quem procura no Google acaba indo pro concorrente que tem"
-    : (pontos
-        ? `dei uma olhada no site de vocês e encontrei alguns pontos que estão custando clientes (${pontos})`
-        : "achei o site de vocês e acho que dá pra deixar ele bem mais forte — mais rápido, aparecendo melhor no Google e redondo no celular");
-
-  const saud = p.nomeDono ? `Oi, ${p.nomeDono}! ` : "Oi! ";
-  const aberturas = [
-    `${saud}Encontrei a ${p.nome} aqui no ${FONTES[p.fonte] === "Instagram" ? "Instagram" : "Google"} e me chamou atenção.`,
-    `${saud}Tava procurando ${p.categoria.toLowerCase()} na região e cheguei na ${p.nome}.`
-  ];
-  const abertura = aberturas[variant ? 1 : 0];
-
-  // ângulo das avaliações (igual ao MIRA): prova social que o site não mostra
-  const reviews = p.avaliacoes >= 100
-    ? `\n\nVocês têm ${p.avaliacoes} avaliações${notaStr(p) ? ` (${notaStr(p)}★)` : ""} no Google — mas o site não conta nada dessa história.`
-    : "";
-
-  return `${abertura}
-
-Pra ajudar, ${problema}.${reviews}
-
-Tomei a iniciativa de montar um diagnóstico rápido e uma prévia de como ficaria melhor — sem compromisso. Posso te mandar?
-
-Com quem eu falo sobre isso?`;
 }
 
 /* ============ CRM ============ */
@@ -1102,34 +1231,40 @@ function addToCrm(p, stage) {
 }
 
 function renderBoard() {
-  // resumo de métricas no topo (reais, a partir do estado atual)
+  // números do funil no topo (reais, a partir do estado atual)
   const crmStats = $("#crmStats");
+  const all = Object.values(App.crm);
   if (crmStats) {
-    const crmList = Object.values(App.crm);
-    const noCrm = crmList.length;
-    const c = { novo:0, diagnostico:0, abordado:0, conversa:0, followup:0, fechado:0 };
-    crmList.forEach(e => { if (c[e.stage] != null) c[e.stage]++; });
-    const contatados  = c.abordado + c.conversa + c.followup + c.fechado;
+    const c = { novo:0, diagnostico:0, abordado:0, conversa:0, followup:0, fechado:0, descartado:0 };
+    all.forEach(e => { if (c[e.stage] != null) c[e.stage]++; });
+    const ativos      = all.filter(e => isActiveStage(e.stage)).length;
+    const emContato   = c.abordado + c.conversa + c.followup;
     const responderam = c.conversa + c.followup + c.fechado;
+    const contatados  = c.abordado + responderam;
+    const paraHoje    = all.filter(isDueToday).length;
     const pct = (part, whole) => whole ? Math.round(part / whole * 100) + "%" : "—";
     const cards = [
-      { label: "Prospects na semana", num: String(App.prospects.length) },
-      { label: "No CRM",              num: String(noCrm) },
-      { label: "Taxa de resposta",    num: pct(responderam, contatados) },
-      { label: "Taxa de convertidos", num: pct(c.fechado, noCrm) }
+      { label: "Ativos",           num: ativos },
+      { label: "Em contato",       num: emContato },
+      { label: "Para hoje",        num: paraHoje, hot: paraHoje > 0 },
+      { label: "Ganhos",           num: c.fechado },
+      { label: "Taxa de resposta", num: pct(responderam, contatados) },
+      { label: "Descartados",      num: c.descartado }
     ];
-    crmStats.innerHTML = cards.map(c => `
-      <div class="crm-stat">
-        <div class="crm-stat__label">${c.label}</div>
-        <div class="crm-stat__num">${c.num}</div>
+    crmStats.innerHTML = cards.map(k => `
+      <div class="crm-stat${k.hot ? " crm-stat--hot" : ""}">
+        <div class="crm-stat__label">${k.label}</div>
+        <div class="crm-stat__num">${k.num}</div>
       </div>`).join("");
   }
 
   const board = $("#board");
   board.innerHTML = CRM_STAGES.map(stage => {
-    const cards = Object.values(App.crm).filter(c => c.stage === stage.id);
+    // atrasados/hoje primeiro, depois pela nota
+    const cards = all.filter(c => c.stage === stage.id)
+      .sort((a, b) => (isDueToday(b) - isDueToday(a)) || (leadScore(b.prospect) - leadScore(a.prospect)));
     const cardsHtml = cards.length
-      ? cards.map(c => cardCrm(c.prospect)).join("")
+      ? cards.map(c => cardCrm(c)).join("")
       : `<div class="card__empty">—</div>`;
     return `
       <div class="column">
@@ -1144,14 +1279,21 @@ function renderBoard() {
   setupDragDrop();
 }
 
-function cardCrm(p) {
+function cardCrm(entry) {
+  const p = entry.prospect;
+  const score = leadScore(p), grade = leadGrade(score);
+  const due = isDueToday(entry);
+  const prox = p.proximoContato;
   return `
   <div class="card" draggable="true" data-id="${p.id}">
-    <div class="card__name">${p.nome}</div>
+    <div class="card__top">
+      <div class="card__name">${p.nome}</div>
+      <span class="card__score card__score--${gradeClass(grade)}">${score}</span>
+    </div>
+    <div class="card__why">${leadMotivo(p)}</div>
     <div class="card__meta">
       <span>${p.categoria}</span>
-      <span>·</span>
-      <span>${p.site ? (hasScore(p) ? p.siteScore + "/100" : "a medir") : "sem site"}</span>
+      ${prox ? `<span class="card__due${due ? " is-due" : ""}">${due ? (prox < isoDate(0) ? "Atrasado · " + fmtDia(prox) : "Hoje") : "📅 " + fmtDia(prox)}</span>` : ""}
     </div>
   </div>`;
 }
@@ -1203,7 +1345,7 @@ function setupDragDrop() {
 /* ============ CONTADORES ============ */
 function updateCounts() {
   const npc = $("#navProspectsCount"); if (npc) npc.textContent = App.prospects.length;
-  $("#navCrmCount").textContent = Object.keys(App.crm).length;
+  $("#navCrmCount").textContent = Object.values(App.crm).filter(e => e.stage !== "descartado").length;
 }
 
 /* ============ COMBOBOX (nicho e cidade) ============
@@ -1311,6 +1453,11 @@ document.addEventListener("DOMContentLoaded", () => {
     $$(".filter").forEach(x => x.classList.remove("is-active"));
     f.classList.add("is-active");
     App.prospectFilter = f.dataset.filter;
+    renderProspects();
+  }));
+  $$("#prospectSort .sortseg__btn").forEach(b => b.addEventListener("click", () => {
+    $$("#prospectSort .sortseg__btn").forEach(x => x.classList.toggle("is-active", x === b));
+    App.prospectSort = b.dataset.sort;
     renderProspects();
   }));
   $("#prospectSearch").addEventListener("input", e => {
