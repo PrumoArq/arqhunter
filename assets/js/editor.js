@@ -165,9 +165,14 @@
         }
         return;
       }
-      const el = e.target.closest && e.target.closest("[data-sk]");
+      let el = e.target.closest && e.target.closest("[data-sk]");
       if (el && el.getAttribute("contenteditable") === "true") return; // clique dentro do texto em edição
       e.preventDefault(); e.stopPropagation();
+      // foto de fundo atrás de película/overlay (ex.: Hero): o clique cai no bloco, mas a intenção é a foto
+      if (el && el.tagName !== "IMG" && !isTextual(el)) {
+        const under = d.elementsFromPoint(e.clientX, e.clientY).find(x => x.tagName === "IMG" && x.hasAttribute("data-sk") && el.contains(x));
+        if (under) el = under;
+      }
       if (el) select(el.getAttribute("data-sk"));
       else deselect();
     }, true);
@@ -464,6 +469,12 @@
     const m = st.match(/url\((['"]?)([^'")]+)\1\)/);
     return m ? m[2] : null;
   }
+  // fundo que vem do CSS do site (classe), lido do elemento vivo
+  function cssBgOf(id) {
+    const l = liveEl(id); if (!l) return null;
+    const m = getComputedStyle(l).backgroundImage.match(/url\((['"]?)([^'")]+)\1\)/);
+    return m ? m[2] : null;
+  }
   async function libraryHtml() {
     const cur = srcEl(S.selId);
     const curUrl = cur && (cur.tagName === "IMG" ? cur.getAttribute("src") : bgUrlOf(cur));
@@ -483,7 +494,8 @@
     if (enviadas.length) groups.push(["Já enviadas pra este site", enviadas]);
     const doSite = [...new Set([
       ...$$("img[src]", S.src).map(i => i.getAttribute("src")),
-      ...$$("[style*='url(']", S.src).map(bgUrlOf)
+      ...$$("[style*='url(']", S.src).map(bgUrlOf),
+      ...$$("style", S.src).flatMap(st => [...st.textContent.matchAll(/url\((['"]?)([^'")]+)\1\)/g)].map(m => m[2])).filter(u => /\.(jpe?g|png|webp|avif)(\?|$)/i.test(u))
     ].filter(u => u && !u.startsWith("data:") && !/\.svg($|\?)/i.test(u)))].map(u => ({ url: u, label: "do site" }));
     if (doSite.length) groups.push(["Fotos que já estão no site", doSite]);
     return `<div class="ed-lib">
@@ -521,7 +533,8 @@
       }
     } else {
       const st = src.getAttribute("style") || "";
-      src.setAttribute("style", st.replace(/url\((['"]?)([^'")]+)\1\)/, `url('${url}')`));
+      if (/url\(/.test(st)) src.setAttribute("style", st.replace(/url\((['"]?)([^'")]+)\1\)/, `url('${url}')`));
+      else src.setAttribute("style", (st ? st.replace(/;?\s*$/, ";") : "") + `background-image:url('${url}')`); // fundo vinha do CSS: sobrescreve aqui
     }
     markDirty();
     render(true);
@@ -548,7 +561,9 @@
     const textual = isTextual(src);
     const name = tag === "IMG" || textual ? (TAG_NAMES[tag] || "Texto") : (/^(SECTION|HEADER|FOOTER|NAV)$/.test(tag) ? "Seção" : "Bloco");
     const link = src.closest("a[href]");
-    const bg = tag !== "IMG" && bgUrlOf(src);
+    const bg = tag !== "IMG" && (bgUrlOf(src) || cssBgOf(S.selId));
+    // bloco com foto dentro (ex.: foto de fundo atrás do texto): atalho pra selecionar a foto
+    const innerImgs = tag !== "IMG" && !textual ? Array.from(src.querySelectorAll("img[data-sk]")).slice(0, 6) : [];
     if (!S.scope) S.scope = S.device === "cel" ? "cel" : "all";
     let html = `<div class="ed-card"><div class="ed-card__head"><span class="ed-chip">${name}</span><span class="ed-card__what">${esc(describeEl(src))}</span><button class="ed-x" id="edDesel" title="Fechar">×</button></div>`;
 
@@ -559,6 +574,10 @@
         <div id="edLibBox"></div>
         ${tag === "IMG" ? `<label class="ed-lbl">Descrição da foto (Google e acessibilidade)</label>
         <input class="field__input" id="edAlt" value="${esc(src.getAttribute("alt") || "")}" />` : ""}`;
+    } else if (innerImgs.length) {
+      html += `<label class="ed-lbl" style="margin-top:4px">Fotos dentro deste bloco</label>
+        <div class="ed-lib__grid">${innerImgs.map(i => `<button class="ed-lib__it" data-pickimg="${i.getAttribute("data-sk")}" title="Selecionar esta foto"><img src="${esc(absUrl(i.getAttribute("src")))}" alt="" loading="lazy" /></button>`).join("")}</div>
+        <p class="ed-hint">Clique numa foto pra trocar.</p>`;
     } else if (textual) {
       html += `<p class="ed-hint">Digite direto no site. <b>Enter</b> termina · <b>Shift+Enter</b> quebra linha.</p>`;
     }
@@ -586,6 +605,7 @@
 
     $("#edDesel").onclick = deselect;
     const ib = $("#edImgBtn"); if (ib) ib.onclick = openLibrary;
+    document.querySelectorAll("#edSel [data-pickimg]").forEach(b => (b.onclick = () => select(b.dataset.pickimg)));
     const alt = $("#edAlt");
     if (alt) alt.onchange = () => { pushHistory(); src.setAttribute("alt", alt.value.trim()); const l = liveEl(S.selId); l && l.setAttribute("alt", alt.value.trim()); markDirty(); };
     const href = $("#edHref");
