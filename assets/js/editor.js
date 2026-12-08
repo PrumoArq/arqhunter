@@ -657,6 +657,8 @@ Depois de aplicar, publique a prévia de novo (tool save_preview do skadi, ou co
         const { data, error } = await sb.from("site_reviews").insert({ slug }).select("token, round").single();
         if (error) { toast("Erro: " + error.message); return; }
         S.review = data; S.requests = []; renderReview();
+        // quadro de produção: o site passa pra "Revisão com o cliente"
+        sb.from("site_board").upsert({ slug, stage: "revisao" }, { onConflict: "owner,slug" }).then(() => {}, () => {});
       };
       return;
     }

@@ -1,6 +1,7 @@
 // ============================================================
 // skadi — BACK-END do editor de sites
 // ------------------------------------------------------------
+// GET  /api/site               → lista os sites publicados (pastas em p/)
 // GET  /api/site?slug=x        → devolve o HTML atual de p/<x>/index.html (+ sha)
 // PUT  /api/site  {slug, html, sha} → grava o HTML novo no GitHub (commit no main)
 //                                     → a Vercel publica sozinha em ~1 minuto.
@@ -62,6 +63,15 @@ export default async function handler(req, res) {
       .split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
     if (!allowed.includes(String(user.email).toLowerCase())) {
       return res.status(403).json({ error: "Seu usuário não está na lista de editores (SKADI_EDITORS)" });
+    }
+
+    if (req.method === "GET" && !req.query.slug) {
+      // lista os sites publicados (pastas em p/) — pro quadro de produção
+      const r = await gh(`p?ref=main`);
+      const d = await r.json();
+      if (!r.ok) return res.status(r.status).json({ error: d.message || "falha no GitHub" });
+      const sites = (Array.isArray(d) ? d : []).filter(x => x.type === "dir" && SLUG_RE.test(x.name)).map(x => x.name);
+      return res.status(200).json({ sites });
     }
 
     if (req.method === "GET") {

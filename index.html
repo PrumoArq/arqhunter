@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=sk27" />
-  <link rel="stylesheet" href="assets/css/skadi-theme.css?v=sk27" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=sk28" />
+  <link rel="stylesheet" href="assets/css/skadi-theme.css?v=sk28" />
 </head>
 <body>
   <div class="layout">
@@ -26,6 +26,7 @@
         <button class="nav__item is-active" data-view="painel"><span class="nav__icon">◳</span> Painel</button>
         <button class="nav__item" data-view="busca"><span class="nav__icon">⌖</span> Nova busca</button>
         <button class="nav__item" data-view="crm"><span class="nav__icon">▦</span> CRM <span class="nav__badge" id="navCrmCount">0</span></button>
+        <button class="nav__item" data-view="sites"><span class="nav__icon">▣</span> Sites <span class="nav__badge" id="navSitesCount" hidden>0</span></button>
         <button class="nav__item" data-view="templates"><span class="nav__icon">▤</span> Templates</button>
       </nav>
 
@@ -156,6 +157,15 @@
       <div class="board" id="board"></div>
     </section>
 
+    <!-- ============ VIEW: SITES (quadro de produção) ============ -->
+    <section class="view" id="view-sites">
+      <div class="page-head">
+        <h1 class="page-head__title">Sites</h1>
+        <p class="page-head__sub">Quadro de produção das prévias: da construção até o site no ar. Arraste o card entre as colunas ou mude a etapa no seletor.</p>
+      </div>
+      <div id="sitesRoot"></div>
+    </section>
+
     <!-- ============ VIEW: TEMPLATES ============ -->
     <section class="view" id="view-templates">
       <div class="page-head">
@@ -239,11 +249,12 @@
 
   <!-- cliente do Supabase (chaves públicas) + autenticação -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="assets/js/config.js?v=sk27"></script>
-  <script src="assets/js/data.js?v=sk27"></script>
-  <script src="assets/js/lead.js?v=sk27"></script>
-  <script src="assets/js/app.js?v=sk27"></script>
-  <script src="assets/js/auth.js?v=sk27"></script>
+  <script src="assets/js/config.js?v=sk28"></script>
+  <script src="assets/js/data.js?v=sk28"></script>
+  <script src="assets/js/lead.js?v=sk28"></script>
+  <script src="assets/js/app.js?v=sk28"></script>
+  <script src="assets/js/sites.js?v=sk28"></script>
+  <script src="assets/js/auth.js?v=sk28"></script>
   <script>
     /* troca de tema (dark/light) + salva a preferência */
     (function(){

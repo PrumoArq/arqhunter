@@ -86,6 +86,7 @@ function setView(view) {
   if (view === "painel") renderDashboard();
   if (view === "busca") { renderProspects(); renderPagination(); }
   if (view === "crm") { renderBoard(); reviewsLoad(); }
+  if (view === "sites" && typeof loadSites === "function") { renderSites(); loadSites(); }
 }
 
 /* ============ PAINEL / DASHBOARD ============ */
