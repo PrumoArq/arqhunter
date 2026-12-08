@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abrigo — Estúdio de interiores de alto padrão | Rio de Janeiro</title>
+<meta name="description" content="Interiores de alto padrão no Rio de Janeiro: projeto, planejamento de espaços e curadoria de mobiliário. Ambientes elegantes, confortáveis e atemporais.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=70" imagesrcset="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=65 800w, https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=70 1600w" imagesizes="100vw">
+<style>
+:root{--bg:#fffdf5;--ink:#262324;--black:#121011;--muted:#77706b;--line:rgba(38,35,36,.14);--font:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--wrap:1360px;--pad:clamp(18px,3vw,32px);--sec:clamp(80px,11vw,150px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5;font-weight:500;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:var(--pad)}
+h1,h2,h3{font-weight:600;letter-spacing:-.05em;line-height:1}
+h2{font-size:clamp(2.4rem,5vw,4rem)}
+.cap{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:.6rem;font-weight:600;font-size:clamp(1.3rem,2.4vw,2rem);letter-spacing:-.04em;border-bottom:2px solid currentColor;padding-bottom:.2rem;transition:gap .3s}
+.btn:hover{gap:1rem}
+.full{width:100%;height:min(100svh,900px);object-fit:cover}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;color:#fff;mix-blend-mode:difference}
+.nav__in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:56px;font-size:.82rem;font-weight:600}
+.logo{font-weight:700;letter-spacing:-.03em;font-size:1rem}
+.nav__links{display:flex;gap:1.4rem}
+.nav__end{justify-self:end}
+.burger{display:none;justify-self:end;background:none;border:0;width:44px;height:44px;cursor:pointer;color:#fff}
+.burger span{display:block;width:22px;height:2px;background:currentColor;margin:5px auto;transition:.3s}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:600px;color:#fff;isolation:isolate;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.06);animation:zoom 2.4s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes zoom{to{transform:none}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,16,17,.5),rgba(18,16,17,.05) 40%,rgba(18,16,17,.55))}
+.hero h1{position:absolute;left:var(--pad);top:76px;font-size:clamp(3.4rem,10vw,9rem);font-weight:700;letter-spacing:-.065em;line-height:.88;max-width:8em}
+.hero p{position:absolute;right:var(--pad);bottom:clamp(24px,4vw,44px);max-width:20rem;font-size:.95rem}
+.hero small{position:absolute;left:var(--pad);bottom:clamp(24px,4vw,44px);font-size:.78rem;opacity:.85}
+
+/* manifesto */
+.mani{padding:var(--sec) 0}
+.mani p{font-size:clamp(1.9rem,4.6vw,4rem);font-weight:600;letter-spacing:-.05em;line-height:1.05;max-width:17em}
+.mani p span{color:#cfc9bf;transition:color .5s}
+.mani p span.on{color:var(--ink)}
+.pair{display:grid;grid-template-columns:1fr 2.2fr;gap:clamp(20px,4vw,56px);margin-top:clamp(56px,8vw,110px);align-items:start}
+.pair h3{font-size:clamp(1.2rem,1.8vw,1.5rem);letter-spacing:-.035em}
+.pair__small{width:min(280px,100%);aspect-ratio:3/3.6;object-fit:cover;margin-top:clamp(100px,14vw,220px)}
+.pair__big{width:100%;aspect-ratio:4/4.3;object-fit:cover}
+.pair .btn{margin-top:1.4rem;font-size:1.2rem}
+
+/* projetos */
+.projects{padding:var(--sec) 0}
+.projects__head{text-align:center;margin-bottom:clamp(40px,6vw,80px)}
+.projects__head h2{max-width:12em;margin:.6rem auto 0}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,64px) clamp(16px,2.4vw,32px)}
+.pgrid article:nth-child(even){margin-top:clamp(0px,10vw,140px)}
+.proj__top{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;margin-bottom:.9rem}
+.proj__top h3{font-size:clamp(1.6rem,3vw,2.4rem);max-width:7em}
+.proj__img{overflow:hidden;aspect-ratio:4/4.6}
+.proj__img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.proj:hover img{transform:scale(1.05)}
+.projects .center{text-align:center;margin-top:clamp(48px,6vw,80px)}
+
+/* serviços */
+.services{padding:var(--sec) 0}
+.services__head{display:grid;grid-template-columns:1fr 2fr;gap:2rem;margin-bottom:clamp(40px,6vw,80px)}
+.srow{display:grid;grid-template-columns:auto 1fr 1.2fr;gap:clamp(16px,3vw,48px);padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--line)}
+.srow b{font-size:clamp(2.4rem,5vw,4rem);font-weight:600;letter-spacing:-.05em;line-height:1}
+.srow h3{font-size:clamp(2.4rem,5vw,4rem);max-width:6em}
+.srow p{font-size:.95rem;color:var(--muted);margin-top:1.6rem;max-width:20rem}
+.srow img{width:100%;aspect-ratio:4/3;object-fit:cover}
+
+/* depoimentos */
+.testi{padding:var(--sec) 0;text-align:center}
+.testi__q{max-width:46rem;margin:1.4rem auto 0;min-height:12rem}
+.tq{display:none}.tq.on{display:block;animation:fade .6s}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.tq p{font-size:clamp(1.5rem,3vw,2.4rem);font-weight:600;letter-spacing:-.045em;line-height:1.15}
+.tq footer{margin-top:1.6rem;font-size:.9rem}
+.tq footer span{display:block;color:var(--muted);font-weight:500}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:1.8rem}
+.dots button{width:9px;height:9px;border-radius:50%;border:0;background:var(--line);cursor:pointer;padding:0;transition:background .3s}
+.dots button.on{background:var(--ink)}
+
+/* faq */
+.faq{background:var(--black);color:#f3efe6;padding:var(--sec) 0}
+.faq__grid{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(28px,5vw,72px)}
+.acc details{border-bottom:1px solid rgba(255,255,255,.16)}
+.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1.2rem;padding:1.4rem 0;font-size:clamp(1.2rem,2vw,1.6rem);font-weight:600;letter-spacing:-.035em}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";font-weight:500;transition:transform .3s}
+.acc details[open] summary::after{transform:rotate(45deg)}
+.acc details p{color:#bdb6ad;padding-bottom:1.4rem;max-width:34rem}
+
+/* cta */
+.cta{padding:var(--sec) 0 0}
+.cta h2{font-size:clamp(3rem,9vw,8rem);letter-spacing:-.065em;line-height:.9;max-width:9em}
+.cta__img{position:relative;margin-top:clamp(36px,5vw,64px);color:#fff}
+.cta__img img{width:100%;aspect-ratio:21/9;object-fit:cover}
+.cta__img a{position:absolute;left:var(--pad);top:var(--pad)}
+.cta__form{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:.8rem;margin-top:1.6rem}
+.cta__form input,.cta__form select{font:inherit;font-size:.95rem;background:transparent;border:0;border-bottom:1px solid var(--line);padding:.8rem 0;color:var(--ink);border-radius:0;width:100%}
+.cta__form input:focus,.cta__form select:focus{outline:0;border-color:var(--ink)}
+.cta__form button{font:inherit;font-weight:600;background:var(--ink);color:#fff;border:0;padding:.8rem 1.4rem;cursor:pointer}
+
+/* rodapé */
+.footer{padding:clamp(56px,8vw,96px) 0 1.2rem;overflow:hidden}
+.footer__grid{display:grid;grid-template-columns:1fr 1fr 1fr 1.5fr;gap:2rem;font-size:.95rem}
+.footer h4{font-size:.8rem;font-weight:700;margin-bottom:.8rem}
+.footer li{list-style:none;margin-bottom:.25rem;font-weight:600}
+.footer li a:hover{text-decoration:underline}
+.footer address{font-style:normal;font-weight:600}
+.news{display:flex;border-bottom:1px solid var(--ink);margin-top:.4rem}
+.news input{flex:1;font:inherit;font-size:.9rem;background:transparent;border:0;padding:.6rem 0;min-width:0}
+.news button{background:none;border:0;font-size:1.3rem;cursor:pointer}
+.giant{font-size:clamp(5rem,26vw,24rem);font-weight:700;letter-spacing:-.075em;line-height:.78;margin:clamp(48px,7vw,96px) 0 1rem -.05em;white-space:nowrap}
+.giant sup{font-size:.28em;vertical-align:1.6em;letter-spacing:0}
+.footer__bar{display:flex;justify-content:space-between;font-size:.8rem;font-weight:600}
+
+.wa{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 28px rgba(0,0,0,.25);transition:transform .25s}
+.wa:hover{transform:scale(1.07)}.wa svg{width:30px;height:30px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+@media (max-width:960px){
+  .nav{mix-blend-mode:normal}
+  .nav__in{grid-template-columns:1fr auto}
+  .nav__links,.nav__end{display:none}.burger{display:block}
+  .nav{transition:background .3s,color .3s}
+  .nav.solid,.nav.open{background:var(--bg);color:var(--ink)}.nav.solid .burger,.nav.open .burger{color:var(--ink)}
+  .nav.solid{border-bottom:1px solid var(--line)}
+  .nav.open .nav__links{display:flex;flex-direction:column;gap:0;position:absolute;top:56px;left:0;right:0;background:var(--bg);padding:.4rem var(--pad) 1.2rem;border-bottom:1px solid var(--line);font-size:1.1rem}
+  .nav.open .nav__links a{padding:.9rem 0;border-bottom:1px solid var(--line)}
+  .pair{grid-template-columns:1fr}.pair__small{display:none}
+  .services__head,.faq__grid{grid-template-columns:1fr}
+  .srow{grid-template-columns:auto 1fr}.srow img{grid-column:1/-1}
+  .cta__form{grid-template-columns:1fr 1fr}
+  .footer__grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .hero p{left:var(--pad);right:var(--pad);bottom:64px}
+  .hero h1{font-size:12.4vw}
+  .pgrid{grid-template-columns:1fr}.pgrid article:nth-child(even){margin-top:0}
+  .full{height:60svh}
+  .cta__img img{aspect-ratio:4/3}
+  .cta__form{grid-template-columns:1fr}
+  .footer__grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.rv{opacity:1;transform:none;transition:none}.hero>img{animation:none;transform:none}.tq.on{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a href="#topo" class="logo" aria-label="Abrigo — início">Abrigo®</a>
+    <nav class="nav__links" aria-label="Menu"><a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#duvidas">Dúvidas</a></nav>
+    <a class="nav__end" href="#contato">Contato</a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="topo">
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=70" srcset="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=65 800w, https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=70 1600w" sizes="100vw" width="1600" height="1000" alt="Sala sofisticada com sofá de couro, quadros e iluminação quente" fetchpriority="high">
+  <h1>Onde interiores atemporais começam</h1>
+  <p>No Abrigo, cada espaço é pensado para entregar conforto, equilíbrio e uma vida elegante sem esforço.</p>
+  <small>© 2026</small>
+</section>
+
+<section class="mani" id="sobre">
+  <div class="wrap">
+    <p id="mani">O Abrigo transforma interiores em espaços cuidadosamente curados, que equilibram conforto, beleza e personalidade. Unimos design de alto padrão a detalhes pensados para criar casas que parecem naturalmente elegantes.</p>
+    <div class="pair">
+      <div>
+        <h3 class="rv">Onde o luxo<br>tem cara de casa</h3>
+        <img class="pair__small rv d1" src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=600&q=60" width="600" height="720" loading="lazy" alt="Sala com sofá azul e luz natural">
+      </div>
+      <div>
+        <img class="pair__big rv" src="https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&fit=crop&w=1100&q=65" width="1100" height="1180" loading="lazy" alt="Sala com luminárias de palha e tons terrosos">
+        <a class="btn rv" href="#projetos">Ver projetos →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<img class="full" src="https://images.unsplash.com/photo-1616137466211-f939a420be84?auto=format&fit=crop&w=1800&q=60" width="1800" height="1000" loading="lazy" alt="Sala com janelas amplas e luz do fim de tarde">
+
+<section class="projects" id="projetos">
+  <div class="wrap">
+    <div class="projects__head"><span class="cap rv">Projetos em destaque</span><h2 class="rv d1">Pensados com cuidado, vividos com beleza</h2></div>
+    <div class="pgrid">
+      <a class="proj rv" href="#contato"><div class="proj__top"><h3>Residência Gávea</h3><span class="cap">Ver projeto</span></div><div class="proj__img"><img src="https://images.unsplash.com/photo-1615874959474-d609969a20ed?auto=format&fit=crop&w=800&q=60" width="800" height="920" loading="lazy" alt="Quarto com plantas e roupa de cama clara"></div></a>
+      <a class="proj rv d1" href="#contato"><div class="proj__top"><h3>Cobertura Leblon</h3><span class="cap">Ver projeto</span></div><div class="proj__img"><img src="https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=800&q=60" width="800" height="920" loading="lazy" alt="Sala com escada vazada e vista para a piscina"></div></a>
+      <a class="proj rv" href="#contato"><div class="proj__top"><h3>Apartamento Ipanema</h3><span class="cap">Ver projeto</span></div><div class="proj__img"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=60" width="800" height="920" loading="lazy" alt="Poltrona amarela em sala clara"></div></a>
+      <a class="proj rv d1" href="#contato"><div class="proj__top"><h3>Casa Joá</h3><span class="cap">Ver projeto</span></div><div class="proj__img"><img src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?auto=format&fit=crop&w=800&q=60" width="800" height="920" loading="lazy" alt="Escada de madeira com luminárias pendentes"></div></a>
+    </div>
+    <div class="center rv"><a class="btn" href="#contato">Ver todos os projetos →</a></div>
+  </div>
+</section>
+
+<section class="services" id="servicos">
+  <div class="wrap">
+    <div class="services__head"><span class="cap rv">Serviços</span><h2 class="rv d1">Transformando ideias em espaços atemporais</h2></div>
+    <article class="srow rv"><b>01</b><div><h3>Design de interiores</h3><p>Interiores curados que equilibram elegância, conforto e funcionalidade para a vida moderna.</p></div><img src="https://images.unsplash.com/photo-1618219908412-a29a1bb7b86e?auto=format&fit=crop&w=800&q=60" width="800" height="600" loading="lazy" alt="Hall com aparador de palhinha e espelho redondo"></article>
+    <article class="srow rv"><b>02</b><div><h3>Planejamento de espaços</h3><p>Layouts que tiram o melhor de cada metro, com fluxos naturais e marcenaria inteligente.</p></div><img src="https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=800&q=60" width="800" height="600" loading="lazy" alt="Sala de jantar integrada com luminárias"></article>
+    <article class="srow rv"><b>03</b><div><h3>Curadoria de mobiliário</h3><p>Peças autorais, design brasileiro e achados especiais escolhidos para durar gerações.</p></div><img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=800&q=60" width="800" height="600" loading="lazy" alt="Poltrona cinza com pés de madeira"></article>
+  </div>
+</section>
+
+<img class="full" src="https://images.unsplash.com/photo-1600566753151-384129cf4e3e?auto=format&fit=crop&w=1800&q=60" width="1800" height="1000" loading="lazy" alt="Sala ampla integrada à área da piscina">
+
+<section class="testi">
+  <div class="wrap">
+    <span class="cap rv">Depoimentos</span>
+    <h2 class="rv d1" style="max-width:13em;margin:.6rem auto 0">Quem valoriza bom design confia no Abrigo</h2>
+    <div class="testi__q rv d2">
+      <blockquote class="tq on"><p>“O Abrigo mudou completamente a sensação da nossa casa. Cada detalhe parece pensado e o resultado é ao mesmo tempo elegante e acolhedor.”</p><footer>Isabela Monteiro<span>Cobertura no Leblon</span></footer></blockquote>
+      <blockquote class="tq"><p>“Eles têm um olhar raro. Entregaram uma casa que parece nossa há anos, mesmo tendo acabado de ficar pronta.”</p><footer>Fernando Abreu<span>Casa no Joá</span></footer></blockquote>
+      <blockquote class="tq"><p>“Profissionalismo do começo ao fim. A obra foi impecável e o apartamento ficou lindo.”</p><footer>Paula Guimarães<span>Apartamento em Ipanema</span></footer></blockquote>
+    </div>
+    <div class="dots" id="dots"><button class="on" aria-label="Depoimento 1"></button><button aria-label="Depoimento 2"></button><button aria-label="Depoimento 3"></button></div>
+  </div>
+</section>
+
+<section class="faq" id="duvidas">
+  <div class="wrap faq__grid">
+    <div><span class="cap rv">Dúvidas</span><h2 class="rv d1" style="margin-top:.6rem">Suas perguntas respondidas</h2></div>
+    <div class="acc rv d1">
+      <details open><summary>Quais serviços o Abrigo oferece?</summary><p>Projeto de interiores, planejamento de espaços, curadoria de mobiliário, styling e acompanhamento completo de obra para residências.</p></details>
+      <details><summary>Vocês trabalham com estilos diferentes?</summary><p>Sim. Nosso trabalho parte de quem vai morar ali, do contemporâneo ao clássico, sempre com a mesma atenção aos detalhes.</p></details>
+      <details><summary>O Abrigo cuida do projeto do início ao fim?</summary><p>Cuidamos. Do primeiro estudo à última almofada, com um único ponto de contato para você.</p></details>
+      <details><summary>Fazem consultoria antes de fechar o projeto?</summary><p>Sim, a primeira conversa é gratuita e serve para entendermos o escopo e o investimento.</p></details>
+      <details><summary>Quanto tempo leva um projeto?</summary><p>Em média de 2 a 4 meses de projeto, dependendo do tamanho e da complexidade.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contato">
+  <div class="wrap">
+    <h2 class="rv">Comece sua jornada de interiores</h2>
+    <div class="cta__img rv"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1600&q=60" width="1600" height="686" loading="lazy" alt="Cozinha clara com bancada de mármore"><a class="btn" href="https://wa.me/5521999999999?text=Ol%C3%A1!%20Quero%20iniciar%20um%20projeto." target="_blank" rel="noopener">Iniciar um projeto →</a></div>
+    <form class="cta__form rv" id="form">
+      <input name="nome" required autocomplete="name" placeholder="Nome" aria-label="Nome">
+      <input name="tel" required inputmode="tel" autocomplete="tel" placeholder="WhatsApp" aria-label="WhatsApp">
+      <select name="tipo" aria-label="Tipo de projeto"><option>Apartamento</option><option>Casa</option><option>Cobertura</option><option>Só curadoria</option></select>
+      <button type="submit">Enviar pelo WhatsApp</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div><h4>Contato</h4><address>Rua Dias Ferreira, 400<br>Leblon, Rio de Janeiro</address></div>
+      <div><h4>Navegue</h4><ul><li><a href="#projetos">Projetos</a></li><li><a href="#sobre">Sobre</a></li><li><a href="#servicos">Serviços</a></li><li><a href="#contato">Contato</a></li></ul></div>
+      <div><h4>Redes</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">Pinterest</a></li><li><a href="https://wa.me/5521999999999" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
+      <div><h4>Receba nossas novidades</h4><form class="news" onsubmit="event.preventDefault();window.open('https://wa.me/5521999999999?text='+encodeURIComponent('Quero receber as novidades do Abrigo!'),'_blank','noopener')"><input placeholder="Seu WhatsApp" aria-label="Seu WhatsApp"><button aria-label="Enviar">→</button></form></div>
+    </div>
+    <div class="giant" aria-hidden="true">ABRIGO<sup>®</sup></div>
+    <div class="footer__bar"><span>Abrigo © 2026</span><span>(21) 99999-9999</span></div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/5521999999999?text=Ol%C3%A1!%20Vim%20pelo%20site." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.7 14.3c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.5-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg></a>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav'),b=document.getElementById('burger');
+  b.addEventListener('click',function(){b.setAttribute('aria-expanded',nav.classList.toggle('open'))});
+  nav.querySelectorAll('.nav__links a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open')})});
+  var hero=document.querySelector('.hero');function sol(){nav.classList.toggle('solid',scrollY>(hero?hero.offsetHeight-60:400))}addEventListener('scroll',sol,{passive:true});sol();
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'}):null;
+  document.querySelectorAll('.rv').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+  // manifesto acende palavra por palavra
+  var m=document.getElementById('mani');m.innerHTML=m.textContent.split(' ').map(function(w){return '<span>'+w+'</span>'}).join(' ');
+  var ws=m.querySelectorAll('span'),tick=false;
+  function paint(){tick=false;var r=m.getBoundingClientRect(),vh=innerHeight;var p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.3)));var n=Math.round(p*ws.length);for(var i=0;i<ws.length;i++)ws[i].classList.toggle('on',i<n)}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ws.forEach(function(w){w.classList.add('on')})}
+  else{addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(paint)}},{passive:true});paint()}
+  // depoimentos (troca sozinho a cada 6s)
+  var tq=document.querySelectorAll('.tq'),dots=document.querySelectorAll('#dots button'),k=0,timer;
+  function show(n){tq[k].classList.remove('on');dots[k].classList.remove('on');k=(n+tq.length)%tq.length;tq[k].classList.add('on');dots[k].classList.add('on')}
+  function auto(){clearInterval(timer);timer=setInterval(function(){show(k+1)},6000)}
+  dots.forEach(function(d,i){d.addEventListener('click',function(){show(i);auto()})});auto();
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();var f=e.target;
+    var t='Olá! Sou '+f.nome.value+'. Quero iniciar um projeto: '+f.tipo.value+'. Meu WhatsApp: '+f.tel.value;
+    window.open('https://wa.me/5521999999999?text='+encodeURIComponent(t),'_blank','noopener')});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Morada Imóveis — Casas e apartamentos para comprar e alugar | Florianópolis</title>
+<meta name="description" content="Imobiliária em Florianópolis com 230+ famílias atendidas. Casas, apartamentos e coberturas para comprar ou alugar. Agende uma visita grátis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1600&q=70" imagesrcset="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=800&q=65 800w, https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1600&q=70 1600w" imagesizes="100vw">
+<style>
+:root{--bg:#fff;--bg2:#f1f1f1;--ink:#132428;--ink2:#263f44;--muted:#5d6b6e;--line:rgba(19,36,40,.12);--yel:#fdef5c;--font:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;--r:16px;--wrap:1280px;--pad:clamp(20px,4vw,40px);--sec:clamp(72px,10vw,120px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:var(--pad)}
+h1,h2,h3{font-weight:400;line-height:1.15;letter-spacing:-.02em}
+h1{font-size:clamp(2.5rem,5.6vw,4.2rem)}
+h2{font-size:clamp(2rem,4vw,3rem)}
+h3{font-size:1.15rem;font-weight:500;letter-spacing:-.01em}
+.chip{display:inline-flex;align-items:center;gap:.45rem;background:var(--yel);color:var(--ink);padding:.3rem .8rem;border-radius:99px;font-size:.75rem;font-weight:500;margin-bottom:1.1rem}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.85rem 1.4rem;border-radius:99px;font-size:.9rem;font-weight:500;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn--yel{background:var(--yel);color:var(--ink)}
+.btn--ink{background:var(--ink);color:#fff}.btn--ink:hover{background:var(--ink2)}
+.btn--white{background:#fff;color:var(--ink)}
+.btn svg{width:16px;height:16px}
+
+/* nav */
+.nav{position:absolute;inset:0 0 auto;z-index:50;color:#fff}
+.nav__in{display:flex;align-items:center;justify-content:space-between;height:84px}
+.logo{display:flex;align-items:center;gap:.5rem;font-weight:600;font-size:1.25rem;letter-spacing:-.02em}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--yel);display:grid;place-items:center}
+.logo i svg{width:18px;height:18px;color:var(--ink)}
+.nav__links{display:flex;gap:2rem;font-size:.9rem}
+.nav__links a{opacity:.88}.nav__links a:hover{opacity:1}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);cursor:pointer}
+.burger span{display:block;width:18px;height:2px;background:#fff;margin:4px auto;transition:.3s}
+
+/* hero */
+.hero{position:relative;min-height:min(100svh,880px);display:flex;align-items:flex-end;color:#fff;padding:110px 0 clamp(32px,5vw,56px);isolation:isolate;overflow:hidden;border-radius:0 0 28px 28px}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(10,20,22,.72),rgba(10,20,22,.05) 55%),linear-gradient(180deg,rgba(10,20,22,.45),transparent 25%)}
+.hero__in{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem}
+.hero h1 b{display:inline-grid;place-items:center;width:.85em;height:.85em;border-radius:50%;background:var(--yel);vertical-align:middle;margin-left:.15em}
+.hero h1 b svg{width:.5em;height:.5em;color:var(--ink)}
+.hero .btn{margin-top:1.6rem}
+.fcard{background:#fff;color:var(--ink);border-radius:var(--r);padding:.7rem;width:250px;flex:none;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.fcard img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px}
+.fcard b{display:block;font-size:1.7rem;font-weight:500;margin:.5rem .3rem 0;letter-spacing:-.02em}
+.fcard span{display:block;font-size:.8rem;color:var(--muted);margin:0 .3rem .3rem;line-height:1.4}
+
+/* tipos */
+.types{overflow:hidden;padding:1.6rem 0;border-bottom:1px solid var(--line)}
+.types__track{display:flex;gap:2.4rem;width:max-content;animation:mq 30s linear infinite}
+.types span{display:flex;align-items:center;gap:.8rem;font-size:clamp(1.2rem,2.4vw,1.8rem);white-space:nowrap}
+.types span::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fdef5c'%3E%3Cpath d='M12 4 3 11h3v8h12v-8h3z'/%3E%3C/svg%3E") center/14px no-repeat}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sobre */
+.about{padding:var(--sec) 0}
+.about__head{display:grid;grid-template-columns:1fr 2fr;gap:2rem;align-items:start}
+.about__head h2{font-size:clamp(1.6rem,3.2vw,2.5rem)}
+.bento{display:grid;grid-template-columns:1.1fr .9fr 1.1fr;gap:14px;margin-top:clamp(32px,4vw,52px)}
+.bento>img{width:100%;height:100%;min-height:320px;object-fit:cover;border-radius:var(--r)}
+.bstats{display:grid;gap:14px}
+.bstat{border-radius:var(--r);padding:1.3rem;background:var(--bg2);display:flex;justify-content:space-between;align-items:flex-end;gap:1rem}
+.bstat b{white-space:nowrap;font-size:clamp(1.6rem,2.6vw,2.4rem);font-weight:500;letter-spacing:-.03em;line-height:1}
+.bstat span{font-size:.8rem;color:var(--muted);text-align:right;line-height:1.35;max-width:9rem}
+.bstat--y{background:var(--yel)}
+.bstat--d{background:var(--ink);color:#fff}.bstat--d span{color:#b9c6c8}
+
+/* passos */
+.steps{padding:var(--sec) 0;background:var(--bg2);text-align:center;overflow:hidden}
+.steps__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:clamp(36px,5vw,60px);text-align:left}
+.scard{position:relative;background:#fff;border-radius:var(--r);padding:1.4rem;min-height:300px;overflow:hidden;display:flex;flex-direction:column;transition:transform .4s}
+.scard:nth-child(even){background:var(--yel);transform:rotate(2deg)}
+.scard:nth-child(odd){transform:rotate(-1.5deg)}
+.scard:hover{transform:rotate(0) translateY(-6px)}
+.scard i{width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--yel);display:grid;place-items:center}
+.scard i svg{width:22px;height:22px}
+.scard em{position:absolute;right:-6px;top:56px;font-style:normal;font-size:7rem;font-weight:500;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(19,36,40,.18);letter-spacing:-.05em}
+.scard h3{margin-top:auto}
+.scard p{font-size:.86rem;color:var(--muted);margin-top:.4rem}
+.scard:nth-child(even) p{color:var(--ink2)}
+
+/* imóveis */
+.list{padding:var(--sec) 0}
+.list__head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap}
+.filters{display:flex;gap:.4rem;background:var(--bg2);padding:.3rem;border-radius:99px}
+.filters button{border:0;background:none;font:inherit;font-size:.85rem;padding:.5rem 1.1rem;border-radius:99px;cursor:pointer;color:var(--muted)}
+.filters button.on{background:var(--ink);color:#fff}
+.lgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:clamp(28px,4vw,44px)}
+.home{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff;transition:box-shadow .3s,transform .3s}
+.home:hover{box-shadow:0 18px 40px rgba(19,36,40,.12);transform:translateY(-4px)}
+.home.hide{display:none}
+.home__img{position:relative;aspect-ratio:4/3;overflow:hidden}
+.home__img img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.home:hover img{transform:scale(1.05)}
+.home__img span{position:absolute;left:12px;top:12px;background:#fff;border-radius:99px;padding:.25rem .7rem;font-size:.72rem;font-weight:500}
+.home__img span.v{background:var(--yel)}
+.home__body{padding:1.1rem 1.2rem 1.2rem}
+.home__price{font-size:1.35rem;font-weight:500;letter-spacing:-.02em}
+.home__price small{font-size:.8rem;color:var(--muted);font-weight:400}
+.home__addr{font-size:.82rem;color:var(--muted);margin-bottom:.8rem}
+.home__specs{display:flex;gap:1rem;font-size:.8rem;color:var(--ink2);border-top:1px solid var(--line);padding-top:.8rem}
+.list .center{text-align:center;margin-top:2.4rem}
+
+/* depoimentos */
+.testi{background:var(--ink);color:#fff;padding:var(--sec) 0;border-radius:28px;margin:0 clamp(8px,1.4vw,16px)}
+.testi h2{text-align:center;max-width:18em;margin:0 auto}
+.testi .chip{display:flex;width:max-content;margin:0 auto 1.1rem}
+.testi__grid{display:grid;grid-template-columns:1fr 2fr;gap:clamp(24px,4vw,56px);margin-top:clamp(36px,5vw,56px);align-items:start}
+.rating b{display:block;font-size:clamp(3rem,6vw,4.4rem);font-weight:500;color:var(--yel);letter-spacing:-.04em;line-height:1}
+.rating .stars{color:var(--yel);letter-spacing:3px}
+.rating p{font-size:.88rem;color:#b9c6c8;margin-top:1rem;max-width:20rem}
+.qs{position:relative}
+.q{display:none}.q.on{display:block;animation:fade .6s}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.q .stars{color:var(--yel);letter-spacing:3px}
+.q p{font-size:clamp(1.2rem,2.2vw,1.6rem);line-height:1.45;margin:1rem 0 1.6rem}
+.q footer{display:flex;align-items:center;gap:.8rem;font-size:.9rem}
+.q footer i{width:44px;height:44px;border-radius:50%;background:var(--yel);color:var(--ink);display:grid;place-items:center;font-style:normal;font-weight:600}
+.q footer span{display:block;color:#b9c6c8;font-size:.8rem}
+.qnav{display:flex;gap:.5rem;margin-top:1.6rem}
+.qnav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:none;color:#fff;cursor:pointer;font-size:1rem}
+.qnav button:hover{background:var(--yel);color:var(--ink);border-color:var(--yel)}
+
+/* por que */
+.why{padding:var(--sec) 0}
+.why__img{width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:var(--r);margin-top:clamp(28px,4vw,44px)}
+.why__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.wcard{border:1px solid var(--line);border-radius:var(--r);padding:1.3rem}
+.wcard i{width:30px;height:30px;border-radius:8px;background:var(--yel);display:grid;place-items:center;margin-bottom:.9rem;font-style:normal;font-weight:600;font-size:.9rem}
+.wcard p{font-size:.88rem;color:var(--muted);margin-top:.3rem}
+
+/* faq */
+.faq{padding:0 0 var(--sec);text-align:center}
+.faq__grid{display:grid;grid-template-columns:1fr 1.3fr;gap:18px;margin-top:clamp(32px,4vw,48px);text-align:left}
+.faq__grid>img{width:100%;height:100%;min-height:300px;object-fit:cover;border-radius:var(--r)}
+.acc details{background:var(--bg2);border-radius:12px;margin-bottom:10px;transition:background .3s}
+.acc details[open]{background:var(--ink);color:#fff}
+.acc summary{list-style:none;cursor:pointer;display:flex;gap:.8rem;align-items:center;padding:1rem 1.2rem;font-weight:500}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::before{content:"+";flex:none;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-weight:400;transition:transform .3s}
+.acc details[open] summary::before{background:var(--yel);transform:rotate(45deg)}
+.acc details p{padding:0 1.2rem 1.2rem 3.2rem;font-size:.9rem;color:#c8d3d4}
+
+/* cta */
+.cta{padding:0 0 var(--sec)}
+.cta__box{position:relative;border-radius:28px;overflow:hidden;color:#fff;padding:clamp(36px,6vw,72px);isolation:isolate;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.cta__box>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.cta__box::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(19,36,40,.95),rgba(19,36,40,.6))}
+.cta h2 span{color:var(--yel)}
+.cta p{color:#c8d3d4;margin-top:1rem;max-width:28rem}
+.form{background:#fff;color:var(--ink);border-radius:var(--r);padding:clamp(20px,2.6vw,30px);display:grid;gap:.8rem}
+.form h3{font-size:1.3rem}
+.form label{display:grid;gap:.3rem;font-size:.78rem;font-weight:500;color:var(--muted)}
+.form input,.form select{font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg2);border:1px solid transparent;padding:.75rem .9rem;border-radius:10px;width:100%}
+.form input:focus,.form select:focus{outline:0;border-color:var(--ink)}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.form button{border:0;cursor:pointer;font-family:inherit;justify-content:center;margin-top:.3rem}
+
+/* rodapé */
+.footer{background:var(--ink);color:#c8d3d4;padding:clamp(56px,8vw,88px) 0 1.6rem;border-radius:28px 28px 0 0;overflow:hidden;position:relative}
+.footer__grid{display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:2rem;position:relative;z-index:1}
+.footer h4{color:#fff;font-weight:500;font-size:.95rem;margin-bottom:1rem}
+.footer p{font-size:.88rem;max-width:22rem}
+.footer li{list-style:none;margin-bottom:.5rem;font-size:.9rem}
+.footer li a:hover{color:var(--yel)}
+.news{display:flex;gap:.5rem;margin-top:.4rem}
+.news input{flex:1;min-width:0;font:inherit;font-size:.88rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:99px;padding:.7rem 1rem;color:#fff}
+.giant{font-size:clamp(5rem,20vw,17rem);font-weight:500;letter-spacing:-.06em;line-height:.8;color:rgba(255,255,255,.06);text-align:center;margin-top:2rem;user-select:none}
+.footer__bar{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;opacity:.7;margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.1)}
+
+.wa{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 28px rgba(0,0,0,.25);transition:transform .25s}
+.wa:hover{transform:scale(1.07)}.wa svg{width:30px;height:30px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.scard.in:nth-child(even){transform:rotate(2deg)}.scard.in:nth-child(odd){transform:rotate(-1.5deg)}.scard.in:hover{transform:translateY(-6px)}.home.in:hover{transform:translateY(-4px)}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+@media (max-width:960px){
+  .nav__links,.nav .btn{display:none}.burger{display:block}
+  .nav.open .nav__links{display:flex;flex-direction:column;gap:0;position:absolute;top:84px;left:var(--pad);right:var(--pad);background:#fff;color:var(--ink);border-radius:var(--r);padding:.6rem 1.2rem;box-shadow:0 20px 40px rgba(0,0,0,.2)}
+  .nav.open .nav__links a{padding:.9rem 0;border-bottom:1px solid var(--line)}
+  .nav.open .nav__links a:last-child{border:0}
+  .hero__in{flex-direction:column;align-items:flex-start}
+  .fcard{display:none}
+  .about__head{grid-template-columns:1fr}
+  .bento{grid-template-columns:1fr 1fr}.bento>img:last-child{display:none}
+  .steps__grid{grid-template-columns:1fr 1fr}
+  .lgrid{grid-template-columns:1fr 1fr}
+  .testi__grid,.faq__grid,.cta__box{grid-template-columns:1fr}
+  .faq__grid>img{min-height:220px;aspect-ratio:16/9}
+  .footer__grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .bento,.steps__grid,.lgrid,.why__grid{grid-template-columns:1fr}
+  .bento>img{min-height:240px}
+  .scard{min-height:220px}
+  .why__img{aspect-ratio:4/3}
+  .form .row{grid-template-columns:1fr}
+  .footer__grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.rv{opacity:1;transform:none;transition:none}.types__track{animation:none}.q.on{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a href="#topo" class="logo" aria-label="Morada Imóveis — início"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg></i>Morada</a>
+    <nav class="nav__links" aria-label="Menu"><a href="#sobre">Sobre</a><a href="#imoveis">Imóveis</a><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a><a href="#visita">Contato</a></nav>
+    <a class="btn btn--yel" href="#visita">Agendar visita</a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="topo">
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1600&q=70" srcset="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=800&q=65 800w, https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1600&q=70 1600w" sizes="100vw" width="1600" height="1000" alt="Casa de madeira com luzes acesas ao entardecer" fetchpriority="high">
+  <div class="wrap hero__in">
+    <div>
+      <h1 class="rv">Um imóvel feito<br>para o seu jeito de viver<b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg></b></h1>
+      <a class="btn btn--white rv d1" href="#imoveis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/></svg>Ver imóveis</a>
+    </div>
+    <div class="fcard rv d2">
+      <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=500&q=60" width="500" height="312" alt="Casa branca com varanda e jardim">
+      <b>+ R$ 50 mil</b><span>em média a mais na venda para os nossos clientes</span>
+    </div>
+  </div>
+</section>
+
+<div class="types" aria-label="Tipos de imóvel"><div class="types__track"><span>Casa de família</span><span>Apartamento</span><span>Cobertura</span><span>Studio</span><span>Casa na praia</span><span>Sala comercial</span><span aria-hidden="true">Casa de família</span><span aria-hidden="true">Apartamento</span><span aria-hidden="true">Cobertura</span><span aria-hidden="true">Studio</span><span aria-hidden="true">Casa na praia</span><span aria-hidden="true">Sala comercial</span></div></div>
+
+<section class="about" id="sobre">
+  <div class="wrap">
+    <div class="about__head">
+      <span class="chip rv">Sobre a Morada</span>
+      <h2 class="rv d1">Seja um studio aconchegante ou uma casa grande para a família, a gente encontra o lugar certo para você.</h2>
+    </div>
+    <div class="bento">
+      <img class="rv" src="https://images.unsplash.com/photo-1600047509358-9dc75507daeb?auto=format&fit=crop&w=700&q=60" width="700" height="800" loading="lazy" alt="Fachada de casa moderna com garagem">
+      <div class="bstats">
+        <div class="bstat rv d1"><b>R$ 75 mi</b><span>em imóveis negociados</span></div>
+        <div class="bstat bstat--y rv d2"><b data-count="120">120+</b><span>imóveis vendidos por ano</span></div>
+        <div class="bstat bstat--d rv d3"><b data-count="230">230+</b><span>famílias com a chave na mão</span></div>
+      </div>
+      <img class="rv d2" src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=700&q=60" width="700" height="800" loading="lazy" alt="Casa branca com piscina e coqueiros">
+    </div>
+  </div>
+</section>
+
+<section class="steps" id="como">
+  <div class="wrap">
+    <span class="chip rv">Como funciona</span>
+    <h2 class="rv d1">Encontrar sua casa nova<br>nunca foi tão fácil</h2>
+    <div class="steps__grid">
+      <div class="scard rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></i><em>01</em><h3>Conte o que procura</h3><p>Bairro, tamanho, orçamento. A gente filtra e manda só o que faz sentido.</p></div>
+      <div class="scard rv d1"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/></svg></i><em>02</em><h3>Escolha seus favoritos</h3><p>Fotos reais, vídeo e planta de cada imóvel direto no seu WhatsApp.</p></div>
+      <div class="scard rv d2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></i><em>03</em><h3>Agende a visita</h3><p>Um corretor acompanha você em todas as visitas, no horário que for melhor.</p></div>
+      <div class="scard rv d3"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/></svg></i><em>04</em><h3>Pegue as chaves</h3><p>Cuidamos da documentação e do financiamento até a mudança.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="list" id="imoveis">
+  <div class="wrap">
+    <div class="list__head">
+      <div><span class="chip rv">Imóveis disponíveis</span><h2 class="rv d1">Destaques em Florianópolis</h2></div>
+      <div class="filters rv d2" id="filters"><button class="on" data-f="all">Todos</button><button data-f="venda">Venda</button><button data-f="aluguel">Aluguel</button></div>
+    </div>
+    <div class="lgrid">
+      <article class="home rv" data-t="venda"><div class="home__img"><img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=700&q=60" width="700" height="525" loading="lazy" alt="Casa moderna com piscina"><span class="v">Venda</span></div><div class="home__body"><div class="home__price">R$ 3.850.000</div><div class="home__addr">Jurerê Internacional · Florianópolis</div><div class="home__specs"><span>4 suítes</span><span>380 m²</span><span>3 vagas</span></div></div></article>
+      <article class="home rv d1" data-t="aluguel"><div class="home__img"><img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=700&q=60" width="700" height="525" loading="lazy" alt="Casa branca com piscina"><span>Aluguel</span></div><div class="home__body"><div class="home__price">R$ 14.500 <small>/mês</small></div><div class="home__addr">Lagoa da Conceição · Florianópolis</div><div class="home__specs"><span>3 suítes</span><span>260 m²</span><span>2 vagas</span></div></div></article>
+      <article class="home rv d2" data-t="venda"><div class="home__img"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=700&q=60" width="700" height="525" loading="lazy" alt="Sobrado branco com piscina"><span class="v">Venda</span></div><div class="home__body"><div class="home__price">R$ 2.190.000</div><div class="home__addr">Campeche · Florianópolis</div><div class="home__specs"><span>3 suítes</span><span>290 m²</span><span>2 vagas</span></div></div></article>
+      <article class="home rv" data-t="venda"><div class="home__img"><img src="https://images.unsplash.com/photo-1602343168117-bb8ffe3e2e9f?auto=format&fit=crop&w=700&q=60" width="700" height="525" loading="lazy" alt="Casa com piscina na frente"><span class="v">Venda</span></div><div class="home__body"><div class="home__price">R$ 1.640.000</div><div class="home__addr">Santo Antônio de Lisboa</div><div class="home__specs"><span>3 quartos</span><span>210 m²</span><span>2 vagas</span></div></div></article>
+      <article class="home rv d1" data-t="aluguel"><div class="home__img"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=700&q=60" width="700" height="525" loading="lazy" alt="Casa branca com piscina e jardim"><span>Aluguel</span></div><div class="home__body"><div class="home__price">R$ 9.800 <small>/mês</small></div><div class="home__addr">Cacupé · Florianópolis</div><div class="home__specs"><span>3 quartos</span><span>230 m²</span><span>2 vagas</span></div></div></article>
+      <article class="home rv d2" data-t="venda"><div class="home__img"><img src="https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?auto=format&fit=crop&w=700&q=60" width="700" height="525" loading="lazy" alt="Casa de tijolos com garagem dupla"><span class="v">Venda</span></div><div class="home__body"><div class="home__price">R$ 1.180.000</div><div class="home__addr">Córrego Grande · Florianópolis</div><div class="home__specs"><span>4 quartos</span><span>240 m²</span><span>2 vagas</span></div></div></article>
+    </div>
+    <div class="center rv"><a class="btn btn--ink" href="#visita">Quero receber mais opções</a></div>
+  </div>
+</section>
+
+<section class="testi">
+  <div class="wrap">
+    <span class="chip rv">Depoimentos</span>
+    <h2 class="rv d1">As palavras dos nossos clientes contam a história</h2>
+    <div class="testi__grid">
+      <div class="rating rv"><span class="stars">★★★★★</span><b>4,95</b><p>Nota média de mais de 300 avaliações no Google. Atendimento próximo do primeiro contato à entrega das chaves.</p></div>
+      <div class="qs rv d1">
+        <blockquote class="q on"><span class="stars">★★★★★</span><p>“Encontrei meu apartamento em três dias. Os filtros fizeram sentido, as fotos eram fiéis e a visita foi tranquila.”</p><footer><i>JM</i><div>Juliana Martins<span>Comprou em Coqueiros</span></div></footer></blockquote>
+        <blockquote class="q"><span class="stars">★★★★★</span><p>“Vendemos nossa casa em menos de um mês e por um valor acima do que esperávamos. Equipe muito séria.”</p><footer><i>CA</i><div>Carlos e Ana Ribeiro<span>Venderam no Campeche</span></div></footer></blockquote>
+        <blockquote class="q"><span class="stars">★★★★★</span><p>“Me mudei de São Paulo sem conhecer a cidade. Eles me mostraram cada bairro e acertaram em cheio.”</p><footer><i>FL</i><div>Fernanda Lopes<span>Alugou na Lagoa</span></div></footer></blockquote>
+        <div class="qnav"><button id="qprev" aria-label="Anterior">←</button><button id="qnext" aria-label="Próximo">→</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <span class="chip rv">Por que a Morada</span>
+    <h2 class="rv d1">A gente realiza o sonho<br>da casa própria</h2>
+    <img class="why__img rv" src="https://images.unsplash.com/photo-1600566753151-384129cf4e3e?auto=format&fit=crop&w=1500&q=60" width="1500" height="640" loading="lazy" alt="Sala ampla com vista para a piscina">
+    <div class="why__grid">
+      <div class="wcard rv"><i>✓</i><h3>Atendimento no horário certo</h3><p>Visitas também à noite e aos fins de semana, sem pressão.</p></div>
+      <div class="wcard rv d1"><i>✓</i><h3>Imóveis verificados</h3><p>Toda documentação conferida antes de chegar até você.</p></div>
+      <div class="wcard rv d2"><i>✓</i><h3>Financiamento facilitado</h3><p>Simulamos com os principais bancos e cuidamos da papelada.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="duvidas">
+  <div class="wrap">
+    <span class="chip rv">Dúvidas</span>
+    <h2 class="rv d1">Tire todas as suas dúvidas</h2>
+    <div class="faq__grid">
+      <img class="rv" src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=60" width="800" height="600" loading="lazy" alt="Sala de apartamento com cozinha integrada">
+      <div class="acc rv d1">
+        <details open><summary>Quanto custa para anunciar meu imóvel?</summary><p>Nada. Você só paga a comissão quando o negócio é fechado, e combinamos tudo por escrito antes.</p></details>
+        <details><summary>Vocês ajudam com o financiamento?</summary><p>Sim. Fazemos a simulação nos principais bancos e acompanhamos todo o processo até a assinatura.</p></details>
+        <details><summary>Posso visitar no fim de semana?</summary><p>Pode. Agendamos visitas de segunda a domingo, inclusive no início da noite.</p></details>
+        <details><summary>Os imóveis para alugar aceitam pet?</summary><p>Boa parte sim. Indicamos no anúncio e confirmamos com o proprietário antes da visita.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="visita">
+  <div class="wrap">
+    <div class="cta__box">
+      <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1500&q=55" width="1500" height="900" loading="lazy" alt="">
+      <div>
+        <span class="chip rv">Visita grátis</span>
+        <h2 class="rv d1">Pronto para agendar uma <span>visita grátis?</span></h2>
+        <p class="rv d2">Deixe seu contato e um corretor chama você no WhatsApp ainda hoje.</p>
+      </div>
+      <form class="form rv d1" id="form">
+        <h3>Agendar visita</h3>
+        <div class="row"><label>Nome<input name="nome" required autocomplete="name"></label><label>WhatsApp<input name="tel" required inputmode="tel" autocomplete="tel"></label></div>
+        <label>Quero<select name="tipo"><option>Comprar</option><option>Alugar</option><option>Vender meu imóvel</option></select></label>
+        <label>Bairro de interesse<input name="bairro" placeholder="Ex.: Lagoa, Campeche, Centro"></label>
+        <button class="btn btn--yel" type="submit">Enviar pelo WhatsApp</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div><a href="#topo" class="logo" style="color:#fff;margin-bottom:1rem"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg></i>Morada</a><p>Imobiliária em Florianópolis desde 2012. CRECI-SC 0000-J. Rua Bocaiúva, 2000 · Centro.</p></div>
+      <div><h4>Navegue</h4><ul><li><a href="#sobre">Sobre</a></li><li><a href="#imoveis">Imóveis</a></li><li><a href="#como">Como funciona</a></li><li><a href="#duvidas">Dúvidas</a></li></ul></div>
+      <div><h4>Novidades no WhatsApp</h4><p>Receba imóveis novos antes de todo mundo.</p><form class="news" onsubmit="event.preventDefault();window.open('https://wa.me/5548999999999?text='+encodeURIComponent('Quero receber imóveis novos!'),'_blank','noopener')"><input placeholder="Seu WhatsApp" aria-label="Seu WhatsApp"><button class="btn btn--yel" type="submit">Quero</button></form></div>
+    </div>
+    <div class="giant" aria-hidden="true">Morada</div>
+    <div class="footer__bar"><span>© 2026 Morada Imóveis · CNPJ 00.000.000/0001-00</span><span>(48) 99999-9999 · contato@moradaimoveis.com.br</span></div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/5548999999999?text=Ol%C3%A1!%20Vim%20pelo%20site." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.7 14.3c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.5-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg></a>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav'),b=document.getElementById('burger');
+  b.addEventListener('click',function(){b.setAttribute('aria-expanded',nav.classList.toggle('open'))});
+  nav.querySelectorAll('.nav__links a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open')})});
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'}):null;
+  document.querySelectorAll('.rv').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-count]').forEach(function(el){if(reduce||!io)return;var end=+el.dataset.count,suf=el.textContent.replace(/[0-9]/g,''),done=false;
+    new IntersectionObserver(function(es,o){if(!es[0].isIntersecting||done)return;done=true;o.disconnect();var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1400);el.textContent=Math.round(end*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(f)})(t0)}).observe(el)});
+  // filtro de imóveis
+  document.getElementById('filters').addEventListener('click',function(e){var f=e.target.dataset.f;if(!f)return;
+    this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===e.target)});
+    document.querySelectorAll('.home').forEach(function(h){h.classList.toggle('hide',f!=='all'&&h.dataset.t!==f)})});
+  // depoimentos
+  var qs=document.querySelectorAll('.q'),qi=0;
+  function show(n){qs[qi].classList.remove('on');qi=(n+qs.length)%qs.length;qs[qi].classList.add('on')}
+  document.getElementById('qprev').onclick=function(){show(qi-1)};document.getElementById('qnext').onclick=function(){show(qi+1)};
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();var f=e.target;
+    var t='Olá! Sou '+f.nome.value+'. Quero '+f.tipo.value.toLowerCase()+(f.bairro.value?' na região: '+f.bairro.value:'')+'. Meu WhatsApp: '+f.tel.value;
+    window.open('https://wa.me/5548999999999?text='+encodeURIComponent(t),'_blank','noopener')});
+})();
+</script>
+</body>
+</html>

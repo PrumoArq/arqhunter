@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Refaz Reformas — Reforma de cozinha, banheiro e casa completa | Campinas</title>
+<meta name="description" content="Reformas residenciais e comerciais em Campinas: cozinhas, banheiros, áreas externas e ampliações. Obra limpa, prazo no contrato e garantia. Orçamento grátis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1100&q=70" imagesrcset="https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=700&q=65 700w, https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1100&q=70 1100w" imagesizes="(max-width:900px) 100vw, 60vw">
+<style>
+:root{--bg:#f9f8f3;--paper:#fff;--ink:#141414;--muted:#66625a;--line:rgba(20,20,20,.1);--wine:#601717;--wine2:#4a1010;--brown:#423a2f;--black:#0d0d0d;--font:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--r:14px;--wrap:1320px;--pad:clamp(20px,3.4vw,36px);--sec:clamp(72px,10vw,128px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:var(--pad)}
+h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.05}
+h2{font-size:clamp(1.9rem,3.8vw,3rem)}
+h3{font-size:1.4rem;letter-spacing:-.025em}
+.kick{display:block;color:var(--wine);font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem}
+.center{text-align:center}
+.center h2{max-width:20em;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.4rem;border-radius:var(--r);font-weight:600;font-size:.92rem;transition:background .25s,transform .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn--wine{background:var(--wine);color:#fff}.btn--wine:hover{background:var(--wine2)}
+.btn--ink{background:var(--ink);color:#fff}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;background:rgba(249,248,243,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.nav__in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:60px;font-size:.88rem;font-weight:600}
+.logo{font-weight:700;letter-spacing:-.03em;font-size:1.05rem}
+.logo sup{font-size:.55em}
+.nav__links{display:flex;gap:1.6rem}
+.nav__links a:hover,.nav__end a:hover{color:var(--wine)}
+.nav__end{justify-self:end}
+.burger{display:none;justify-self:end;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;width:22px;height:2px;background:var(--ink);margin:5px auto;transition:.3s}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1.45fr;min-height:100svh;padding-top:60px}
+.hero__txt{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,4vw,48px) var(--pad)}
+.hero h1{font-size:clamp(3.2rem,7.4vw,7rem);font-weight:700;line-height:.9;letter-spacing:-.05em;text-transform:uppercase}
+.hero__foot{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem}
+.hero__foot p{max-width:22rem;font-weight:500;font-size:1.05rem}
+.hero__foot a{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none;font-size:1.2rem;transition:background .25s}
+.hero__foot a:hover{background:var(--wine);color:#fff}
+.hero__img{position:relative;overflow:hidden}
+.hero__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero__tag{position:absolute;left:20px;bottom:20px;background:var(--paper);border-radius:var(--r);padding:.8rem 1rem;display:flex;gap:.8rem;align-items:center;box-shadow:0 14px 30px rgba(0,0,0,.15)}
+.hero__tag b{font-size:1.8rem;letter-spacing:-.04em;line-height:1}
+.hero__tag span{font-size:.78rem;color:var(--muted);line-height:1.3}
+
+/* sobre */
+.about{padding:var(--sec) 0 clamp(40px,6vw,64px)}
+.about__grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.about h2{font-size:clamp(1.5rem,2.8vw,2.2rem);line-height:1.2;letter-spacing:-.025em}
+.about__grid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
+.marq{overflow:hidden;padding:0 0 var(--sec)}
+.marq__track{display:flex;gap:12px;width:max-content;animation:mq 50s linear infinite}
+.marq img{width:clamp(200px,22vw,300px);aspect-ratio:3/4;object-fit:cover;border-radius:10px}
+.marq:hover .marq__track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* serviços em abas */
+.services{padding:var(--sec) 0;background:var(--paper)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:clamp(32px,4vw,48px) 0 14px}
+.tabs button{font:inherit;font-weight:600;font-size:1rem;padding:1rem;border:0;border-radius:var(--r);background:var(--bg);cursor:pointer;transition:background .25s,color .25s}
+.tabs button.on{background:var(--wine);color:#fff}
+.panel{display:none;grid-template-columns:1fr 1.15fr;gap:clamp(20px,4vw,56px);background:var(--bg);border-radius:var(--r);padding:clamp(20px,3vw,36px);align-items:center}
+.panel.on{display:grid;animation:fade .5s}
+@keyframes fade{from{opacity:0}}
+.panel p{font-size:clamp(1.1rem,1.6vw,1.3rem);font-weight:500;letter-spacing:-.015em;line-height:1.4}
+.panel ul{list-style:none;margin-top:1.6rem;display:grid;gap:.6rem}
+.panel li{display:flex;gap:.6rem;align-items:center;font-size:.95rem;color:var(--muted)}
+.panel li::before{content:"";width:18px;height:18px;border-radius:50%;border:1.5px solid var(--wine);background:radial-gradient(circle,var(--wine) 0 3px,transparent 3.5px);flex:none}
+.panel img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+
+/* obras */
+.work{padding:var(--sec) 0}
+.case{margin-top:clamp(32px,4vw,56px)}
+.case__img{position:relative;border-radius:var(--r);overflow:hidden;color:#fff}
+.case__img img{width:100%;aspect-ratio:16/7.5;object-fit:cover;transition:transform 1.2s}
+.case:hover .case__img img{transform:scale(1.03)}
+.case__img::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.55),transparent 50%)}
+.case__img h3{position:absolute;left:0;right:0;bottom:clamp(16px,3vw,32px);z-index:1;text-align:center;font-size:clamp(2rem,5.6vw,4.4rem);letter-spacing:-.045em;font-weight:500}
+.case__row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.case__desc{background:var(--brown);color:#f1ece3;border-radius:var(--r);padding:clamp(18px,2.4vw,28px);font-size:1.02rem;line-height:1.5}
+.case__desc small{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem;font-size:.78rem;opacity:.7}
+.case__q{background:var(--paper);border-radius:var(--r);padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;justify-content:space-between;gap:1rem}
+.case__q p{font-size:1.02rem;font-weight:500}
+.case__q footer{display:flex;align-items:center;gap:.7rem;font-size:.9rem;font-weight:600}
+.case__q footer i{width:38px;height:38px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;font-style:normal;font-size:.8rem}
+.case__q footer span{display:block;font-weight:400;font-size:.8rem;color:var(--muted)}
+
+/* processo */
+.process{padding:var(--sec) 0;background:var(--paper)}
+.psteps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:clamp(32px,4vw,48px)}
+.pstep{background:var(--bg);border-radius:var(--r);padding:clamp(20px,2.4vw,30px);min-height:260px;display:flex;flex-direction:column}
+.pstep b{width:44px;height:44px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;font-size:.9rem}
+.pstep h3{margin-top:auto}
+.pstep p{color:var(--muted);font-size:.92rem;margin-top:.5rem}
+
+/* depoimentos */
+.testi{padding:var(--sec) 0}
+.tslide{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,56px);margin-top:clamp(32px,4vw,48px);align-items:center}
+.tava{width:clamp(160px,20vw,260px);aspect-ratio:3/4;border-radius:var(--r);background:var(--brown);color:#f1ece3;display:grid;place-items:center;font-size:clamp(3rem,6vw,4.4rem);font-weight:600;letter-spacing:-.04em;transition:background .5s}
+.tq{display:none}.tq.on{display:block;animation:fade .5s}
+.tq p{font-size:clamp(1.2rem,2.2vw,1.7rem);font-weight:500;letter-spacing:-.02em;line-height:1.35;color:var(--muted)}
+.tq footer{margin-top:1.6rem;font-weight:600}
+.tq footer span{display:block;font-weight:400;font-size:.85rem;color:var(--muted)}
+.tnav{display:flex;gap:.5rem;justify-content:flex-end;margin-top:1rem}
+.tnav button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;font-size:1rem}
+.tnav button:hover{background:var(--ink);color:#fff}
+
+/* cta texto */
+.big{padding:0 0 var(--sec)}
+.big p{font-size:clamp(1.7rem,4vw,3.2rem);font-weight:600;letter-spacing:-.04em;line-height:1.15;max-width:22em}
+.big p span{display:inline-block;width:2.4em;height:.9em;border-radius:99px;overflow:hidden;vertical-align:middle}
+.big p span img{width:100%;height:100%;object-fit:cover}
+.big .btn{margin-top:2rem}
+
+/* faq */
+.faq{padding:var(--sec) 0;background:var(--paper)}
+.acc{max-width:820px;margin:clamp(32px,4vw,48px) auto 0;display:grid;gap:10px}
+.acc details{background:var(--bg);border-radius:var(--r)}
+.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;padding:1.15rem 1.3rem;font-weight:600;font-size:1.05rem}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"⌄";transition:transform .3s;color:var(--wine)}
+.acc details[open] summary::after{transform:rotate(180deg)}
+.acc details p{padding:0 1.3rem 1.2rem;color:var(--muted)}
+
+/* contato */
+.contact{background:var(--black);color:#fff;padding:var(--sec) 0}
+.contact__grid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(28px,5vw,72px)}
+.contact h2{font-size:clamp(2rem,4vw,3rem)}
+.cinfo{display:grid;gap:1.2rem;margin-top:2rem;font-size:.95rem}
+.cinfo small{display:block;font-size:.75rem;opacity:.55;margin-bottom:.15rem}
+.form{display:grid;gap:.8rem}
+.form input,.form select,.form textarea{font:inherit;font-size:.95rem;color:var(--ink);background:#fff;border:0;border-radius:8px;padding:.85rem .95rem;width:100%}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--wine)}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.form button{border:0;cursor:pointer;font-family:inherit;justify-content:center;background:#fff;color:var(--ink)}
+.form button:hover{background:var(--wine);color:#fff}
+
+/* rodapé */
+.footer{padding:clamp(48px,7vw,80px) 0 1.4rem;overflow:hidden}
+.footer__grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem}
+.footer__grid p{font-size:1.15rem;font-weight:600;letter-spacing:-.02em;max-width:24rem}
+.footer h4{color:var(--muted);font-weight:500;font-size:.85rem;margin-bottom:.8rem}
+.footer li{list-style:none;font-weight:600;margin-bottom:.3rem}
+.footer li a:hover{color:var(--wine)}
+.giant{font-size:clamp(5rem,23vw,21rem);font-weight:700;letter-spacing:-.07em;line-height:.8;margin:clamp(40px,6vw,72px) 0 1.4rem -.04em;white-space:nowrap}
+.giant sup{font-size:.3em;vertical-align:.9em;letter-spacing:0}
+.footer__bar{display:flex;justify-content:space-between;gap:1rem;font-size:.8rem;color:var(--muted)}
+
+.wa{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 28px rgba(0,0,0,.25);transition:transform .25s}
+.wa:hover{transform:scale(1.07)}.wa svg{width:30px;height:30px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+@media (max-width:960px){
+  .nav__in{grid-template-columns:1fr auto}
+  .nav__links,.nav__end{display:none}.burger{display:block}
+  .nav.open .nav__links{display:flex;flex-direction:column;gap:0;position:absolute;top:60px;left:0;right:0;background:var(--bg);padding:.4rem var(--pad) 1.2rem;border-bottom:1px solid var(--line)}
+  .nav.open .nav__links a{padding:.95rem 0;border-bottom:1px solid var(--line)}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero__txt{gap:2rem;padding-top:2rem}
+  .hero__img{aspect-ratio:4/3.4}
+  .about__grid,.contact__grid,.case__row{grid-template-columns:1fr}
+  .tabs{grid-template-columns:1fr 1fr}
+  .panel{grid-template-columns:1fr}
+  .psteps{grid-template-columns:1fr}.pstep{min-height:0}.pstep h3{margin-top:1.6rem}
+  .tslide{grid-template-columns:1fr}.tava{width:120px;aspect-ratio:1;font-size:2.4rem}
+  .footer__grid{grid-template-columns:1fr 1fr}.footer__grid>div:first-child{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .case__img img{aspect-ratio:4/3.4}
+  .form .row{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.rv{opacity:1;transform:none;transition:none}.marq__track{animation:none}.panel.on,.tq.on{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a href="#topo" class="logo" aria-label="Refaz Reformas — início">Refaz<sup>®</sup></a>
+    <nav class="nav__links" aria-label="Menu"><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#obras">Obras</a><a href="#duvidas">Dúvidas</a></nav>
+    <a class="nav__end" href="#contato">Contato</a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="topo">
+<section class="hero">
+  <div class="hero__txt">
+    <h1 class="rv">Viver<br>melhor<br>começa<br>aqui</h1>
+    <div class="hero__foot rv d2">
+      <p>Reformas pensadas e bem executadas para casas e empresas, feitas para durar.</p>
+      <a href="#sobre" aria-label="Rolar para baixo">↓</a>
+    </div>
+  </div>
+  <div class="hero__img rv d1">
+    <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1100&q=70" srcset="https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=700&q=65 700w, https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1100&q=70 1100w" sizes="(max-width:900px) 100vw, 60vw" width="1100" height="1000" alt="Cozinha branca reformada com ilha, banquetas e pendentes" fetchpriority="high">
+    <div class="hero__tag"><b>4,9★</b><span>212 avaliações<br>no Google</span></div>
+  </div>
+</section>
+
+<section class="about" id="sobre">
+  <div class="wrap">
+    <span class="kick rv">Sobre nós</span>
+    <div class="about__grid">
+      <h2 class="rv d1">Há 15 anos ajudamos famílias e empresas de Campinas a tirar a reforma do papel. Cada obra começa com um bom planejamento, segue com execução caprichada e termina com a casa limpa e pronta para morar.</h2>
+      <img class="rv d2" src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=65" width="900" height="675" loading="lazy" alt="Fachada de casa reformada com jardim">
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true">
+  <div class="marq__track">
+    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=400&q=55" width="300" height="400" loading="lazy" alt="">
+    <img src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?auto=format&fit=crop&w=400&q=55" width="300" height="400" loading="lazy" alt="">
+    <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=400&q=55" width="300" height="400" loading="lazy" alt="">
+    <img src="https://images.unsplash.com/photo-1574359411659-15573a27fd0c?auto=format&fit=crop&w=400&q=55" width="300" height="400" loading="lazy" alt="">
+    <img src="https://images.unsplash.com/photo-1560184897-ae75f418493e?auto=format&fit=crop&w=400&q=55" width="300" height="400" loading="lazy" alt="">
+    <img src="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=400&q=55" width="300" height="400" loading="lazy" alt="">
+    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=400&q=55" width="300" height="400" loading="lazy" alt="">
+    <img src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?auto=format&fit=crop&w=400&q=55" width="300" height="400" loading="lazy" alt="">
+    <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=400&q=55" width="300" height="400" loading="lazy" alt="">
+    <img src="https://images.unsplash.com/photo-1574359411659-15573a27fd0c?auto=format&fit=crop&w=400&q=55" width="300" height="400" loading="lazy" alt="">
+    <img src="https://images.unsplash.com/photo-1560184897-ae75f418493e?auto=format&fit=crop&w=400&q=55" width="300" height="400" loading="lazy" alt="">
+    <img src="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=400&q=55" width="300" height="400" loading="lazy" alt="">
+  </div>
+</div>
+
+<section class="services" id="servicos">
+  <div class="wrap">
+    <div class="center"><span class="kick rv">Serviços</span><h2 class="rv d1">Reformas de qualidade pensadas para a sua casa e o seu estilo de vida</h2></div>
+    <div class="tabs rv" role="tablist" id="tabs"><button class="on" role="tab">Cozinhas</button><button role="tab">Banheiros</button><button role="tab">Áreas externas</button><button role="tab">Ampliações</button></div>
+    <div class="panel on rv"><div><p>Cozinha tem que ser bonita e funcionar. Projetamos e executamos cozinhas sob medida, com layout inteligente, materiais duráveis e acabamento de primeira.</p><ul><li>Projeto sob medida</li><li>Marcenaria planejada</li><li>Bancadas em pedra</li><li>Elétrica e hidráulica novas</li></ul></div><img src="https://images.unsplash.com/photo-1588854337236-6889d631faa8?auto=format&fit=crop&w=800&q=60" width="800" height="600" loading="lazy" alt="Cozinha com bancada de mármore e armários escuros"></div>
+    <div class="panel"><div><p>Banheiros que parecem de hotel: impermeabilização bem feita, louças e metais de qualidade e um cuidado especial com iluminação e ventilação.</p><ul><li>Impermeabilização com garantia</li><li>Box e revestimentos</li><li>Louças e metais</li><li>Iluminação e espelhos</li></ul></div><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=60" width="800" height="600" loading="lazy" alt="Banheiro com box de vidro e bancada"></div>
+    <div class="panel"><div><p>Varandas gourmet, piscinas, jardins e fachadas. A parte de fora da casa também merece projeto e bom acabamento.</p><ul><li>Área gourmet com churrasqueira</li><li>Decks e pergolados</li><li>Piscinas e paisagismo</li><li>Pintura e fachada</li></ul></div><img src="https://images.unsplash.com/photo-1600566753151-384129cf4e3e?auto=format&fit=crop&w=800&q=60" width="800" height="600" loading="lazy" alt="Sala integrada com área da piscina"></div>
+    <div class="panel"><div><p>Precisa de mais espaço? Fazemos ampliações e novos pavimentos com projeto aprovado na prefeitura e estrutura calculada por engenheiro.</p><ul><li>Projeto e aprovação</li><li>Estrutura e fundação</li><li>Novo pavimento</li><li>Integração com a casa existente</li></ul></div><img src="https://images.unsplash.com/photo-1576941089067-2de3c901e126?auto=format&fit=crop&w=800&q=60" width="800" height="600" loading="lazy" alt="Casa branca com telhado vermelho ampliada"></div>
+  </div>
+</section>
+
+<section class="work" id="obras">
+  <div class="wrap">
+    <div class="center"><span class="kick rv">Nossas obras</span><h2 class="rv d1">Conheça trabalhos recentes, onde projeto e capricho andam juntos</h2></div>
+    <article class="case rv">
+      <div class="case__img"><img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1500&q=60" width="1500" height="700" loading="lazy" alt="Cozinha reformada com bancada branca e plantas"><h3>Reforma de cozinha</h3></div>
+      <div class="case__row"><div class="case__desc">Transformamos uma cozinha antiga e fechada em um espaço aberto e claro, com marcenaria nova, bancadas em quartzo e iluminação em camadas.<small><span>Cambuí</span><span>45 dias</span><span>2026</span></small></div>
+        <div class="case__q"><p>“Não poderíamos estar mais felizes. Cada detalhe foi cuidado e a obra terminou exatamente no prazo.”</p><footer><i>JT</i><div>Júlia Torres<span>Moradora</span></div></footer></div></div>
+    </article>
+    <article class="case rv">
+      <div class="case__img"><img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=1500&q=60" width="1500" height="700" loading="lazy" alt="Banheiro reformado com banheira e luz natural"><h3>Reforma de banheiro</h3></div>
+      <div class="case__row"><div class="case__desc">Um banheiro datado virou suíte com cara de spa: banheira, nicho iluminado, piso aquecido e marcenaria escondida.<small><span>Barão Geraldo</span><span>30 dias</span><span>2025</span></small></div>
+        <div class="case__q"><p>“A experiência foi tranquila do começo ao fim. Equipe educada, obra limpa e um resultado de revista.”</p><footer><i>MA</i><div>Marcos Almeida<span>Morador</span></div></footer></div></div>
+    </article>
+    <article class="case rv">
+      <div class="case__img"><img src="https://images.unsplash.com/photo-1616593969747-4797dc75033e?auto=format&fit=crop&w=1500&q=60" width="1500" height="700" loading="lazy" alt="Varanda reformada com móveis claros e plantas"><h3>Varanda gourmet</h3></div>
+      <div class="case__row"><div class="case__desc">Uma varanda sem uso virou o lugar preferido da família, com churrasqueira, bancada e móveis para receber.<small><span>Nova Campinas</span><span>40 dias</span><span>2025</span></small></div>
+        <div class="case__q"><p>“Mudou completamente como usamos a casa. Hoje os almoços de domingo são todos na varanda.”</p><footer><i>RP</i><div>Renata Prado<span>Moradora</span></div></footer></div></div>
+    </article>
+  </div>
+</section>
+
+<section class="process">
+  <div class="wrap">
+    <div class="center"><span class="kick rv">Como funciona</span><h2 class="rv d1">As etapas por trás de cada reforma bem-sucedida</h2></div>
+    <div class="psteps">
+      <div class="pstep rv"><b>01</b><h3>Visita e orçamento</h3><p>Vamos até você, entendemos o que precisa e enviamos um orçamento detalhado, sem surpresas.</p></div>
+      <div class="pstep rv d1"><b>02</b><h3>Projeto e obra</h3><p>Aprovado o projeto, a obra começa com cronograma no contrato e um responsável que fala com você.</p></div>
+      <div class="pstep rv d2"><b>03</b><h3>Entrega</h3><p>Vistoria final juntos, limpeza fina e garantia por escrito. É só aproveitar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="testi">
+  <div class="wrap">
+    <div class="center"><span class="kick rv">Depoimentos</span><h2 class="rv d1">Histórias reais de quem transformou a casa com a gente</h2></div>
+    <div class="tslide rv">
+      <div class="tava" id="tava">SM</div>
+      <div>
+        <blockquote class="tq on" data-i="SM"><p>“A equipe foi profissional do começo ao fim. A qualidade do acabamento é excelente e o resultado superou o que a gente imaginava.”</p><footer>Sandra Mendes<span>Reforma completa · Taquaral</span></footer></blockquote>
+        <blockquote class="tq" data-i="LF"><p>“Fizeram a reforma do meu consultório em 3 semanas, trabalhando à noite para eu não parar de atender. Recomendo demais.”</p><footer>Dr. Lucas Ferraz<span>Reforma comercial · Centro</span></footer></blockquote>
+        <blockquote class="tq" data-i="AC"><p>“Orçamento claro, sem custo escondido. Foi a primeira reforma que fiz sem dor de cabeça.”</p><footer>Ana Carvalho<span>Banheiros · Cambuí</span></footer></blockquote>
+        <div class="tnav"><button id="tprev" aria-label="Anterior">←</button><button id="tnext" aria-label="Próximo">→</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="big">
+  <div class="wrap">
+    <p class="rv">A casa dos seus sonhos começa com uma conversa. Vamos criar um espaço que une <span><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=200&q=55" width="120" height="45" loading="lazy" alt=""></span> função, estilo e qualidade que dura.</p>
+    <a class="btn btn--wine rv d1" href="#contato">Pedir orçamento grátis</a>
+  </div>
+</section>
+
+<section class="faq" id="duvidas">
+  <div class="wrap">
+    <div class="center"><span class="kick rv">Dúvidas</span><h2 class="rv d1">Deixando sua reforma mais simples</h2></div>
+    <div class="acc rv d1">
+      <details open><summary>Quanto tempo leva uma reforma?</summary><p>Depende do tamanho. Um banheiro leva de 3 a 5 semanas e uma cozinha de 5 a 8. O prazo exato vai no contrato.</p></details>
+      <details><summary>Vocês fazem o projeto também?</summary><p>Sim. Temos arquiteta na equipe e também executamos projetos que você já tenha.</p></details>
+      <details><summary>Posso continuar morando durante a obra?</summary><p>Na maioria dos casos, sim. Isolamos a área da obra e limpamos tudo ao fim de cada dia.</p></details>
+      <details><summary>Como funciona o pagamento?</summary><p>Dividimos por etapa concluída, então você só paga pelo que já foi entregue.</p></details>
+      <details><summary>Quais regiões vocês atendem?</summary><p>Campinas, Valinhos, Vinhedo, Paulínia, Sumaré e Indaiatuba.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <div class="wrap contact__grid">
+    <div>
+      <h2 class="rv">Fale com a gente</h2>
+      <div class="cinfo rv d1">
+        <div><small>Endereço</small>Av. Norte-Sul, 1200 · Cambuí · Campinas, SP</div>
+        <a href="https://wa.me/5519999999999" target="_blank" rel="noopener"><small>WhatsApp</small>(19) 99999-9999</a>
+        <a href="mailto:contato@refazreformas.com.br"><small>E-mail</small>contato@refazreformas.com.br</a>
+      </div>
+    </div>
+    <form class="form rv d1" id="form">
+      <div class="row"><input name="nome" required autocomplete="name" placeholder="Nome" aria-label="Nome"><input name="tel" required inputmode="tel" autocomplete="tel" placeholder="WhatsApp" aria-label="WhatsApp"></div>
+      <select name="tipo" aria-label="Tipo de reforma"><option>Cozinha</option><option>Banheiro</option><option>Área externa</option><option>Ampliação</option><option>Casa inteira</option></select>
+      <textarea name="msg" rows="4" placeholder="Conte um pouco da sua reforma" aria-label="Mensagem"></textarea>
+      <button class="btn" type="submit">Enviar pelo WhatsApp</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div><p>Da primeira ideia ao último detalhe, entregamos reformas com precisão, cuidado e capricho.</p></div>
+      <div><h4>Navegue</h4><ul><li><a href="#sobre">Sobre</a></li><li><a href="#servicos">Serviços</a></li><li><a href="#obras">Obras</a></li><li><a href="#contato">Contato</a></li></ul></div>
+      <div><h4>Redes</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li><li><a href="https://wa.me/5519999999999" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
+    </div>
+    <div class="giant" aria-hidden="true">Refaz<sup>®</sup></div>
+    <div class="footer__bar"><span>© 2026 Refaz Reformas · CNPJ 00.000.000/0001-00</span><span>Seg a sáb · 8h às 18h</span></div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/5519999999999?text=Ol%C3%A1!%20Vim%20pelo%20site." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.7 14.3c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.5-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg></a>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav'),b=document.getElementById('burger');
+  b.addEventListener('click',function(){b.setAttribute('aria-expanded',nav.classList.toggle('open'))});
+  nav.querySelectorAll('.nav__links a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open')})});
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'}):null;
+  document.querySelectorAll('.rv').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+  // abas de serviços
+  var tabs=document.querySelectorAll('#tabs button'),panels=document.querySelectorAll('.panel');
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){tabs.forEach(function(x,j){x.classList.toggle('on',j===i);panels[j].classList.toggle('on',j===i);if(j===i)panels[j].classList.add('in')})})});
+  // depoimentos
+  var tq=document.querySelectorAll('.tq'),av=document.getElementById('tava'),k=0;
+  function show(n){tq[k].classList.remove('on');k=(n+tq.length)%tq.length;tq[k].classList.add('on');av.textContent=tq[k].dataset.i}
+  document.getElementById('tprev').onclick=function(){show(k-1)};document.getElementById('tnext').onclick=function(){show(k+1)};
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();var f=e.target;
+    var t='Olá! Sou '+f.nome.value+'. Quero orçamento de reforma: '+f.tipo.value+'.'+(f.msg.value?' '+f.msg.value:'')+' Meu WhatsApp: '+f.tel.value;
+    window.open('https://wa.me/5519999999999?text='+encodeURIComponent(t),'_blank','noopener')});
+})();
+</script>
+</body>
+</html>
