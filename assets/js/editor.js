@@ -338,7 +338,7 @@
     const fmt = d => d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
     const txt = dias > 0 ? `Prévia no ar até <b>${fmt(fim)}</b> (${dias} ${dias === 1 ? "dia" : "dias"})` : `<b style="color:var(--bad)">Prévia vencida</b> desde ${fmt(fim)} — o cliente vê “Prévia expirada”`;
     return `<div class="ed-card ed-exp"><p class="ed-hint" style="margin:0 0 10px">⏳ ${txt}</p>
-      <button class="btn btn--sm btn--ghost btn--block" id="edRenew">Renovar por mais 7 dias</button></div>`;
+      <button class="btn btn--sm btn--block ed-renew" id="edRenew">⟳ Renovar por mais 7 dias</button></div>`;
   }
   function wireExpiry() {
     const b = $("#edRenew"); if (!b) return;

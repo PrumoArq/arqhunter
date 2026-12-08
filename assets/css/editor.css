@@ -166,3 +166,7 @@ body.ed, body.rv { margin: 0; height: 100vh; overflow: hidden; background: var(-
   .rv-pop { right: 12px; left: 12px; bottom: 12px; width: auto; }
   .rv-tip { white-space: normal; text-align: center; width: max-content; max-width: calc(100% - 24px); }
 }
+
+/* botão de renovar a prévia — verde pra chamar atenção */
+.ed-renew { background: #16a34a !important; color: #fff !important; border: 0 !important; font-weight: 700; box-shadow: 0 6px 18px rgba(22,163,74,.35) !important; }
+.ed-renew:hover { background: #15803d !important; }
