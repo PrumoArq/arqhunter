@@ -185,7 +185,7 @@
       if (S.st && S.st.owner_ok && S.st.connected && !(S.st.webhook && S.st.webhook.ok)) {
         await api("setup", "POST").catch(e => say("Respostas: " + e.message));
       }
-      say(row.enabled ? "Salvo. O robô roda de segunda a sexta às 9h." : "Salvo. O disparo automático está desligado.");
+      say(row.enabled ? "Salvo. O robô trabalha de segunda a sexta das 9h às 20h, e sábado das 9h ao meio-dia." : "Salvo. O disparo automático está desligado.");
     } catch (e) { say("Não salvou: " + (e.message || e)); }
     S.busy = ""; await load(true);
   }
@@ -312,7 +312,7 @@
         <label class="wa-switch">
           <input type="checkbox" name="enabled" ${c.enabled ? "checked" : ""}>
           <span class="wa-switch__ui"></span>
-          <span><b>Disparo automático</b><small>De segunda a sexta, às 9h. Para sozinho se o WhatsApp desconectar ou limitar.</small></span>
+          <span><b>Disparo automático</b><small>Seg a sex das 9h às 20h e sábado das 9h ao meio-dia, com as mensagens espalhadas no período. Para sozinho se o WhatsApp desconectar ou limitar.</small></span>
         </label>
         <div class="wa-grid">
           <label><span class="mcp-label">Mensagens por dia</span>
@@ -358,7 +358,7 @@
         <summary>Como o robô trabalha</summary>
         <ul>
           <li>Pega os leads em <b>Novos</b> e <b>Diagnosticados</b> que têm WhatsApp (confere antes de mandar), começando pelos de nota mais alta.</li>
-          <li>Manda o "oi" → <b>Abordados</b> no skadi, <b>Primeiro Contato</b> no RoiData (nome, telefone, cidade) e etiqueta <b>Prospectados skadi</b>. Uma mensagem a cada 1,5 a 4 minutos.</li>
+          <li>Manda o "oi" → <b>Abordados</b> no skadi, <b>Primeiro Contato</b> no RoiData (nome, telefone, cidade) e etiqueta <b>Prospectados skadi</b>. As mensagens saem espalhadas no horário (seg a sex 9h–20h, sábado 9h–12h). Respostas são atendidas na hora, a qualquer momento.</li>
           <li>Respondeu o "oi": manda o restante em mensagens separadas, com "digitando…" → <b>Em conversa</b> (RoiData: <b>Em Negociação</b>).</li>
           <li>Respondeu de novo: você recebe um aviso no seu WhatsApp e assume a conversa. O robô não manda mais nada.</li>
           <li>Não respondeu: manda a mensagem 3 e o encerramento, nos dias que você escolheu.</li>

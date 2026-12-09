@@ -298,9 +298,23 @@ function score(p) {
 
 /* ---------- hora de Brasília ---------- */
 function brNow() {
-  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", weekday: "short", year: "numeric", month: "2-digit", day: "2-digit" })
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", weekday: "short", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
     .formatToParts(new Date()).reduce((a, x) => (a[x.type] = x.value, a), {});
-  return { date: `${parts.year}-${parts.month}-${parts.day}`, weekday: parts.weekday };
+  const hour = Number(parts.hour) % 24, minute = Number(parts.minute);
+  return { date: `${parts.year}-${parts.month}-${parts.day}`, weekday: parts.weekday, hour, minute };
+}
+// horário de trabalho do robô (Brasília): seg a sex 9h–20h, sábado 9h–12h, domingo não
+export const WORK_START = 9;
+export function workEnd(weekday) { return weekday === "Sun" ? 0 : weekday === "Sat" ? 12 : 20; }
+export function inWorkHours() { const { hour, weekday } = brNow(); return hour >= WORK_START && hour < workEnd(weekday); }
+// espaçamento entre mensagens pra que o lote do dia termine antes das 20h
+export function spreadDelays(count) {
+  const { hour, minute, weekday } = brNow();
+  const left = Math.max(0, (workEnd(weekday) * 60 - (hour * 60 + minute)) * 60);   // segundos até o fim do expediente
+  const avg = Math.max(90, Math.floor((left * 0.85) / Math.max(1, count)));
+  const min = Math.max(90, Math.round(avg * 0.8));
+  return { delayMin: min, delayMax: Math.max(min + 30, Math.round(avg * 1.2)) };
 }
 
 async function pool(items, n, fn) {
@@ -326,7 +340,7 @@ export async function runDaily({ manual = false } = {}) {
   if (!cfg.enabled) return { ok: true, note: await note("Disparo automático desligado.") };
 
   const { date, weekday } = brNow();
-  if (!manual && (weekday === "Sat" || weekday === "Sun")) return { ok: true, note: "Fim de semana: sem disparo." };
+  if (!inWorkHours()) return { ok: true, note: await note("Fora do horário do robô (seg a sex 9h–20h, sábado 9h–12h): nada foi enviado.") };
 
   const st = await waStatus().catch(e => ({ connected: false, err: e.message }));
   if (!st.connected) return { ok: false, note: await note(`WhatsApp desconectado: nada foi enviado. ${st.err || ""}`.trim()) };
@@ -381,9 +395,11 @@ export async function runDaily({ manual = false } = {}) {
     return { ok: true, note: await note(`${why}${labeled ? ` · ${labeled} etiquetados` : ""}`) };
   }
 
-  // um envio em massa: a uazapi espaça as mensagens (1,5 a 4 min, aleatório)
+  // um envio em massa: a uazapi espaça as mensagens ao longo do dia (intervalo
+  // aleatório), pra que a última saia antes das 20h
+  const spread = spreadDelays(msgs.length);
   await uaz("POST", "/sender/advanced", {
-    delayMin: 90, delayMax: 240, info: `skadi ${date}`,
+    ...spread, info: `skadi ${date}`,
     messages: msgs.map(m => ({ number: m.number, type: "text", text: m.text }))
   });
 
@@ -402,6 +418,6 @@ export async function runDaily({ manual = false } = {}) {
 
   const novos = msgs.filter(m => m.step === "d0").length, fups = msgs.length - novos;
   const t = `${msgs.length} mensagens na fila (${novos} novos, ${fups} follow-ups)${semWa.length ? ` · ${semWa.length} sem WhatsApp` : ""}${labeled ? ` · ${labeled} etiquetados` : ""}${roiFail ? ` · ${roiFail} falharam no RoiData` : ""}${!limits.canNew ? " · WhatsApp limitou novas conversas" : ""}.`;
-  if (cfg.notify_number) sendText(cfg.notify_number, `🤖 skadi: disparo de hoje começou. ${t} Elas saem aos poucos na próxima hora.`).catch(() => null);
+  if (cfg.notify_number) sendText(cfg.notify_number, `🤖 skadi: disparo de hoje começou. ${t} Elas saem aos poucos ao longo do dia, até ${workEnd(weekday)}h.`).catch(() => null);
   return { ok: true, sent: msgs.length, note: await note(t) };
 }

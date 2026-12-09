@@ -1,5 +1,5 @@
 {
   "crons": [
-    { "path": "/api/wa-run", "schedule": "0 12 * * 1-5" }
+    { "path": "/api/wa-run", "schedule": "0 12 * * 1-6" }
   ]
 }
