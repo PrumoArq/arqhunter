@@ -35,12 +35,13 @@ export default async function handler(req, res) {
     if (!r || !r.matched || r.dup) return res.status(200).json({ ok: true, matched: !!(r && r.matched) });
 
     const jobs = [];
+    const teste = !!(r.prospect && r.prospect.teste);   // número de teste: sem RoiData e sem etiqueta
     const to = r.jid || chatid;
     if (r.optout) {
       jobs.push(sendText(to, "Combinado, não te mando mais mensagens. Obrigado pela atenção! 🙂"));
-      jobs.push(roiStage(r.roidata_id, "descartado", r.phone));
+      if (!teste) jobs.push(roiStage(r.roidata_id, "descartado", r.phone));
     } else {
-      if (r.first) {
+      if (r.first && !teste) {
         jobs.push(roiStage(r.roidata_id, "conversa", r.phone));
         if (!r.labeled) jobs.push(setLabel(to, "prospect"));
       }

@@ -895,3 +895,7 @@ h1, h2, h3, h4 { font-weight: 500; letter-spacing: -.015em; }
 .wa-conv { display: grid; gap: 4px; justify-items: start; padding: 8px; border-radius: 12px; background: color-mix(in srgb, var(--surface-2) 60%, transparent); }
 .wa-conv .wa-bubble { max-width: 92%; }
 .wa-ver { font-size: 10.5px; color: var(--text-3); margin-top: 2px; }
+.wa-trial { margin-top: 16px; padding: 14px; border: 1px dashed var(--border-2); border-radius: 14px; display: grid; gap: 8px; }
+.wa-trial .mcp-note { margin: 0; }
+.wa-trial__row { display: flex; gap: 8px; flex-wrap: wrap; }
+.wa-trial__row .field__input { flex: 1 1 200px; }

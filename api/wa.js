@@ -4,12 +4,14 @@
 //   POST /api/wa?a=setup  → liga o recebimento de respostas na uazapi
 //                           (ADICIONA um destino; não mexe no do seu outro produto)
 //   POST /api/wa?a=test   → manda uma mensagem de teste pro seu WhatsApp
+//   POST /api/wa?a=trial  → teste do fluxo: manda a abertura pra um número
+//                           seu (outro WhatsApp), como se fosse um lead
 //   POST /api/wa?a=run    → roda o disparo agora (fora do horário automático)
 //   POST /api/wa?a=sync   → etapa mudou no CRM → RoiData + etiquetas
 // Sempre exige o login do skadi (Authorization: Bearer <token do Supabase>)
 // e só funciona pra quem é dono da chave do robô (CRON_SECRET).
 // ============================================================
-import { env, missingEnv, rpc, rest, userFromJwt, uaz, waStatus, waLimits, sendText, labelIds, syncStage, runDaily, PUBLIC_URL } from "./_wa.js";
+import { env, missingEnv, rpc, rest, userFromJwt, uaz, waStatus, waLimits, sendText, labelIds, syncStage, runDaily, messageFor, waPhone, PUBLIC_URL } from "./_wa.js";
 
 export const config = { maxDuration: 60 };
 
@@ -73,6 +75,43 @@ export default async function handler(req, res) {
       if (!to) return res.status(400).json({ error: "Coloque o seu WhatsApp pra avisos e salve." });
       await sendText(to, "✅ skadi: o seu WhatsApp está ligado ao skadi. Daqui sai o disparo automático e os avisos de quem responder.");
       return res.status(200).json({ ok: true });
+    }
+
+    // teste do fluxo: cria um lead de teste (escondido do CRM, sem RoiData e sem
+    // etiqueta) e manda a abertura de verdade. Quando esse número responder, sai a
+    // sequência e, na resposta seguinte, o aviso — igual a um lead real.
+    if (a === "trial") {
+      const phone = waPhone({ telefone: body.phone });
+      if (!phone) return res.status(400).json({ error: "Número inválido. Use DDD + número, ex.: 19 99999-9999." });
+      const cfg = (await rest(`wa_config?select=sender_name,msg_d0&owner=eq.${user.id}`, jwt))[0];
+      if (!cfg) return res.status(400).json({ error: "Salve a configuração do WhatsApp primeiro." });
+      const chk = await uaz("POST", "/chat/check", { numbers: [phone] }).catch(() => null);
+      const c = Array.isArray(chk) ? chk[0] : null;
+      if (c && c.isInWhatsapp === false) return res.status(400).json({ error: "Esse número não tem WhatsApp." });
+      const jid = (c && c.jid) || phone;
+      const sample = body.sample && typeof body.sample === "object" ? body.sample : {};
+      const pick = (k) => (sample[k] !== undefined ? sample[k] : undefined);
+      const prospect = {
+        id: `teste-${Date.now()}`, teste: true, telefone: phone, whatsapp: phone,
+        nome: String(pick("nome") || "Studio Lume").slice(0, 120), cidade: pick("cidade") || (sample.nome ? "" : "Campinas"),
+        nomeDono: pick("nomeDono") || "", site: pick("site") || "", siteFraco: pick("siteFraco") || "",
+        siteScore: typeof pick("siteScore") === "number" ? pick("siteScore") : undefined,
+        notaGoogle: typeof pick("notaGoogle") === "number" ? pick("notaGoogle") : (sample.nome ? undefined : 4.8),
+        avaliacoes: typeof pick("avaliacoes") === "number" ? pick("avaliacoes") : (sample.nome ? undefined : 120)
+      };
+      // apaga o teste anterior (as mensagens ficam no histórico, soltas)
+      await rest(`crm_leads?owner=eq.${user.id}&ext_id=like.teste-*`, jwt, { method: "DELETE" }).catch(() => null);
+      // etapa "Em conversa": assim o disparo diário nunca manda follow-up pro número de teste
+      const ins = await rest("crm_leads", jwt, { method: "POST", headers: { Prefer: "return=representation" },
+        body: JSON.stringify({ owner: user.id, ext_id: prospect.id, stage: "conversa", prospect }) });
+      const lead = Array.isArray(ins) ? ins[0] : ins;
+      const text = messageFor(prospect, "d0", cfg);
+      await sendText(jid, text);
+      await rpc("wa_log", { p_key: runKey, p_rows: [
+        { lead_id: lead.id, phone, jid, lid: (c && c.lid) || null, step: "d0", body: text, direction: "out" },
+        { lead_id: lead.id, phone, jid, step: "lbl", direction: "out" }      // não etiqueta o teste
+      ] });
+      return res.status(200).json({ ok: true, text });
     }
 
     if (a === "run") return res.status(200).json(await runDaily({ manual: true }));

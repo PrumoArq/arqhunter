@@ -1203,7 +1203,7 @@ async function crmLoad() {
     if (error) throw error;
     App.crm = {};
     (data || []).forEach(r => {
-      if (r.prospect) App.crm[r.ext_id] = { stage: r.stage, prospect: r.prospect, roidataId: r.roidata_id || null, _syncedStage: r.stage };
+      if (r.prospect && !r.prospect.teste) App.crm[r.ext_id] = { stage: r.stage, prospect: r.prospect, roidataId: r.roidata_id || null, _syncedStage: r.stage };
     });
     updateCounts();
     renderBoard();

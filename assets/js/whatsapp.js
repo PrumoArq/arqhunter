@@ -208,6 +208,19 @@
     S.busy = ""; load(true);
   }
 
+  async function trial() {
+    const inp = modal.querySelector("#waTrialPhone");
+    S.trialPhone = inp ? inp.value.trim() : "";
+    if (!S.trialPhone) return say("Digite o número de teste (outro WhatsApp).");
+    S.busy = "trial"; S.trialSent = ""; render();
+    try {
+      const d = await api("trial", "POST", { phone: S.trialPhone, sample: sampleLead() });
+      S.trialSent = d.text || "";
+      say("Mandei o \"oi\". Responda pelo número de teste.");
+    } catch (e) { say(e.message); }
+    S.busy = ""; render();
+  }
+
   /* ---------- tela ---------- */
   function statusLine() {
     const st = S.st || {};
@@ -320,10 +333,19 @@
         </details>
         <div class="wa-actions">
           <button class="btn btn--brand" data-act="save" type="button">${S.busy === "save" ? "Salvando…" : "Salvar"}</button>
-          <button class="btn btn--ghost" data-act="test" type="button" ${ready && st.connected ? "" : "disabled"}>${S.busy === "test" ? "Enviando…" : "Mandar teste pro meu WhatsApp"}</button>
           <button class="btn btn--ghost" data-act="run" type="button" ${ready && st.connected && c.enabled ? "" : "disabled"} title="${c.enabled ? "" : "Ligue o disparo automático e salve"}">${S.busy === "run" ? "Disparando…" : "Disparar agora"}</button>
         </div>
       </form>
+
+      <div class="wa-trial">
+        <span class="mcp-label">Testar o fluxo</span>
+        <p class="mcp-note">O robô manda o "oi" pra um número de teste, como se fosse um lead. Responda de lá pra ver a sequência chegar e, na resposta seguinte, o aviso. Use <b>outro WhatsApp</b> (não o do robô). O teste não entra no CRM nem no RoiData.</p>
+        <div class="wa-trial__row">
+          <input class="field__input" id="waTrialPhone" inputmode="tel" placeholder="DDD + número, ex.: 19 99999-9999" value="${esc(S.trialPhone || "")}">
+          <button class="btn btn--ghost" data-act="trial" type="button" ${ready && st.connected ? "" : "disabled"}>${S.busy === "trial" ? "Enviando…" : "Mandar o \"oi\" de teste"}</button>
+        </div>
+        ${S.trialSent ? `<div class="wa-conv"><div class="wa-bubble">${esc(S.trialSent).replace(/\n/g, "<br>")}</div><small class="wa-ver">enviado agora · responda de lá pra continuar</small></div>` : ""}
+      </div>
 
       <div class="wa-stats">
         <div><span class="mcp-label">Hoje</span><b>${(S.stats && S.stats.today) || 0}</b> mensagens enviadas</div>
@@ -412,7 +434,7 @@
     if (a === "refresh") return load();
     if (a === "save") return save();
     if (a === "setup") return act("setup", "Pronto: as respostas dos leads agora chegam no skadi.");
-    if (a === "test") return act("test", "Mensagem de teste enviada pro seu WhatsApp.");
+    if (a === "trial") return trial();
     if (a === "run") {
       if (confirm("Disparar agora? O robô manda as mensagens de hoje (até o seu limite por dia) pros leads da fila.")) act("run");
       return;
