@@ -27,7 +27,6 @@ desktop/node_modules/
 desktop/dist/
 
 # Servidor MCP: dependências fora do git
-mcp/node_modules/
 
 # referências locais (vídeos pesados, transcrições)
 Refes/

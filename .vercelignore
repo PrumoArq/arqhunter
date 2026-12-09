@@ -1,7 +1,5 @@
-# O app desktop (Electron) e o servidor MCP não fazem parte do site — fora do deploy.
+# O app desktop (Electron) não faz parte do site — fora do deploy.
 desktop/
-mcp/
-.mcp.json
 
 # Fontes da marca (pesadas) — também não vão pro deploy.
 Logotipo/

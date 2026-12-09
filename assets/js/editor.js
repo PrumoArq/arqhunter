@@ -926,13 +926,14 @@
 
   function claudePrompt(list) {
     const lines = list.map(q => `#${q.n} — ${q.note}${q.target ? `\n   (onde: “${q.target}”)` : ""}${q.image_url ? `\n   foto enviada pelo cliente: ${q.image_url}` : ""}`).join("\n");
-    return `Ajustes pedidos pelo cliente no site-prévia "${slug}" (arquivo p/${slug}/index.html do repositório do skadi, no ar em ${location.origin}/p/${slug}/).
+    return `Use o conector skadi. Ajustes pedidos pelo cliente no site-prévia "${slug}" (no ar em ${location.origin}/p/${slug}/).
 
-Aplique estes pedidos mantendo o design, a velocidade (PageSpeed 90+) e o mobile-first. Fotos novas: use a URL enviada, com width/height e loading="lazy".
+1) Pegue o HTML atual com ler_site (slug: ${slug}).
+2) Aplique estes pedidos mantendo o design, a velocidade (PageSpeed 90+) e o mobile-first. Fotos novas: use a URL enviada, com width/height e loading="lazy".
 
 ${lines}
 
-Depois de aplicar, publique a prévia de novo (tool save_preview do skadi, ou commit em p/${slug}/index.html) e me diga o que mudou em cada número.`;
+3) Publique de novo com publicar_site (slug: ${slug}) e me diga o que mudou em cada número.`;
   }
 
   function renderReview() {
