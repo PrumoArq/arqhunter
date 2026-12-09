@@ -42,7 +42,7 @@ const GUIA = `COMO GERAR O SITE (padrão skadi):
 - Seções: Nav (sticky + menu no celular) · Hero (benefício + 2 CTAs, WhatsApp primeiro) · Prova (nota e nº de avaliações do Google) · Serviços · Galeria · Diferenciais · Depoimentos · CTA forte · FAQ · Contato/Mapa · Footer.
 - Copy em PT-BR, headline = benefício pro cliente final (nunca "Bem-vindo à X").
 - WhatsApp com mensagem pronta (https://wa.me/<numero>?text=...) + telefone clicável (tel:) + botão flutuante.
-- Se o negócio já tem site: REAPROVEITE logo, cores, textos e fotos reais dele — só mais bonito e rápido.
+- Se o negócio já tem site: REAPROVEITE logo, cores, tipografia (mesmas fontes, ou a mais parecida no Google Fonts), textos e fotos reais dele — só mais bonito e rápido.
 - Se houver referência (refLink / refImageUrl), ela manda no estilo.
 - SEO: <title> e meta description com nicho + cidade, um H1, alt em todas as imagens.
 - Comece o arquivo com <!doctype html>.
@@ -197,7 +197,7 @@ async function callTool(name, a, key, client) {
         p.endereco ? `Endereço: ${p.endereco}` : null,
         p.telefone ? `Telefone: ${p.telefone}` : null,
         p.whatsapp ? `WhatsApp: ${p.whatsapp}` : null,
-        p.site ? `Site atual: ${p.site}${typeof p.siteScore === "number" ? ` (PageSpeed hoje: ${p.siteScore}/100)` : ""} — REAPROVEITE logo, cores, textos e fotos dele.` : "Sem site atual — monte do zero com estes dados.",
+        p.site ? `Site atual: ${p.site}${typeof p.siteScore === "number" ? ` (PageSpeed hoje: ${p.siteScore}/100)` : ""} — REAPROVEITE logo, cores, tipografia, textos e fotos dele.` : "Sem site atual — monte do zero com estes dados.",
         nota ? `Google: ${nota}★${p.avaliacoes ? ` · ${p.avaliacoes} avaliações` : ""}` : null,
         p.instagram ? `Instagram: ${p.instagram}` : null,
         p.mapsUrl ? `Google Maps: ${p.mapsUrl}` : null,

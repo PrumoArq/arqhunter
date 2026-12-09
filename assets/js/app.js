@@ -564,7 +564,7 @@ function buildSitePrompt(p) {
     `Use o conector skadi. Gere o site do lead "${p.nome}" (lead_id: ${p.id}).`,
     "1) Chame ver_lead com esse lead_id pra pegar os dados, a referência e o guia de geração.",
     siteUrl(p)
-      ? `2) REAPROVEITE o site atual dele (${siteUrl(p)}): mesmo logo, cores, textos e fotos reais. Só mais bonito e rápido.`
+      ? `2) REAPROVEITE o site atual dele (${siteUrl(p)}): mesmo logo, cores, tipografia (as mesmas fontes, ou a mais parecida no Google Fonts), textos e fotos reais. Só mais bonito e rápido.`
       : "2) Ele não tem site: monte do zero com os dados do lead.",
     "3) Gere 1 arquivo HTML (CSS e JS inline), rápido e mobile-first (PageSpeed 90+).",
     `4) Publique com publicar_site (lead_id: ${p.id}, slug: ${slug}) e me devolva a URL.`
