@@ -36,10 +36,10 @@
   }
 
   /* ---------- dados ---------- */
-  async function load() {
+  async function load(quiet) {
     const c = sb();
     if (!c) { S.err = "Entre no skadi pra conectar."; return; }
-    S.loading = true; render();
+    if (!quiet) { S.loading = true; render(); }
     try {
       const { data, error } = await c.from("mcp_keys")
         .select("key, created_at, last_used_at, last_client")
@@ -219,14 +219,39 @@
     }
   }
 
-  /* bolinha da barra lateral: verde = conectado, cinza = ainda não */
-  function paintDot() {
+  /* bolinha da barra lateral
+     verde  = chave ativa + conector no ar + usado pelo Claude/Codex nos últimos 30 dias
+     cinza  = qualquer outra coisa (sem login, sem chave, nunca usado, conector fora do ar, erro) */
+  const FRESH_MS = 30 * 24 * 3600 * 1000;
+  async function serverUp() {
+    if (!S.key) return false;
+    try {
+      const r = await fetch(`${PUBLIC_ORIGIN}/api/mcp?k=${encodeURIComponent(S.key)}`, {
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "ping" }), cache: "no-store"
+      });
+      return r.ok;
+    } catch (e) { return false; }
+  }
+  async function paintDot() {
     const b = document.getElementById("connectMcp");
     if (!b) return;
-    const on = !!(S.row && S.row.last_used_at);
-    b.classList.toggle("is-on", on);
     const small = b.querySelector("small");
-    if (small) small.textContent = on ? "conectado" : (S.key ? "aguardando" : "conectar");
+    const used = S.row && S.row.last_used_at && (Date.now() - new Date(S.row.last_used_at).getTime() < FRESH_MS);
+    const up = S.key && !S.err && !S.missing ? await serverUp() : false;
+    const on = !!(used && up);
+    b.classList.toggle("is-on", on);
+    let label = "conectar";
+    if (on) label = "conectado";
+    else if (S.key && !up) label = "fora do ar";
+    else if (S.key) label = "aguardando";
+    if (small) small.textContent = label;
+    b.title = on ? `Conectado · usado ${ago(S.row.last_used_at)}${clientName(S.row.last_client) ? ` pelo ${clientName(S.row.last_client)}` : ""}`
+      : label === "fora do ar" ? "O conector não respondeu agora." : label === "aguardando" ? "Link criado: falta usar no Claude ou no Codex." : "Conectar Claude / Codex";
+  }
+  function resetDot() {
+    S.key = null; S.row = null; S.err = ""; S.missing = false;
+    paintDot();
   }
 
   document.addEventListener("DOMContentLoaded", init);
@@ -240,17 +265,22 @@
       const a = e.target.closest(".mcp-open-link");
       if (a) { e.preventDefault(); open(); }
     });
-    // descobre o status quando o login estiver pronto
-    let tries = 0;
-    const t = setInterval(async () => {
-      tries++;
+    // acompanha o login: entrou → confere o status; saiu → bolinha cinza
+    let hooked = false, tries = 0;
+    const t = setInterval(() => {
       const c = sb();
-      if (c) {
-        const { data } = await c.auth.getSession();
-        if (data && data.session) { clearInterval(t); load(); }
+      if (c && !hooked) {
+        hooked = true; clearInterval(t);
+        c.auth.getSession().then(({ data }) => { if (data && data.session) load(); else resetDot(); });
+        c.auth.onAuthStateChange((ev, session) => {
+          if (session && (ev === "SIGNED_IN" || ev === "INITIAL_SESSION" || ev === "USER_UPDATED")) load();
+          if (!session || ev === "SIGNED_OUT") resetDot();
+        });
       }
-      if (tries > 30) clearInterval(t);
-    }, 1000);
+      if (++tries > 120) clearInterval(t);
+    }, 500);
+    // revisa sozinho a cada 1 min com a aba aberta (ex.: acabou de usar no Claude/Codex)
+    setInterval(() => { if (document.visibilityState === "visible" && sb()) load(true); }, 60000);
   }
 
   // quando você volta pra aba do skadi (ex.: depois de gerar no Claude),
@@ -260,7 +290,7 @@
     if (document.visibilityState !== "visible" || Date.now() - lastSync < 15000) return;
     lastSync = Date.now();
     if (typeof window.crmLoad === "function") window.crmLoad();
-    if (S.key) load();
+    if (sb()) load(true);
   });
 
   window.skadiConnect = { open };
