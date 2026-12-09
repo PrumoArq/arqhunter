@@ -1,0 +1,94 @@
+// ============================================================
+// skadi — janela do WhatsApp (só pra você, logado no skadi)
+//   GET  /api/wa?a=status → configurado? conectado? limite do WhatsApp?
+//   POST /api/wa?a=setup  → liga o recebimento de respostas na uazapi
+//                           (ADICIONA um destino; não mexe no do seu outro produto)
+//   POST /api/wa?a=test   → manda uma mensagem de teste pro seu WhatsApp
+//   POST /api/wa?a=run    → roda o disparo agora (fora do horário automático)
+//   POST /api/wa?a=sync   → etapa mudou no CRM → RoiData + etiquetas
+// Sempre exige o login do skadi (Authorization: Bearer <token do Supabase>)
+// e só funciona pra quem é dono da chave do robô (CRON_SECRET).
+// ============================================================
+import { env, missingEnv, rpc, rest, userFromJwt, uaz, waStatus, waLimits, sendText, labelIds, syncStage, runDaily, PUBLIC_URL } from "./_wa.js";
+
+export const config = { maxDuration: 60 };
+
+export default async function handler(req, res) {
+  const jwt = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "");
+  const user = await userFromJwt(jwt).catch(() => null);
+  if (!user || !user.id) return res.status(401).json({ error: "Entre no skadi." });
+
+  const a = String((req.query && req.query.a) || "status");
+  let body = req.body;
+  if (typeof body === "string") { try { body = JSON.parse(body); } catch { body = {}; } }
+  body = body || {};
+
+  const missing = missingEnv();
+  const { runKey } = env();
+  let ownerOk = false;
+  if (runKey) { try { ownerOk = (await rpc("wa_whoami", { p_key: runKey })) === user.id; } catch (e) { ownerOk = false; } }
+
+  try {
+    if (a === "status") {
+      const out = { missing, owner_ok: ownerOk, connected: false };
+      // na configuração inicial (sem chave do robô ainda) deixa conferir a conexão
+      if (env().uazUrl && env().uazToken && (ownerOk || !runKey)) {
+        const st = await waStatus().catch(e => ({ connected: false, err: e.message }));
+        out.connected = st.connected; out.profile = st.profile || ""; if (st.err) out.err = st.err;
+        if (st.connected) {
+          const l = await waLimits(); out.can_new = l.canNew; out.limit_msg = l.msg;
+          const ids = await labelIds().catch(() => ({}));
+          out.labels = { prospect: !!ids.prospect, done: !!ids.done };
+          const hooks = await uaz("GET", "/webhook").catch(() => null);
+          const list = Array.isArray(hooks) ? hooks : (hooks && Array.isArray(hooks.webhooks) ? hooks.webhooks : (hooks ? [hooks] : []));
+          const mine = list.find(h => String(h.url || "").includes("/api/wa-hook"));
+          out.webhook = mine ? { ok: mine.enabled !== false, health: mine.health && (mine.health.status || mine.health.state) || null } : null;
+        }
+      }
+      return res.status(200).json(out);
+    }
+
+    if (!ownerOk) return res.status(403).json({ error: missing.length ? `Falta configurar na Vercel: ${missing.join(", ")}` : "Essa automação é de outra conta." });
+
+    if (a === "setup") {
+      const cfg = (await rest(`wa_config?select=hook_key&owner=eq.${user.id}`, jwt))[0];
+      if (!cfg) return res.status(400).json({ error: "Salve a configuração do WhatsApp primeiro." });
+      const url = `${PUBLIC_URL}/api/wa-hook?k=${cfg.hook_key}`;
+      const hooks = await uaz("GET", "/webhook").catch(() => null);
+      const list = Array.isArray(hooks) ? hooks : (hooks && Array.isArray(hooks.webhooks) ? hooks.webhooks : []);
+      const mine = list.find(h => String(h.url || "").includes("/api/wa-hook"));
+      const payload = {
+        enabled: true, url, events: ["messages"],
+        excludeMessages: ["wasSentByApi", "isGroupYes", "fromMeYes"],
+        addUrlEvents: false, addUrlTypesMessages: false
+      };
+      if (mine && mine.id) await uaz("POST", "/webhook", { action: "update", id: mine.id, ...payload });
+      else await uaz("POST", "/webhook", { action: "add", ...payload });
+      return res.status(200).json({ ok: true });
+    }
+
+    if (a === "test") {
+      const cfg = (await rest(`wa_config?select=notify_number&owner=eq.${user.id}`, jwt))[0];
+      const to = String((cfg && cfg.notify_number) || "").replace(/\D/g, "");
+      if (!to) return res.status(400).json({ error: "Coloque o seu WhatsApp pra avisos e salve." });
+      await sendText(to, "✅ skadi: o seu WhatsApp está ligado ao skadi. Daqui sai o disparo automático e os avisos de quem responder.");
+      return res.status(200).json({ ok: true });
+    }
+
+    if (a === "run") return res.status(200).json(await runDaily({ manual: true }));
+
+    if (a === "sync") {
+      const ext = String(body.ext_id || "");
+      if (!ext) return res.status(400).json({ error: "ext_id" });
+      const lead = (await rest(`crm_leads?select=id,stage,roidata_id&ext_id=eq.${encodeURIComponent(ext)}&owner=eq.${user.id}`, jwt))[0];
+      if (!lead) return res.status(404).json({ error: "lead não encontrado" });
+      const m = (await rest(`wa_messages?select=jid,phone&lead_id=eq.${lead.id}&direction=eq.out&order=created_at.desc&limit=1`, jwt))[0];
+      if (!m) return res.status(200).json({ ok: true, skip: "lead não foi abordado pelo robô" });
+      return res.status(200).json({ ok: true, ...(await syncStage({ stage: lead.stage, roidata_id: lead.roidata_id, jid: m.jid, phone: m.phone })) });
+    }
+
+    return res.status(400).json({ error: "ação desconhecida" });
+  } catch (e) {
+    return res.status(500).json({ error: String(e.message || e) });
+  }
+}

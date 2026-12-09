@@ -21,6 +21,8 @@
 // SUPABASE_URL, SUPABASE_ANON_KEY.
 // ============================================================
 
+import { env as waEnv, rpc as waRpc, syncStage } from "./_wa.js";
+
 const SUPABASE_URL = process.env.SUPABASE_URL || "https://vnevuzixflwqbviykijb.supabase.co";
 const SUPABASE_ANON = process.env.SUPABASE_ANON_KEY || "sb_publishable_MzLzZWbxOy4bCcC7abDkJQ_xB3jiPAV";
 const REPO = process.env.GITHUB_REPO || "PrumoArq/arqhunter";
@@ -290,6 +292,13 @@ async function callTool(name, a, key, client) {
     case "mudar_etapa": {
       if (!STAGES.includes(a.etapa)) throw new Error(`Etapa inválida. Use: ${STAGES.join(", ")}`);
       const d = await rpc("mcp_set_stage", { p_key: key, p_id: String(a.lead_id || ""), p_stage: a.etapa });
+      // lead abordado pelo robô do WhatsApp → leva a etapa pro RoiData (e etiqueta, se fechou)
+      if (d && d.ok && waEnv().runKey) {
+        try {
+          const info = await waRpc("wa_sync_info", { p_key: waEnv().runKey, p_mcp_key: key, p_ext_id: String(a.lead_id || "") });
+          if (info) await syncStage(info);
+        } catch (e) { /* a mudança no skadi já valeu; o resto é melhor-esforço */ }
+      }
       return text(d && d.ok ? `Lead movido para "${a.etapa}".` : `Não achei o lead "${a.lead_id}".`);
     }
     default: {

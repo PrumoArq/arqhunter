@@ -15,14 +15,8 @@ const App = {
   searched: false         // já rodou alguma busca? (pra mensagem de "vazio")
 };
 
-/* Integração com o CRM RoiData.
-   IMPORTANTE: a chave (x-api-key) NUNCA fica aqui no front-end — ficaria visível
-   pra qualquer um que abrir o site. O front chama o NOSSO back-end (mesmo
-   domínio), e o back-end é quem adiciona a chave e fala com a RoiData.
-   Veja o arquivo api/crm-lead.js.
-   Enquanto o back-end não estiver no ar, deixe enabled=false: o prospect é
-   salvo só no pipeline local (o board que você vê). */
-const CRM_API = { enabled: false, endpoint: "/api/crm-lead" };
+/* Integração com o CRM RoiData: feita no servidor (api/_wa.js), com a chave
+   guardada na Vercel. Só os leads abordados pelo robô do WhatsApp vão pro RoiData. */
 
 /* Busca real: o front chama nosso back-end /api/busca, que fala com o Google
    Places (a chave fica só no servidor). Se o back-end não responder (ex.: rodando
@@ -1163,64 +1157,24 @@ function closeDrawer() {
 }
 
 /* ============ CRM ============ */
-/* Monta o corpo exatamente como a API do RoiData espera
-   (name obrigatório; phone, email, company, notes, source). */
-function buildLeadPayload(p, stage) {
-  const etapa = CRM_STAGES.find(s => s.id === stage)?.label || "";
-  return {
-    name: p.nome,
-    phone: p.whatsapp,
-    // email: não temos no protótipo — viria do enriquecimento no back-end
-    company: p.nome,
-    notes: [
-      "Origem: skadi",
-      `${p.categoria}${p.cidade ? " · " + p.cidade : ""}`,
-      `Site: ${p.site || "sem site"}${(p.site && hasScore(p)) ? ` (score ${p.siteScore}/100)` : ""}`,
-      p.instagram ? `Instagram: ${p.instagram}` : "",
-      `Avaliações: ${p.avaliacoes}${notaStr(p) ? ` (${notaStr(p)}★)` : ""}`,
-      etapa ? `Etapa: ${etapa}` : ""
-    ].filter(Boolean).join(" · "),
-    source: "skadi"
-  };
-}
-
-/* Mapa: estágio do nosso kanban → status aceito pelo RoiData.
-   (Mapeamento sugerido pelo RoiData; edite à vontade.) */
-const ROIDATA_STATUS = {
-  novo:        "novo",
-  diagnostico: "novo",
-  abordado:    "primeiro_contato",
-  conversa:    "primeiro_contato",
-  followup:    "em_negociacao",
-  fechado:     "ganho"
-};
-const statusFor = (stage) => ROIDATA_STATUS[stage] || "novo";
-
-/* Fala com o RoiData SEMPRE via nosso back-end (api/crm-lead.js), que injeta a
-   chave. method "POST" cria o lead; "PATCH" atualiza o status. */
-async function roidataSend(method, payload) {
-  const res = await fetch(CRM_API.endpoint, {
-    method,
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload)
-  });
-  return res.json();
-}
-
-/* Cria o lead no RoiData, guarda o id retornado e já acerta o status
-   conforme a coluna escolhida. Best-effort (não trava o pipeline local). */
-async function roidataSync(prospectId, stage) {
-  const entry = App.crm[prospectId];
-  if (!entry) return;
+/* RoiData: quem cadastra e move o lead lá é o servidor (api/_wa.js), só para
+   os leads abordados pelo robô do WhatsApp. Aqui o skadi só avisa o servidor
+   quando a etapa muda (arrastar card, botões da ficha). */
+const WA_SYNC_STAGES = ["abordado", "followup", "conversa", "fechado", "descartado"];
+async function waSyncStage(entry) {
+  if (!entry || !entry.prospect || entry._syncedStage === entry.stage) return;
+  entry._syncedStage = entry.stage;
+  if (!WA_SYNC_STAGES.includes(entry.stage)) return;   // novo/diagnóstico: nada a levar
   try {
-    const created = await roidataSend("POST", buildLeadPayload(entry.prospect, stage));
-    if (created && created.id) {
-      entry.roidataId = created.id;
-      await roidataSend("PATCH", { id: created.id, status: statusFor(stage) });
-    }
-  } catch (err) {
-    console.warn("CRM RoiData (criar):", err);
-  }
+    const sb = window.ARQHUNTER_SB;
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) return;
+    await fetch("/api/wa?a=sync", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${session.access_token}` },
+      body: JSON.stringify({ ext_id: entry.prospect.id })
+    });
+  } catch (e) { /* melhor-esforço: o CRM do skadi já salvou */ }
 }
 
 /* ---- Persistência do CRM no Supabase (tabela crm_leads) ----
@@ -1237,6 +1191,7 @@ async function crmSave(entry) {
       { onConflict: "owner,ext_id" }
     );
     if (error) throw error;
+    waSyncStage(entry);
   } catch (e) { console.warn("CRM salvar:", e.message || e); }
 }
 
@@ -1248,7 +1203,7 @@ async function crmLoad() {
     if (error) throw error;
     App.crm = {};
     (data || []).forEach(r => {
-      if (r.prospect) App.crm[r.ext_id] = { stage: r.stage, prospect: r.prospect, roidataId: r.roidata_id || null };
+      if (r.prospect) App.crm[r.ext_id] = { stage: r.stage, prospect: r.prospect, roidataId: r.roidata_id || null, _syncedStage: r.stage };
     });
     updateCounts();
     renderBoard();
@@ -1268,8 +1223,6 @@ function addToCrm(p, stage) {
   // 2) salva no Supabase pra NÃO sumir ao atualizar a página
   crmSave(App.crm[p.id]);
 
-  // 3) (parado) envia pro RoiData via back-end quando CRM_API.enabled = true
-  if (CRM_API.enabled) roidataSync(p.id, stage);
 }
 
 function renderBoard() {
@@ -1389,14 +1342,6 @@ function setupDragDrop() {
         renderBoard();
         crmSave(entry);   // persiste o novo estágio no Supabase
 
-        // atualiza o status no RoiData (via back-end). Usa o id do lead;
-        // se ainda não tiver, o RoiData aceita identificar pelo telefone.
-        if (CRM_API.enabled) {
-          const payload = entry.roidataId
-            ? { id: entry.roidataId, status: statusFor(entry.stage) }
-            : { phone: entry.prospect.whatsapp, status: statusFor(entry.stage) };
-          roidataSend("PATCH", payload).catch(err => console.warn("CRM RoiData (status):", err));
-        }
       }
     });
   });
