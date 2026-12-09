@@ -8,7 +8,7 @@ const App = {
   prospects: [],          // resultados da última busca
   crm: {},                // { prospectId: { stage, prospect } }
   reqs: { bySlug: {}, at: 0 }, // ajustes pedidos pelos clientes (link de revisão), por site
-  activeView: "busca",
+  activeView: "painel",   // a tela que abre primeiro (index.html: #view-painel)
   prospectFilter: "todos",
   prospectQuery: "",
   prospectSort: "nota",    // "nota" (ranking de oportunidade) ou "google" (ordem da busca)
