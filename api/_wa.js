@@ -216,7 +216,7 @@ function gancho(p) {
      {gancho}     → versão curta pra usar depois de "Vi que…"                       */
 export const DEFAULT_MSGS = {
   d0: "Oi, {contato}! Tudo bem?\n---\nOi, {contato}, tudo bem?\n---\nOlá, {contato}! Tudo certo por aí?",
-  pitch: "Encontrei a {nome} pesquisando no Google. {elogio}\n\n{sobre_site}\n\nSou {meu_nome}, trabalho com criação de sites e {proposta}.\n\nPosso te mandar pra você dar uma olhada?",
+  pitch: "Tudo ótimo por aqui também, que bom! 😊\n\nEncontrei a {nome} pesquisando no Google. {elogio}\n\n{sobre_site}\n\nSou {meu_nome}, trabalho com criação de sites e {proposta}.\n\nPosso te mandar pra você dar uma olhada?\n---\nQue bom! Por aqui tudo certo também 🙂\n\nEu encontrei a {nome} pesquisando no Google. {elogio}\n\n{sobre_site}\n\nSou {meu_nome}, trabalho com criação de sites e {proposta}.\n\nPosso te mandar pra você ver como ficou?",
   d3: "Oi, {contato}! Conseguiu ver minha mensagem? 🙂\n---\nOi de novo, {contato}! Tudo bem?",
   d7: "Oi, {contato}! Vou parar de te chamar por aqui pra não incomodar. Eu tinha uma ideia pro site da {nome}: se um dia quiser ver, é só me chamar. Abraço!"
 };
@@ -271,12 +271,14 @@ export function messageFor(p, step, cfg) {
   const custom = (c[`msg_${step}`] || "").trim();
   return fillTemplate(custom || DEFAULT_MSGS[step], p, c.sender_name);
 }
-// manda os balões em fila, com "digitando…" proporcional ao tamanho de cada um
+// manda os balões UM POR VEZ, na ordem: cada envio só volta depois que a mensagem
+// saiu (sem "async"), com "digitando…" proporcional ao tamanho. Antes ia tudo pra
+// fila ao mesmo tempo e o balão com a espera maior chegava por último.
 export async function sendBubbles(to, bubbles) {
   let first = true;
   for (const b of bubbles) {
-    const typing = Math.max(2500, Math.min(9000, b.length * 45)) + (first ? 6000 : 0);   // 1º: tempo de "ler" a resposta
-    await uaz("POST", "/send/text", { number: to, text: b, delay: typing, async: true, readchat: first });
+    const typing = Math.max(1800, Math.min(5000, b.length * 30)) + (first ? 2500 : 0);   // 1º: tempo de "ler" a resposta
+    await uaz("POST", "/send/text", { number: to, text: b, delay: typing, readchat: first });
     first = false;
   }
 }

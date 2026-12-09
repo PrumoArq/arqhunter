@@ -22,7 +22,7 @@
   /* ---------- fluxo de mensagens (igual ao servidor: api/_wa.js) ---------- */
   const DEFAULT_MSGS = {
     d0: "Oi, {contato}! Tudo bem?\n---\nOi, {contato}, tudo bem?\n---\nOlá, {contato}! Tudo certo por aí?",
-    pitch: "Encontrei a {nome} pesquisando no Google. {elogio}\n\n{sobre_site}\n\nSou {meu_nome}, trabalho com criação de sites e {proposta}.\n\nPosso te mandar pra você dar uma olhada?",
+    pitch: "Tudo ótimo por aqui também, que bom! 😊\n\nEncontrei a {nome} pesquisando no Google. {elogio}\n\n{sobre_site}\n\nSou {meu_nome}, trabalho com criação de sites e {proposta}.\n\nPosso te mandar pra você dar uma olhada?\n---\nQue bom! Por aqui tudo certo também 🙂\n\nEu encontrei a {nome} pesquisando no Google. {elogio}\n\n{sobre_site}\n\nSou {meu_nome}, trabalho com criação de sites e {proposta}.\n\nPosso te mandar pra você ver como ficou?",
     d3: "Oi, {contato}! Conseguiu ver minha mensagem? 🙂\n---\nOi de novo, {contato}! Tudo bem?",
     d7: "Oi, {contato}! Vou parar de te chamar por aqui pra não incomodar. Eu tinha uma ideia pro site da {nome}: se um dia quiser ver, é só me chamar. Abraço!"
   };
@@ -342,7 +342,7 @@
         <p class="mcp-note">O robô manda o "oi" pra um número de teste, como se fosse um lead. Responda de lá pra ver a sequência chegar e, na resposta seguinte, o aviso. Use <b>outro WhatsApp</b> (não o do robô). O teste não entra no CRM nem no RoiData.</p>
         <div class="wa-trial__row">
           <input class="field__input" id="waTrialPhone" inputmode="tel" placeholder="DDD + número, ex.: 19 99999-9999" value="${esc(S.trialPhone || "")}">
-          <button class="btn btn--ghost" data-act="trial" type="button" ${ready && st.connected ? "" : "disabled"}>${S.busy === "trial" ? "Enviando…" : "Mandar o \"oi\" de teste"}</button>
+          <button class="btn btn--brand" data-act="trial" type="button" ${ready && st.connected ? "" : "disabled"}>${S.busy === "trial" ? "Enviando…" : "Mandar o \"oi\" de teste"}</button>
         </div>
         ${S.trialSent ? `<div class="wa-conv"><div class="wa-bubble">${esc(S.trialSent).replace(/\n/g, "<br>")}</div><small class="wa-ver">enviado agora · responda de lá pra continuar</small></div>` : ""}
       </div>

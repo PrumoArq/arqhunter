@@ -12,7 +12,7 @@
 // ============================================================
 import { env, rpc, sendText, sendBubbles, bubblesFor, DEFAULT_MSGS, roiStage, setLabel, PUBLIC_URL } from "./_wa.js";
 
-export const config = { maxDuration: 30 };
+export const config = { maxDuration: 60 };   // a sequência sai balão por balão (~20 s)
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(200).json({ ok: true });
