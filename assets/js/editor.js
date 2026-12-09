@@ -908,12 +908,14 @@
   async function loadReview() {
     const box = $("#edReq");
     const sess = sb && (await sb.auth.getSession()).data.session;
-    if (!sess) { box.innerHTML = `<p class="ed-hint">Entre no skadi (na aba principal) pra criar o link de revisão e ver os pedidos do cliente.</p>`; return; }
+    // o "Editar com IA" não depende do login (quem publica é o conector), então aparece sempre
+    if (!sess) { box.innerHTML = `<p class="ed-hint">Entre no skadi (na aba principal) pra criar o link de revisão e ver os pedidos do cliente.</p>${aiCardHtml(0)}`; bindAiCard(box, []); return; }
     const { data, error } = await sb.from("site_reviews").select("token, round").eq("slug", slug).maybeSingle();
     if (error) {
-      box.innerHTML = /site_reviews|relation|schema cache/i.test(error.message || "")
+      box.innerHTML = (/site_reviews|relation|schema cache/i.test(error.message || "")
         ? `<p class="ed-hint">⚠️ Falta rodar o SQL <b>supabase/revisao.sql</b> no Supabase pra ligar os pedidos do cliente.</p>`
-        : `<p class="ed-hint">Erro: ${esc(error.message)}</p>`;
+        : `<p class="ed-hint">Erro: ${esc(error.message)}</p>`) + aiCardHtml(0);
+      bindAiCard(box, []);
       return;
     }
     S.review = data || null;
@@ -924,16 +926,54 @@
     renderReview();
   }
 
-  function claudePrompt(list) {
-    const lines = list.map(q => `#${q.n} — ${q.note}${q.target ? `\n   (onde: “${q.target}”)` : ""}${q.image_url ? `\n   foto enviada pelo cliente: ${q.image_url}` : ""}`).join("\n");
-    return `Use o conector skadi. Ajustes pedidos pelo cliente no site-prévia "${slug}" (no ar em ${location.origin}/p/${slug}/).
+  function aiPrompt(list, note) {
+    const lines = list.map(q => `#${q.n} — ${q.note}${q.target ? `\n   (onde: “${q.target}”)` : ""}${q.image_url ? `\n   foto enviada pelo cliente: ${q.image_url}` : ""}`);
+    if (note) lines.push(`${list.length ? "Extra" : "Pedido"} — ${note}`);
+    return `Use o conector skadi. Ajustes no site-prévia "${slug}" (no ar em ${location.origin}/p/${slug}/).
 
 1) Pegue o HTML atual com ler_site (slug: ${slug}).
-2) Aplique estes pedidos mantendo o design, a velocidade (PageSpeed 90+) e o mobile-first. Fotos novas: use a URL enviada, com width/height e loading="lazy".
+2) Aplique estes ajustes mantendo o design, a velocidade (PageSpeed 90+) e o mobile-first. Fotos novas: use a URL enviada, com width/height e loading="lazy".
 
-${lines}
+${lines.join("\n")}
 
-3) Publique de novo com publicar_site (slug: ${slug}) e me diga o que mudou em cada número.`;
+3) Publique de novo com publicar_site (slug: ${slug}) e me diga o que mudou em cada item.`;
+  }
+
+  /* abre o app (Claude ou Codex) depois de copiar o pedido */
+  const AI = {
+    claude: { name: "Claude", url: "claude://" },
+    codex:  { name: "Codex",  url: "codex://" }
+  };
+  function openAiApp(which) {
+    const link = document.createElement("a");
+    link.href = AI[which].url;
+    link.click();
+  }
+
+  /* card "Editar com IA": pedidos abertos do cliente + o que você escrever */
+  function aiCardHtml(openCount) {
+    return `
+      <div class="ed-card ed-ai">
+        <label class="ed-lbl" for="edAiNote">Editar com IA (Claude ou Codex)</label>
+        <textarea class="field__input ed-ai__note" id="edAiNote" rows="3" placeholder="O que mudar? Ex.: trocar a foto do topo, mudar o telefone, deixar o botão verde…"></textarea>
+        <div class="ai-row">
+          <button class="btn btn--sm btn--claude" type="button" data-ai="claude"><span class="ai-ico ai-ico--claude" aria-hidden="true"></span> Editar no Claude</button>
+          <button class="btn btn--sm btn--codex" type="button" data-ai="codex"><span class="ai-ico ai-ico--codex" aria-hidden="true"></span> Editar no Codex</button>
+        </div>
+        <p class="ed-hint">Copia um pedido pronto${openCount ? ` com <b>${openCount} ${openCount === 1 ? "pedido aberto" : "pedidos abertos"} do cliente</b> +` : " com"} o que você escrever, e abre o app. Cole numa conversa nova (Cmd+V) com o conector skadi ligado: ele ajusta e publica sozinho.</p>
+      </div>`;
+  }
+  function bindAiCard(box, open) {
+    $$("[data-ai]", box).forEach(btn => btn.onclick = async () => {
+      const ta = $("#edAiNote", box);
+      const note = ta ? ta.value.trim() : "";
+      if (!open.length && !note) { toast("Escreva o que mudar no site."); if (ta) ta.focus(); return; }
+      const which = btn.dataset.ai;
+      const text = aiPrompt(open, note);
+      try { await navigator.clipboard.writeText(text); } catch (e) { window.prompt("Copie o pedido:", text); }
+      toast(`Pedido copiado! Abrindo o ${AI[which].name}… cole numa conversa nova (Cmd+V).`, 4200);
+      openAiApp(which);
+    });
   }
 
   function renderReview() {
@@ -948,7 +988,9 @@ ${lines}
           <p><b>Mande o site pro cliente revisar.</b></p>
           <p class="ed-hint">Ele abre um link, clica em qualquer parte do site e escreve o que quer mudar (pode anexar foto). Os pedidos aparecem aqui, numerados.</p>
           <button class="btn btn--sm btn--brand btn--block" id="edMkReview">Criar link de revisão</button>
-        </div>`;
+        </div>
+        ${aiCardHtml(0)}`;
+      bindAiCard(box, []);
       $("#edMkReview").onclick = async () => {
         const { data, error } = await sb.from("site_reviews").insert({ slug }).select("token, round").single();
         if (error) { toast("Erro: " + error.message); return; }
@@ -978,7 +1020,7 @@ ${lines}
           <button class="btn btn--sm btn--ghost" id="edNewRound">Nova rodada</button>
         </span>
       </div>
-      ${open.length ? `<button class="btn btn--sm btn--brand btn--block" id="edToClaude">Copiar ${open.length} ${open.length === 1 ? "pedido" : "pedidos"} pro Claude</button>` : ""}
+      ${aiCardHtml(open.length)}
       ${S.requests.length ? rounds.map(rd => `
         <div class="ed-round">Rodada ${rd}</div>
         ${byRound[rd].map(q => `
@@ -1003,7 +1045,7 @@ ${lines}
       if (error) { toast("Erro: " + error.message); return; }
       S.review.round = nr; renderReview(); toast(`Rodada ${nr} aberta. Os próximos pedidos entram nela.`);
     };
-    $("#edToClaude") && ($("#edToClaude").onclick = () => { navigator.clipboard.writeText(claudePrompt(open)); toast("Copiado! Cole no Claude Code.", 3500); });
+    bindAiCard(box, open);
     $$(".ed-req", box).forEach(row => {
       const q = S.requests.find(x => x.id === row.dataset.id);
       $("[data-act=see]", row).onclick = () => seeRequest(q);

@@ -661,8 +661,11 @@ function openDrawer(id, tab = "geral") {
   const refHtml = `
     <div class="siteref">
       <span class="field__label">Gerar o site novo</span>
-      <button class="btn btn--sm btn--claude btn--block" id="genSiteBtn" type="button">✦ Gerar site no Claude <small>sem API</small></button>
-      <p class="siteref__hint">Copia um pedido pronto. Cole no seu <b>Claude</b> ou <b>Codex</b> com o conector skadi ligado: ele gera o site, publica e a prévia aparece sozinha aqui. <a href="#" class="mcp-open-link">Conectar Claude / Codex</a></p>
+      <div class="ai-row">
+        <button class="btn btn--sm btn--claude" id="genSiteBtn" type="button" data-ai="claude"><span class="ai-ico ai-ico--claude" aria-hidden="true"></span> Gerar site no Claude</button>
+        <button class="btn btn--sm btn--codex" id="genSiteCodexBtn" type="button" data-ai="codex"><span class="ai-ico ai-ico--codex" aria-hidden="true"></span> Gerar site no Codex</button>
+      </div>
+      <p class="siteref__hint">Copia um pedido pronto e abre o app. Cole numa conversa nova (Cmd+V) com o conector skadi ligado: ele gera o site, publica e a prévia aparece sozinha aqui. Sem gastar API. <a href="#" class="mcp-open-link">Conectar Claude / Codex</a></p>
       <div class="siteref__div"></div>
       <span class="field__label">Referência pro site novo</span>
       <input class="field__input" id="refLink" placeholder="Cole um link de referência (site que você curtiu)…" value="${esc(p.refLink || "")}" />
@@ -834,7 +837,7 @@ function openDrawer(id, tab = "geral") {
     <div class="section-label">Depois do primeiro contato</div>
     ${repliesHtml}
     <div class="seq__claude">
-      <button class="btn btn--sm btn--claude btn--block" id="claudeBtn" type="button">✦ Escrever outra no Claude <small>sem usar a chave</small></button>
+      <button class="btn btn--sm btn--claude btn--block" id="claudeBtn" type="button"><span class="ai-ico ai-ico--claude" aria-hidden="true"></span> Escrever outra no Claude <small>sem usar a chave</small></button>
     </div>`;
 
   /* ---- Ligação ---- */
@@ -1035,10 +1038,16 @@ function openDrawer(id, tab = "geral") {
   }));
 
   // gerar site no Claude
-  $("#genSiteBtn")?.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(buildSitePrompt(p)); } catch (e) {}
-    toast("Pedido copiado. Cole no seu Claude ou Codex com o conector skadi ligado. ✦");
-  });
+  ["#genSiteBtn", "#genSiteCodexBtn"].forEach(sel => $(sel)?.addEventListener("click", async (e) => {
+    const which = e.currentTarget.dataset.ai;            // claude | codex
+    const name = which === "codex" ? "Codex" : "Claude";
+    const text = buildSitePrompt(p);
+    try { await navigator.clipboard.writeText(text); } catch (err) { window.prompt("Copie o pedido:", text); }
+    toast(`Pedido copiado! Abrindo o ${name}… cole numa conversa nova (Cmd+V). ✦`);
+    const link = document.createElement("a");          // abre o app (claude:// ou codex://)
+    link.href = which + "://";
+    link.click();
+  }));
 
   // medir o site atual
   $(".medir-btn", root)?.addEventListener("click", async () => {
