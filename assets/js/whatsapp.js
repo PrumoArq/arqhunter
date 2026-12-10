@@ -121,17 +121,22 @@
   // "Querem ver a prévia": quem disse sim depois da sequência e ainda não recebeu o link
   async function loadWants(c) {
     const { data } = await c.from("wa_messages").select("lead_id, step, body, created_at")
-      .in("step", ["quer_previa", "link", "link_skip"]).order("created_at", { ascending: true }).limit(500);
-    const by = {};
+      .in("step", ["quer_previa", "link", "link_skip", "link_manual"]).order("created_at", { ascending: true }).limit(1000);
+    const by = {}, manual = [];                       // manual: links que você mandou do celular
     (data || []).forEach(r => {
-      if (!r.lead_id) return;
+      if (!r.lead_id) {
+        if (r.step === "link_manual") [...String(r.body || "").matchAll(/\/p\/([a-z0-9][a-z0-9-]{0,80})/gi)].forEach(x => manual.push({ slug: x[1].toLowerCase(), at: r.created_at }));
+        return;
+      }
       if (r.step === "quer_previa") by[r.lead_id] = { body: r.body, at: r.created_at };
-      else delete by[r.lead_id];                     // já mandou o link (ou dispensou)
+      else delete by[r.lead_id];                     // já mandou o link (pelo skadi, por fora) ou dispensou
     });
     const ids = Object.keys(by);
     if (!ids.length) return [];
     const { data: ls } = await c.from("crm_leads").select("id, ext_id, prospect").in("id", ids);
+    const slugOf = (u) => { const m = String(u || "").match(/\/p\/([a-z0-9][a-z0-9-]{0,80})/i); return m ? m[1].toLowerCase() : null; };
     return (ls || []).filter(l => l.prospect)
+      .filter(l => { const s = slugOf(l.prospect.previewUrl); return !(s && manual.some(x => x.slug === s && x.at > by[l.id].at)); })
       .map(l => ({ id: l.id, ext_id: l.ext_id, p: { ...l.prospect, id: l.prospect.id || l.ext_id }, body: by[l.id].body, at: by[l.id].at }))
       .sort((a, b) => String(b.at).localeCompare(String(a.at)));
   }
@@ -142,7 +147,7 @@
     return `
       <div class="wa-wants">
         <span class="mcp-label">🎯 Querem ver a prévia <b>${list.length}</b></span>
-        <p class="mcp-note">Disseram sim depois da sequência. Gere a prévia no Claude ou no Codex (o pedido já vai com os templates que mais combinam). Quando ela for publicada, clique em <b>verificar</b> e aprove o envio do link.</p>
+        <p class="mcp-note">Disseram sim depois da sequência. Gere a prévia no Claude ou no Codex (o pedido já vai com os templates que mais combinam). Quando ela for publicada, clique em <b>verificar</b> e aprove o envio do link. Se você mandar o link pelo celular, o lead sai daqui sozinho.</p>
         ${list.map((w, i) => {
           const tpls = (window.skadiSuggestTemplates ? window.skadiSuggestTemplates(w.p) : []).map(t => t.nome).join(", ");
           const has = /^https?:\/\//.test(w.p.previewUrl || "");
@@ -161,9 +166,11 @@
             <textarea class="field__input wa-want__msg" data-i="${i}" rows="4">${esc(linkMsg(w))}</textarea>
             <div class="wa-want__row">
               <button class="btn btn--brand" data-act="sendlink" data-i="${i}" type="button">${S.busy === "sendlink" + i ? "Mandando…" : "Mandar o link"}</button>
+              <button class="btn btn--ghost btn--sm" data-act="sentlink" data-i="${i}" type="button">${S.busy === "sentlink" + i ? "…" : "✓ Já mandei"}</button>
               <button class="mcp-revoke" data-act="skiplink" data-i="${i}" type="button">Não mandar</button>
             </div>` : `
             <div class="wa-want__row"><small class="wa-want__wait">Esperando a prévia ser publicada…</small>
+              <button class="btn btn--ghost btn--sm" data-act="sentlink" data-i="${i}" type="button">✓ Já mandei</button>
               <button class="mcp-revoke" data-act="skiplink" data-i="${i}" type="button">Tirar da lista</button></div>`}
           </div>`;
         }).join("")}
@@ -287,12 +294,13 @@
     const name = which === "codex" ? "Codex" : "Claude";
     const text = window.skadiSitePrompt(w.p);
     const ok = await copyText(text);
-    S.gen = { i, name, ok, text };
+    S.gen = { id: w.id, name, ok, text };
     render();
     if (ok) { const l = document.createElement("a"); l.href = which + "://"; l.click(); }
   }
   function genBox(i) {
-    const g = S.gen; if (!g || g.i !== i) return "";
+    const w = (S.wants || [])[i];
+    const g = S.gen; if (!g || !w || g.id !== w.id) return "";
     return `
       <div class="wa-want__gen">
         <b>${g.ok ? `✓ Pedido copiado. No ${g.name}, abra uma conversa nova e cole (Cmd+V).` : `Não consegui copiar sozinho. Copie o pedido abaixo e cole no ${g.name}.`}</b>
@@ -308,8 +316,9 @@
     const ta = modal.querySelector(`.wa-want__msg[data-i="${i}"]`);
     S.busy = a + i; render();
     try {
-      await api(a, "POST", { lead_id: w.id, text: ta ? ta.value : "" });
-      say(a === "sendlink" ? `Link enviado pra ${w.p.nome || "o lead"} no WhatsApp. 🚀` : "Tirado da lista.");
+      if (a === "sentlink") await api("skiplink", "POST", { lead_id: w.id, sent: true });
+      else await api(a, "POST", { lead_id: w.id, text: ta ? ta.value : "" });
+      say(a === "sendlink" ? `Link enviado pra ${w.p.nome || "o lead"} no WhatsApp. 🚀` : a === "sentlink" ? `${w.p.nome || "Lead"}: marcado como enviado.` : "Tirado da lista.");
       S.wants = S.wants.filter(x => x.id !== w.id);
     } catch (e) { say(e.message); }
     S.busy = ""; render(); paintDot();
@@ -536,7 +545,7 @@
       if (ta) { ta.select(); copyText(ta.value).then(ok => { t.textContent = ok ? "✓ Copiado" : "Selecione e copie (Cmd+C)"; }); }
       return;
     }
-    if (a === "sendlink" || a === "skiplink") return linkAct(a, +t.dataset.i);
+    if (a === "sendlink" || a === "skiplink" || a === "sentlink") return linkAct(a, +t.dataset.i);
     if (a === "run") {
       if (confirm("Disparar agora? O robô manda as mensagens de hoje (até o seu limite por dia) pros leads da fila.")) act("run");
       return;

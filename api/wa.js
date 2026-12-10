@@ -7,7 +7,7 @@
 //   POST /api/wa?a=trial  → teste do fluxo: manda a abertura pra um número
 //                           seu (outro WhatsApp), como se fosse um lead
 //   POST /api/wa?a=sendlink → manda o link da prévia pro lead (você aprovou)
-//   POST /api/wa?a=skiplink → tira o lead da lista "Querem ver a prévia"
+//   POST /api/wa?a=skiplink → tira o lead da lista "Querem ver a prévia" ({sent:true} = "já mandei por fora")
 //   POST /api/wa?a=run    → roda o disparo agora (fora do horário automático)
 //   POST /api/wa?a=sync   → etapa mudou no CRM → RoiData + etiquetas
 // Sempre exige o login do skadi (Authorization: Bearer <token do Supabase>)
@@ -47,6 +47,12 @@ export default async function handler(req, res) {
           const list = Array.isArray(hooks) ? hooks : (hooks && Array.isArray(hooks.webhooks) ? hooks.webhooks : (hooks ? [hooks] : []));
           const mine = list.find(h => String(h.url || "").includes("/api/wa-hook"));
           out.webhook = mine ? { ok: mine.enabled !== false, health: mine.health && (mine.health.status || mine.health.state) || null } : null;
+          // ligação antiga ignorava as mensagens que você manda: atualiza sozinho (pra ver o link mandado do celular)
+          const ex = mine && (Array.isArray(mine.excludeMessages) ? mine.excludeMessages : String(mine.excludeMessages || "").split(","));
+          if (ownerOk && mine && mine.id && ex.map(x => String(x).trim()).includes("fromMeYes")) {
+            await uaz("POST", "/webhook", { action: "update", id: mine.id, enabled: true, url: mine.url, events: ["messages"],
+              excludeMessages: ["wasSentByApi", "isGroupYes"], addUrlEvents: false, addUrlTypesMessages: false }).catch(() => null);
+          }
         }
       }
       return res.status(200).json(out);
@@ -63,7 +69,7 @@ export default async function handler(req, res) {
       const mine = list.find(h => String(h.url || "").includes("/api/wa-hook"));
       const payload = {
         enabled: true, url, events: ["messages"],
-        excludeMessages: ["wasSentByApi", "isGroupYes", "fromMeYes"],
+        excludeMessages: ["wasSentByApi", "isGroupYes"],   // as suas (fromMe) chegam pra ver se você mandou o link da prévia
         addUrlEvents: false, addUrlTypesMessages: false
       };
       if (mine && mine.id) await uaz("POST", "/webhook", { action: "update", id: mine.id, ...payload });
@@ -124,7 +130,7 @@ export default async function handler(req, res) {
       if (!lead) return res.status(404).json({ error: "Lead não encontrado." });
       const last = (await rest(`wa_messages?select=jid,phone&lead_id=eq.${id}&direction=eq.out&jid=not.is.null&order=created_at.desc&limit=1`, jwt))[0];
       if (a === "skiplink") {
-        await rpc("wa_log", { p_key: runKey, p_rows: [{ lead_id: id, phone: last && last.phone, jid: last && last.jid, step: "link_skip", direction: "out" }] });
+        await rpc("wa_log", { p_key: runKey, p_rows: [{ lead_id: id, phone: last && last.phone, jid: last && last.jid, step: body.sent ? "link_manual" : "link_skip", direction: "out" }] });
         return res.status(200).json({ ok: true });
       }
       const link = String((lead.prospect && lead.prospect.previewUrl) || "").trim();

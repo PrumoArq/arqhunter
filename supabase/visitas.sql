@@ -17,6 +17,7 @@ create index if not exists preview_views_slug_visitor on public.preview_views (s
 alter table public.preview_views enable row level security;
 drop policy if exists "preview_views_own" on public.preview_views;
 create policy "preview_views_own" on public.preview_views for select using (owner = auth.uid());
+grant select on public.preview_views to authenticated;   -- o skadi (logado) lê só as suas
 
 -- chamada pelo /api/pv quando alguém abre a prévia
 create or replace function public.preview_hit(p_slug text, p_visitor text, p_ua text)
