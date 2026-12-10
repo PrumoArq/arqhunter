@@ -77,7 +77,7 @@ function setView(view) {
   App.activeView = view;
   $$(".nav__item").forEach(b => b.classList.toggle("is-active", b.dataset.view === view));
   $$(".view").forEach(v => v.classList.toggle("is-active", v.id === `view-${view}`));
-  if (view === "painel") renderDashboard();
+  if (view === "painel") { renderDashboard(); loadWeekStats(); }
   if (view === "busca") { renderProspects(); renderPagination(); }
   if (view === "crm") { renderBoard(); reviewsLoad(); }
   if (view === "sites" && typeof loadSites === "function") { renderSites(); loadSites(); }
@@ -124,6 +124,73 @@ function svgWeekChart(vals, labels) {
   return `<svg viewBox="0 0 ${w} ${h}">${bars}</svg>`;
 }
 
+/* ---------- medidor da semana (animado) ---------- */
+const GAUGE_C = 603.19;                     // circunferência (2π·96)
+function gaugeGeom(v, goal) {
+  const p = Math.max(0, Math.min(1, v / Math.max(1, goal)));
+  const ha = (-90 + p * 360) * Math.PI / 180;
+  return { p, arcOff: (GAUGE_C * (1 - p)).toFixed(1), hx: (120 + 96 * Math.cos(ha)).toFixed(1), hy: (120 + 96 * Math.sin(ha)).toFixed(1) };
+}
+function tickAttrs(i, p) {
+  const a = (-90 + i * 6) * Math.PI / 180;
+  const on = p > 0 && (i / 60) <= p;
+  const r1 = on ? 101 : 104, r2 = 113;
+  return `x1="${(120 + r1 * Math.cos(a)).toFixed(1)}" y1="${(120 + r1 * Math.sin(a)).toFixed(1)}" x2="${(120 + r2 * Math.cos(a)).toFixed(1)}" y2="${(120 + r2 * Math.sin(a)).toFixed(1)}" stroke="${on ? "#8ab4ff" : "currentColor"}" stroke-width="${on ? 2.3 : 1.4}" opacity="${on ? .95 : .22}" stroke-linecap="round"`;
+}
+function paintGauge(v, goal) {
+  const root = $("#dashRoot"); if (!root) return;
+  const g = gaugeGeom(v, goal), n = Math.round(v);
+  const arc = root.querySelector(".gauge__arc"), h = root.querySelector(".gauge__handle");
+  if (arc) { arc.style.transition = "none"; arc.setAttribute("stroke-dashoffset", g.arcOff); }
+  if (h) { h.setAttribute("cx", g.hx); h.setAttribute("cy", g.hy); h.setAttribute("opacity", g.p > 0 ? 1 : 0); }
+  root.querySelectorAll(".gauge__ticks line").forEach(l => {
+    const i = +l.dataset.i, on = g.p > 0 && (i / 60) <= g.p;
+    if (l._on === on) return;
+    l._on = on;
+    const tmp = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    tmp.innerHTML = `<line ${tickAttrs(i, g.p)}/>`;
+    for (const at of tmp.firstChild.attributes) l.setAttribute(at.name, at.value);
+  });
+  const num = root.querySelector(".gauge__num"); if (num) num.textContent = n;
+  const big = root.querySelector(".hero-side__big"); if (big) big.textContent = Math.round(g.p * 100) + "%";
+  const sub = root.querySelector(".hero-side__sub"); if (sub) sub.textContent = `${n} de ${goal} abordados`;
+}
+function animateGauge(to, goal) {
+  const from = App._gShown || 0;
+  cancelAnimationFrame(animateGauge._raf);
+  const still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (still || from === to) { App._gShown = to; paintGauge(to, goal); return; }
+  const t0 = performance.now(), dur = Math.min(2200, 900 + Math.abs(to - from) * 25);
+  const ease = (t) => 1 - Math.pow(1 - t, 3);
+  const step = (now) => {
+    const t = Math.min(1, (now - t0) / dur), v = from + (to - from) * ease(t);
+    App._gShown = v; paintGauge(v, goal);
+    if (t < 1) animateGauge._raf = requestAnimationFrame(step); else App._gShown = to;
+  };
+  animateGauge._raf = requestAnimationFrame(step);
+}
+// quantos leads o robô abordou de segunda até agora (+ a meta: limite diário × 6 dias)
+async function loadWeekStats() {
+  const sb = window.ARQHUNTER_SB; if (!sb) return;
+  try {
+    const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7));   // segunda 00h
+    const [msgs, cfg, tests] = await Promise.all([
+      sb.from("wa_messages").select("lead_id").eq("direction", "out").eq("step", "d0").gte("created_at", d.toISOString()).limit(5000),
+      sb.from("wa_config").select("daily_limit, enabled").maybeSingle(),
+      sb.from("crm_leads").select("id").like("ext_id", "teste-%")
+    ]);
+    if (msgs.error) return;                    // sem a tabela do WhatsApp: fica como está
+    const skip = new Set(((tests && tests.data) || []).map(r => r.id));    // "Testar o fluxo" não conta
+    const n = new Set((msgs.data || []).map(r => r.lead_id).filter(id => id && !skip.has(id))).size;
+    const lim = cfg && cfg.data && cfg.data.daily_limit;
+    const goal = lim ? lim * 6 : 50;
+    const changed = !App.week || App.week.n !== n || App.week.goal !== goal;
+    App.week = { n, goal };
+    if (changed && App.activeView === "painel") renderDashboard();     // redesenha e anima até o valor novo
+  } catch (e) { console.warn("Semana:", e.message || e); }
+}
+window.loadWeekStats = loadWeekStats;
+
 function renderDashboard() {
   const root = $("#dashRoot");
   if (!root) return;
@@ -131,7 +198,7 @@ function renderDashboard() {
   /* Métricas REAIS, a partir do estado atual do app.
      Começa zerado e vai preenchendo conforme você busca e move no CRM.
      (Em memória por enquanto: reinicia ao recarregar, até ter persistência.) */
-  const prospectsWeek = App.prospects.length;
+  const prospectsWeek = App.prospects.length;      // (só pra "Últimos prospects", da busca atual)
   const crmList = Object.values(App.crm);
   const noCrm = crmList.length;
 
@@ -144,24 +211,16 @@ function renderDashboard() {
   const taxaResposta    = pct(responderam, contatados);
   const taxaConvertidos = pct(c.fechado, noCrm);
 
-  // medidor circular (meta da semana) — dial 3D com ticks + ponto de luz
-  const META = 50;
-  const p = Math.min(1, prospectsWeek / META);
-  const pctGoal = Math.round(p * 100);
-  const C = 603.19;                         // circunferência (2π·96)
-  const arcOff = (C * (1 - p)).toFixed(1);
+  // medidor circular (meta da semana) — leads abordados de segunda até hoje.
+  // Desenha no valor que já estava na tela e anima até o valor novo (animateGauge).
+  const week = App.week || { n: 0, goal: 50 };
+  const shown = App._gShown || 0;
+  const g0 = gaugeGeom(shown, week.goal);
+  const C = GAUGE_C;
+  const arcOff = g0.arcOff;
   let gaugeTicks = "";
-  for (let i = 0; i < 60; i++) {
-    const a = (-90 + i * 6) * Math.PI / 180;
-    const on = (i / 60) <= p;
-    const r1 = on ? 101 : 104, r2 = 113;
-    const x1 = (120 + r1 * Math.cos(a)).toFixed(1), y1 = (120 + r1 * Math.sin(a)).toFixed(1);
-    const x2 = (120 + r2 * Math.cos(a)).toFixed(1), y2 = (120 + r2 * Math.sin(a)).toFixed(1);
-    gaugeTicks += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${on ? "#8ab4ff" : "currentColor"}" stroke-width="${on ? 2.3 : 1.4}" opacity="${on ? .95 : .22}" stroke-linecap="round"/>`;
-  }
-  const ha = (-90 + p * 360) * Math.PI / 180;
-  const hx = (120 + 96 * Math.cos(ha)).toFixed(1);
-  const hy = (120 + 96 * Math.sin(ha)).toFixed(1);
+  for (let i = 0; i < 60; i++) gaugeTicks += `<line data-i="${i}" ${tickAttrs(i, g0.p)}/>`;
+  const hx = g0.hx, hy = g0.hy, p = g0.p, pctGoal = Math.round(p * 100), META = week.goal;
 
   // funil do pipeline (real)
   const pipe = [
@@ -209,17 +268,17 @@ function renderDashboard() {
             <circle class="gauge__track" cx="120" cy="120" r="96"/>
             <circle class="gauge__arc" cx="120" cy="120" r="96" stroke="url(#gaugeg)" filter="url(#gaugeglow)"
                     stroke-dasharray="${C}" stroke-dashoffset="${arcOff}" transform="rotate(-90 120 120)"/>
-            ${p > 0 ? `<circle class="gauge__handle" cx="${hx}" cy="${hy}" r="7" filter="url(#gaugeglow)"/>` : ""}
+            <circle class="gauge__handle" cx="${hx}" cy="${hy}" r="7" filter="url(#gaugeglow)" opacity="${p > 0 ? 1 : 0}"/>
           </svg>
           <div class="gauge__disc">
-            <div class="gauge__num">${prospectsWeek}</div>
-            <div class="gauge__lbl">prospects<br>esta semana</div>
+            <div class="gauge__num">${Math.round(shown)}</div>
+            <div class="gauge__lbl">abordados<br>esta semana</div>
           </div>
         </div>
         <div class="hero-side">
           <div class="hero-side__cap">Meta da semana</div>
           <div class="hero-side__big">${pctGoal}%</div>
-          <div class="hero-side__sub">${prospectsWeek} de ${META} prospects</div>
+          <div class="hero-side__sub">${Math.round(shown)} de ${META} abordados</div>
           <button class="btn btn--primary btn--sm" id="dashNewSearch">Nova busca</button>
         </div>
       </div>
@@ -251,6 +310,7 @@ function renderDashboard() {
     </div>
   `;
 
+  animateGauge(week.n, week.goal);
   $("#dashNewSearch")?.addEventListener("click", () => setView("busca"));
   $("#dashNewSearch2")?.addEventListener("click", () => setView("busca"));
   $("#dashSeeAll")?.addEventListener("click", () => setView("busca"));
@@ -1242,6 +1302,7 @@ async function crmLoad() {
     renderBoard();
     if (App.activeView === "painel") renderDashboard();
     reviewsLoad(true);
+    loadWeekStats();
   } catch (e) { console.warn("CRM carregar:", e.message || e); }
 }
 
@@ -1480,6 +1541,9 @@ document.addEventListener("DOMContentLoaded", () => {
       filtro: fd.get("filtro")
     });
   });
+
+  // medidor da semana: confere a cada minuto (o robô vai abordando ao longo do dia)
+  setInterval(() => { if (App.activeView === "painel" && document.visibilityState === "visible") loadWeekStats(); }, 60000);
 
   // comboboxes do formulário de busca
   const semAcento = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
