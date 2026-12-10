@@ -10,7 +10,7 @@
 //   • pediu pra sair → "Descartado" / "Perdido", resposta educada e não
 //                  recebe mais nada
 // ============================================================
-import { env, rpc, sendText, sendBubbles, bubblesFor, DEFAULT_MSGS, roiStage, setLabel, PUBLIC_URL } from "./_wa.js";
+import { env, rpc, sendText, sendBubbles, bubblesFor, DEFAULT_MSGS, roiStage, setLabel, wantsPreview, PUBLIC_URL } from "./_wa.js";
 
 export const config = { maxDuration: 60 };   // a sequência sai balão por balão (~20 s)
 
@@ -51,8 +51,15 @@ export default async function handler(req, res) {
         jobs.push(sendBubbles(to, bubbles).then(() =>
           rpc("wa_log", { p_key: env().runKey, p_rows: bubbles.map(b => ({ lead_id: r.lead_id, phone: r.phone, jid: to, step: "pitch_txt", body: b, direction: "out" })) })));
       }
+      // respondeu depois da sequência com um "sim"? → entra em "Querem ver a prévia" no skadi
+      const quer = r.action !== "pitch" && wantsPreview(text);
+      if (quer) {
+        jobs.push(rpc("wa_log", { p_key: env().runKey, p_rows: [{ lead_id: r.lead_id, phone: r.phone, jid: to, step: "quer_previa", body: text.slice(0, 500), direction: "out" }] }));
+      }
       if (r.action === "notify" && r.notify_number) {
-        jobs.push(sendText(r.notify_number, `🔔 skadi: *${r.nome || "um lead"}* respondeu:\n“${text.slice(0, 300)}”\n\nAgora é com você: continue a conversa no WhatsApp. Se a pessoa quiser ver a prévia, gere no Claude/Codex e mande o link.\n${PUBLIC_URL}`));
+        jobs.push(sendText(r.notify_number, quer
+          ? `🎯 skadi: *${r.nome || "um lead"}* quer ver a prévia:\n“${text.slice(0, 300)}”\n\nAbra o skadi → WhatsApp → "Querem ver a prévia": gere no Claude/Codex e aprove o envio do link.\n${PUBLIC_URL}`
+          : `🔔 skadi: *${r.nome || "um lead"}* respondeu:\n“${text.slice(0, 300)}”\n\nAgora é com você: continue a conversa no WhatsApp. Se a pessoa quiser ver a prévia, gere no Claude/Codex e mande o link.\n${PUBLIC_URL}`));
       }
     }
     await Promise.allSettled(jobs);

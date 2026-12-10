@@ -283,6 +283,16 @@ export async function sendBubbles(to, bubbles) {
   }
 }
 
+/* ---------- "sim, quero ver" ----------
+   Depois da sequência, a resposta é um sim pra prévia? (sem IA: palavras-chave).
+   Na dúvida, NÃO marca — aí segue como hoje: você vê a conversa e decide. */
+export function wantsPreview(text) {
+  const t = " " + String(text || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ") + " ";
+  if (t.length > 200) return false;                                   // textão: melhor você ler
+  if (/(^|\W)(nao|n|nem|nunca)(\W|$)|agora nao|depois|mais tarde|sem tempo|ocupad|ja temos|ja tenho|nao precis|quanto custa|valor|preco|\?/.test(t)) return false;
+  return /(^|\W)(sim|ss+|claro|pode|podes|manda|mande|envia|envie|quero|queria|gostaria|adoraria|bora|vamos|ok|okay|blz|beleza|show|top|perfeito|otimo|massa|legal|com certeza|por favor|pf|pfv|pode ser|fechou|demorou|opa|uhum|aham)(\W|$)|👍|🙏|👏|😍|🤩/.test(t);
+}
+
 /* nota de oportunidade (mesma lógica do lead.js) — define quem é abordado primeiro */
 function score(p) {
   let site;

@@ -6,6 +6,8 @@
 //   POST /api/wa?a=test   → manda uma mensagem de teste pro seu WhatsApp
 //   POST /api/wa?a=trial  → teste do fluxo: manda a abertura pra um número
 //                           seu (outro WhatsApp), como se fosse um lead
+//   POST /api/wa?a=sendlink → manda o link da prévia pro lead (você aprovou)
+//   POST /api/wa?a=skiplink → tira o lead da lista "Querem ver a prévia"
 //   POST /api/wa?a=run    → roda o disparo agora (fora do horário automático)
 //   POST /api/wa?a=sync   → etapa mudou no CRM → RoiData + etiquetas
 // Sempre exige o login do skadi (Authorization: Bearer <token do Supabase>)
@@ -112,6 +114,29 @@ export default async function handler(req, res) {
         { lead_id: lead.id, phone, jid, step: "lbl", direction: "out" }      // não etiqueta o teste
       ] });
       return res.status(200).json({ ok: true, text });
+    }
+
+    // você aprovou: manda o link da prévia na conversa do lead
+    if (a === "sendlink" || a === "skiplink") {
+      const id = String(body.lead_id || "");
+      if (!/^[0-9a-f-]{36}$/.test(id)) return res.status(400).json({ error: "Lead inválido." });
+      const lead = (await rest(`crm_leads?select=id,prospect&id=eq.${id}&owner=eq.${user.id}`, jwt))[0];
+      if (!lead) return res.status(404).json({ error: "Lead não encontrado." });
+      const last = (await rest(`wa_messages?select=jid,phone&lead_id=eq.${id}&direction=eq.out&jid=not.is.null&order=created_at.desc&limit=1`, jwt))[0];
+      if (a === "skiplink") {
+        await rpc("wa_log", { p_key: runKey, p_rows: [{ lead_id: id, phone: last && last.phone, jid: last && last.jid, step: "link_skip", direction: "out" }] });
+        return res.status(200).json({ ok: true });
+      }
+      const link = String((lead.prospect && lead.prospect.previewUrl) || "").trim();
+      if (!/^https?:\/\//.test(link)) return res.status(400).json({ error: "Esse lead ainda não tem prévia publicada. Gere no Claude/Codex primeiro." });
+      const to = (last && (last.jid || last.phone)) || null;
+      if (!to) return res.status(400).json({ error: "Não achei a conversa desse lead no WhatsApp." });
+      let text = String(body.text || "").trim();
+      if (!text) text = `Pronto! Montei essa versão pra ${lead.prospect.nome || "vocês"} 👇\n${link}\n\nDá uma olhada e me conta o que achou 🙂`;
+      if (!text.includes(link)) text += `\n${link}`;
+      await sendText(to, text.slice(0, 2000));
+      await rpc("wa_log", { p_key: runKey, p_rows: [{ lead_id: id, phone: last.phone, jid: last.jid, step: "link", body: text.slice(0, 2000), direction: "out" }] });
+      return res.status(200).json({ ok: true });
     }
 
     if (a === "run") return res.status(200).json(await runDaily({ manual: true }));

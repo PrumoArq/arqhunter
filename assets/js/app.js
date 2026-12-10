@@ -556,20 +556,53 @@ function buildClaudePrompt(p) {
   ].filter(Boolean).join("\n");
 }
 
+/* Templates do skadi (aba Templates) — o pedido do "Gerar site" sugere os que
+   mais combinam com o tipo de negócio, e o Claude escolhe olhando o site atual. */
+const TEMPLATES = [
+  { slug: "arquitetura",         nome: "Studio Lume",       tags: "arquitet interior design", desc: "escritório de arquitetura e interiores, editorial e minimalista" },
+  { slug: "arquitetura-aurora",  nome: "Aurora",            tags: "arquitet alto padrão",     desc: "arquitetura de alto padrão, cards arredondados, carrossel de projetos, moderno" },
+  { slug: "interiores-atrio",    nome: "Átrio",             tags: "interior design reforma",  desc: "interiores e reforma, quente e editorial, títulos fortes, portfólio grande" },
+  { slug: "interiores-oliva",    nome: "Oliva",             tags: "interior móve mobili marcenar", desc: "interiores e mobiliário autoral, verde-oliva, serifa elegante" },
+  { slug: "interiores-sereno",   nome: "Sereno",            tags: "interior arquitet design", desc: "interiores minimalista, calmo, fotos grandes, muito respiro" },
+  { slug: "interiores-abrigo",   nome: "Abrigo",            tags: "interior arquitet luxo",   desc: "interiores de luxo, tipografia enorme, fotos em tela cheia" },
+  { slug: "construtora",         nome: "Marco Zero",        tags: "constru incorpor empreend", desc: "construtora e incorporadora, empreendimentos, agende uma visita" },
+  { slug: "construtora-brava",   nome: "Brava",             tags: "constru obra empreit incorpor", desc: "obras e incorporação, industrial, laranja e preto, títulos gigantes" },
+  { slug: "engenharia",          nome: "EstruturaPro",      tags: "engenh estrutur laudo projeto topograf", desc: "projetos, laudos e gerenciamento de obra, técnico, azul" },
+  { slug: "reforma-refaz",       nome: "Refaz",             tags: "reforma pedreiro pintur manuten", desc: "reformas de cozinha, banheiro e casa, antes e depois" },
+  { slug: "imobiliaria-morada",  nome: "Morada",            tags: "imobili corretor imóve imove", desc: "imobiliária com vitrine de imóveis e filtro venda/aluguel" },
+  { slug: "esquadrias",          nome: "Alumix",            tags: "esquadri alumín alumin vidra vidro pvc janela", desc: "alumínio, PVC e vidro, industrial clean, foco no produto" },
+  { slug: "materiais",           nome: "Casa Forte",        tags: "material depósito deposito construção loja", desc: "loja e depósito de material, comercial, categorias e ofertas" }
+];
+function suggestTemplates(p, n = 3) {
+  const cat = `${p.categoria || ""} ${p.nome || ""}`.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const norm = (t) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const scored = TEMPLATES.map((t, i) => ({ t, i, s: norm(t.tags).split(/\s+/).filter(w => w && cat.includes(w)).length }));
+  scored.sort((a, b) => b.s - a.s || a.i - b.i);
+  const top = scored.filter(x => x.s > 0).slice(0, n).map(x => x.t);
+  return top.length ? top : TEMPLATES.slice(0, n);     // sem pista: os de arquitetura
+}
+
 /* Prompt pra gerar o SITE no Claude Code (via conector MCP): reconstrói e publica. */
 function buildSitePrompt(p) {
-  const slug = (p.nome || "cliente").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+  const slug = (p.nome || "cliente").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
     .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 50) || "cliente";
+  const base = "https://arqhunter.vercel.app";        // o Claude/Codex abre os templates no site no ar
+  const tpls = suggestTemplates(p);
   return [
     `Use o conector skadi. Gere o site do lead "${p.nome}" (lead_id: ${p.id}).`,
     "1) Chame ver_lead com esse lead_id pra pegar os dados, a referência e o guia de geração.",
     siteUrl(p)
       ? `2) REAPROVEITE o site atual dele (${siteUrl(p)}): mesmo logo, cores, tipografia (as mesmas fontes, ou a mais parecida no Google Fonts), textos e fotos reais. Só mais bonito e rápido.`
       : "2) Ele não tem site: monte do zero com os dados do lead.",
-    "3) Gere 1 arquivo HTML (CSS e JS inline), rápido e mobile-first (PageSpeed 90+).",
-    `4) Publique com publicar_site (lead_id: ${p.id}, slug: ${slug}) e me devolva a URL.`
+    "3) Escolha UM destes templates do skadi como base de layout e estrutura (abra o link pra ver). Escolha o que mais combina com o tipo de negócio" + (siteUrl(p) ? " e com o estilo do site atual dele" : "") + ", e me diga qual escolheu e por quê. Se o lead tiver referência anexada, ela manda mais que o template:",
+    ...tpls.map(t => `   • ${t.nome} — ${base}/templates/${t.slug}/ — ${t.desc}`),
+    "   Do template, use a estrutura, as seções e o estilo; o conteúdo (nome, textos, fotos, contatos" + (siteUrl(p) ? ", logo e cores" : "") + ") é todo do lead.",
+    "4) Gere 1 arquivo HTML (CSS e JS inline), rápido e mobile-first (PageSpeed 90+).",
+    `5) Publique com publicar_site (lead_id: ${p.id}, slug: ${slug}) e me devolva a URL.`
   ].join("\n");
 }
+window.skadiSitePrompt = buildSitePrompt;       // usado pela janela do WhatsApp ("Querem ver a prévia")
+window.skadiSuggestTemplates = suggestTemplates;
 
 /* Exclui o lead do CRM (memória + Supabase). */
 async function crmDelete(id) {

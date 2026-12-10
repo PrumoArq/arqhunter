@@ -118,6 +118,57 @@
   }
 
   /* ---------- dados ---------- */
+  // "Querem ver a prévia": quem disse sim depois da sequência e ainda não recebeu o link
+  async function loadWants(c) {
+    const { data } = await c.from("wa_messages").select("lead_id, step, body, created_at")
+      .in("step", ["quer_previa", "link", "link_skip"]).order("created_at", { ascending: true }).limit(500);
+    const by = {};
+    (data || []).forEach(r => {
+      if (!r.lead_id) return;
+      if (r.step === "quer_previa") by[r.lead_id] = { body: r.body, at: r.created_at };
+      else delete by[r.lead_id];                     // já mandou o link (ou dispensou)
+    });
+    const ids = Object.keys(by);
+    if (!ids.length) return [];
+    const { data: ls } = await c.from("crm_leads").select("id, ext_id, prospect").in("id", ids);
+    return (ls || []).filter(l => l.prospect)
+      .map(l => ({ id: l.id, ext_id: l.ext_id, p: { ...l.prospect, id: l.prospect.id || l.ext_id }, body: by[l.id].body, at: by[l.id].at }))
+      .sort((a, b) => String(b.at).localeCompare(String(a.at)));
+  }
+  const linkMsg = (w) => `Pronto! Montei essa versão pra ${w.p.nome || "vocês"} 👇\n${w.p.previewUrl || ""}\n\nDá uma olhada e me conta o que achou 🙂`;
+  function wantsHtml() {
+    const list = S.wants || [];
+    if (!list.length) return "";
+    return `
+      <div class="wa-wants">
+        <span class="mcp-label">🎯 Querem ver a prévia <b>${list.length}</b></span>
+        <p class="mcp-note">Disseram sim depois da sequência. Gere a prévia no Claude ou no Codex (o pedido já vai com os templates que mais combinam). Quando ela for publicada, clique em <b>verificar</b> e aprove o envio do link.</p>
+        ${list.map((w, i) => {
+          const tpls = (window.skadiSuggestTemplates ? window.skadiSuggestTemplates(w.p) : []).map(t => t.nome).join(", ");
+          const has = /^https?:\/\//.test(w.p.previewUrl || "");
+          return `
+          <div class="wa-want">
+            <div class="wa-want__head"><b>${esc(w.p.nome || "Lead")}</b><small>${ago(w.at)}</small></div>
+            <div class="wa-want__said">“${esc(String(w.body || "").slice(0, 160))}”</div>
+            ${tpls ? `<div class="wa-want__tpl">Templates sugeridos: ${esc(tpls)}</div>` : ""}
+            <div class="wa-want__row">
+              <button class="btn btn--sm btn--claude" data-act="aigen" data-ai="claude" data-i="${i}" type="button"><span class="ai-ico ai-ico--claude"></span>Gerar no Claude</button>
+              <button class="btn btn--sm btn--codex" data-act="aigen" data-ai="codex" data-i="${i}" type="button"><span class="ai-ico ai-ico--codex"></span>Gerar no Codex</button>
+            </div>
+            ${has ? `
+            <a class="wa-want__link" href="${esc(w.p.previewUrl)}" target="_blank" rel="noopener">🔗 Abrir a prévia antes de mandar</a>
+            <textarea class="field__input wa-want__msg" data-i="${i}" rows="4">${esc(linkMsg(w))}</textarea>
+            <div class="wa-want__row">
+              <button class="btn btn--brand" data-act="sendlink" data-i="${i}" type="button">${S.busy === "sendlink" + i ? "Mandando…" : "Mandar o link"}</button>
+              <button class="mcp-revoke" data-act="skiplink" data-i="${i}" type="button">Não mandar</button>
+            </div>` : `
+            <div class="wa-want__row"><small class="wa-want__wait">Esperando a prévia ser publicada…</small>
+              <button class="mcp-revoke" data-act="skiplink" data-i="${i}" type="button">Tirar da lista</button></div>`}
+          </div>`;
+        }).join("")}
+      </div>`;
+  }
+
   async function load(quiet) {
     const c = sb(); if (!c) return;
     if (!quiet) { S.loading = true; render(); }
@@ -138,6 +189,7 @@
           (ls || []).forEach(l => { names[l.id] = (l.prospect && l.prospect.nome) || "Lead"; });
         }
         S.stats = { today: today.count || 0, replies: (replies.data || []).map(r => ({ ...r, nome: names[r.lead_id] || "Lead" })) };
+        S.wants = await loadWants(c);
       }
     } catch (e) {
       const m = String(e.message || e);
@@ -219,6 +271,19 @@
       say("Mandei o \"oi\". Responda pelo número de teste.");
     } catch (e) { say(e.message); }
     S.busy = ""; render();
+  }
+
+  async function linkAct(a, i) {
+    const w = (S.wants || [])[i]; if (!w) return;
+    if (a === "skiplink" && !confirm(`Tirar ${w.p.nome || "esse lead"} da lista? O link não vai ser enviado.`)) return;
+    const ta = modal.querySelector(`.wa-want__msg[data-i="${i}"]`);
+    S.busy = a + i; render();
+    try {
+      await api(a, "POST", { lead_id: w.id, text: ta ? ta.value : "" });
+      say(a === "sendlink" ? `Link enviado pra ${w.p.nome || "o lead"} no WhatsApp. 🚀` : "Tirado da lista.");
+      S.wants = S.wants.filter(x => x.id !== w.id);
+    } catch (e) { say(e.message); }
+    S.busy = ""; render(); paintDot();
   }
 
   /* ---------- tela ---------- */
@@ -307,6 +372,7 @@
       <div class="mcp-row">${statusLine()}<button class="mcp-mini" data-act="refresh" type="button">${S.loading ? "verificando…" : "verificar"}</button></div>
       ${setupBox()}
       ${hookLine}${labelWarn}
+      ${wantsHtml()}
 
       <form id="waForm" class="wa-form" onsubmit="return false">
         <label class="wa-switch">
@@ -360,7 +426,7 @@
           <li>Pega os leads em <b>Novos</b> e <b>Diagnosticados</b> que têm WhatsApp (confere antes de mandar), começando pelos de nota mais alta.</li>
           <li>Manda o "oi" → <b>Abordados</b> no skadi, <b>Primeiro Contato</b> no RoiData (nome, telefone, cidade) e, às 20h, etiqueta <b>Prospectados skadi</b>. As mensagens saem espalhadas no horário (seg a sex 9h–20h, sábado 9h–12h). Respostas são atendidas na hora, a qualquer momento.</li>
           <li>Respondeu o "oi": manda o restante em mensagens separadas, com "digitando…" → <b>Em conversa</b> (RoiData: <b>Em Negociação</b>).</li>
-          <li>Respondeu de novo: você recebe um aviso no seu WhatsApp e assume a conversa. O robô não manda mais nada.</li>
+          <li>Respondeu de novo: o robô para e a conversa é sua. Se a resposta for um "sim, pode mandar", o lead aparece aqui em <b>Querem ver a prévia</b>: você gera no Claude/Codex (com os templates sugeridos) e aprova o envio do link.</li>
           <li>Não respondeu: manda a mensagem 3 e o encerramento, nos dias que você escolheu.</li>
           <li>Pediu pra sair: responde com educação e não manda mais nada (<b>Descartados</b> / <b>Perdido</b>).</li>
           <li>Quando você move o lead pra <b>Fechados</b>, ele vai pra <b>Fechado / Ganho</b> no RoiData e pra etiqueta <b>Finalizados skadi</b>.</li>
@@ -435,6 +501,15 @@
     if (a === "save") return save();
     if (a === "setup") return act("setup", "Pronto: as respostas dos leads agora chegam no skadi.");
     if (a === "trial") return trial();
+    if (a === "aigen") {
+      const w = (S.wants || [])[+t.dataset.i]; if (!w || !window.skadiSitePrompt) return;
+      const which = t.dataset.ai, text = window.skadiSitePrompt(w.p);
+      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).catch(() => window.prompt("Copie o pedido:", text));
+      say(`Pedido copiado! Abrindo o ${which === "codex" ? "Codex" : "Claude"}… cole numa conversa nova (Cmd+V).`);
+      const l = document.createElement("a"); l.href = which + "://"; l.click();
+      return;
+    }
+    if (a === "sendlink" || a === "skiplink") return linkAct(a, +t.dataset.i);
     if (a === "run") {
       if (confirm("Disparar agora? O robô manda as mensagens de hoje (até o seu limite por dia) pros leads da fila.")) act("run");
       return;
@@ -463,6 +538,9 @@
     else if (ready && !st.connected) label = "desconectado";
     else if (ready && st.can_new === false) label = "limitado";
     else if (ready) label = "desligado";
+    const n = (S.wants || []).length;
+    if (n) label = `${n} quer${n > 1 ? "em" : ""} ver`;
+    b.classList.toggle("has-wants", !!n);
     const small = b.querySelector("small");
     if (small) small.textContent = label;
   }
