@@ -14,8 +14,26 @@
 header{position:sticky;top:0;z-index:3;background:#202020;color:white;border-bottom:1px solid #ffffff27}.top{display:flex;min-height:67px;align-items:center;justify-content:space-between;gap:1rem;position:relative}.brand{display:block;width:112px}.brand img{width:112px;height:56px;object-fit:contain}.links,.top .header-cta{display:none}.links a,.mobile a{text-decoration:none;font-weight:600}.links a:hover,.mobile a:hover{text-decoration:underline}.mobile summary{cursor:pointer;border:1px solid #ffffff70;padding:.65rem;font-size:.85rem}.mobile nav{position:absolute;right:0;top:100%;display:grid;gap:.75rem;padding:1rem 1.2rem;background:#202020;border:1px solid #ffffff60;min-width:10rem}
 .hero{position:relative;isolation:isolate;display:grid;align-items:end;min-height:clamp(31rem,55vw,47rem);padding:clamp(4rem,7vw,7rem) 0 2.8rem;background:var(--navy);color:white}.hero-photo,.hero::after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.hero-photo{z-index:-2;object-fit:cover;object-position:center 44%}.hero::after{content:"";z-index:-1;background:linear-gradient(0deg,#0d1727fa,#0d1727b0 48%,#0d17272a 100%),linear-gradient(90deg,#0d172773,transparent 78%)}.hero .eyebrow,.hero em{color:var(--light-copper)}.hero h1 span{display:block}.hero-foot{display:grid;gap:1.1rem;align-items:end;margin-top:1.4rem}.hero-foot p{max-width:50ch;color:#f7f2ee}.actions{display:flex;flex-wrap:wrap;gap:.55rem}.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.65rem 1rem;border:1px solid transparent;background:var(--navy);color:#fff;font-size:.78rem;font-weight:700;text-decoration:none}.button:hover{filter:brightness(1.13)}.hero .button,.contact .button{background:var(--light-copper);color:#222029}.hero .outline{background:#101e30a8;border-color:#ffffff96;color:white}.proof{border-bottom:1px solid var(--line);padding:.85rem 0;font-size:.83rem}.proof .wrap{display:flex;align-items:center;justify-content:space-between;gap:.45rem 1.25rem;flex-wrap:wrap}.proof a{font-weight:700}
 .split{display:grid;gap:1.6rem;align-items:start}.info{background:#fff}.values{padding:0;list-style:none;margin-top:1.3rem}.values li{display:flex;justify-content:space-between;padding:.65rem 0;border-bottom:1px solid var(--line);font-weight:600}.values span{color:var(--copper);font-size:.78rem}.projects{display:grid;gap:1rem;margin-top:1.65rem}.projects figure{min-width:0}.projects img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#d9dfe4}.projects figcaption{padding:.7rem 0;border-bottom:1px solid var(--line);font-size:.9rem;font-weight:600}.service-list{list-style:none;padding:0;border-top:1px solid var(--line)}.service-list li{border-bottom:1px solid var(--line);padding:1rem 0;display:grid;grid-template-columns:2rem 1fr;gap:.4rem}.service-list small{color:var(--copper);font-weight:700}.service-list p,.step-list p{margin-top:.35rem;color:var(--muted);font-size:.95rem}.step-list{list-style:none;counter-reset:steps;padding:0}.step-list li{counter-increment:steps;position:relative;padding:.85rem 0 .85rem 2.45rem;border-top:1px solid var(--line)}.step-list li::before{content:counter(steps,decimal-leading-zero);position:absolute;left:0;color:var(--copper);font-weight:700}.team a{display:inline-block;margin-top:1rem;font-weight:700}.team h3{margin-top:.7rem}.contact{background:var(--navy);color:white}.contact .eyebrow,.contact em{color:var(--light-copper)}.contact .lead{color:#e4e5e9}.contact address{font-style:normal;margin:.65rem 0}.contact .actions{margin-top:1.2rem}.detail a{overflow-wrap:anywhere}.faq details{border-bottom:1px solid var(--line);padding:.85rem 0}.faq summary{cursor:pointer;font-weight:700}.faq details p{margin-top:.65rem;color:var(--muted)}footer{background:#202020;color:#f4f4f4;padding:1.4rem 0 5rem;font-size:.84rem}footer .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1.2rem}footer strong{margin-right:auto}.float{position:fixed;right:1rem;bottom:1rem;z-index:2;box-shadow:0 3px 14px #101e304d}
-@media(min-width:50rem){.links{display:flex;gap:1.5rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}.top .header-cta{display:inline-flex;background:#fff;color:#222}.mobile{display:none}.hero{align-items:center;padding-block:3rem}.hero h1{font-size:clamp(3.5rem,7.2vw,7.5rem)}.hero h1 span{display:inline}.hero-foot{grid-template-columns:1fr auto;gap:2rem}.split{grid-template-columns:1fr 1fr;gap:4rem}.projects{grid-template-columns:1.2fr .85fr .85fr;align-items:end}.projects figure:first-child img{aspect-ratio:1.13}.service-list li{padding:1.3rem 0}}
+@media(min-width:50rem){.links{display:flex;gap:1.5rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}.top .header-cta{display:inline-flex;background:#fff;color:#222}.mobile{display:none}.split{grid-template-columns:1fr 1fr;gap:4rem}.projects{grid-template-columns:1.2fr .85fr .85fr;align-items:end}.projects figure:first-child img{aspect-ratio:1.13}.service-list li{padding:1.3rem 0}}
 @media(prefers-reduced-motion:no-preference){.button{transition:filter .18s ease}}
+
+.hero{overflow:hidden;container-type:inline-size}
+.hero::after{background:linear-gradient(0deg,#0b1424f2,#0b142499 46%,#0b142420 82%),linear-gradient(90deg,#0b14243d,transparent 70%)}
+.hero .hero-dash{display:inline;font-weight:400}
+.hero h1 em{color:white;font-style:normal}
+.hero-video{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none;opacity:0;container-type:size}
+.hero-video.playing{opacity:1}
+.hero-video iframe{position:absolute;top:50%;left:50%;width:100%;height:100%;width:max(100%,177.78cqh);height:max(100%,56.25cqw);transform:translate(-50%,-50%);border:0}
+.video-toggle{position:absolute;top:.8rem;right:max(1.25rem,calc((100% - 75rem)/2));z-index:1;background:#101e30d9;color:white;border:1px solid #ffffff8c;padding:.5rem .7rem;font:600 .75rem Montserrat,Arial,sans-serif;cursor:pointer;min-height:44px}
+.hero-feature{display:grid;grid-template-columns:4.1rem 1fr;align-items:center;gap:.75rem;background:var(--paper);color:var(--ink);width:min(100%,19rem);padding:.65rem;text-decoration:none;order:2}
+.hero-feature img{width:100%;aspect-ratio:1;object-fit:cover}.hero-feature strong,.hero-feature small{display:block;line-height:1.45}.hero-feature small{margin-top:.25rem;font-size:.72rem;color:var(--muted)}.hero-feature:hover strong{text-decoration:underline}
+.hero .outline{background:var(--paper);color:var(--navy);border-color:transparent}
+@media(min-width:50rem){
+  .hero{min-height:clamp(34rem,calc(100svh - 67px),48rem);padding-block:4rem 2.25rem}
+  .hero h1{font-size:clamp(3.8rem,8.5vw,8rem)}
+  .hero-foot{grid-template-columns:minmax(11rem,1fr) minmax(12rem,1fr) auto;gap:clamp(.8rem,2vw,1.7rem);align-items:end;margin-top:1.8rem}
+  .hero-feature{order:0}
+}
 </style>
 </head>
 <body>
@@ -29,9 +47,11 @@ header{position:sticky;top:0;z-index:3;background:#202020;color:white;border-bot
 <main id="conteudo">
 <section class="hero" id="inicio">
 <img class="hero-photo" src="https://tremeconstrucoes.com/wp-content/uploads/apollo13_images/bf13fb9d-fc07-4c86-a390-3aa6c71a8018-7ndzetqeudf3xrxety7yy7wxfr4u7diw2i.jpg" alt="" width="640" height="480" fetchpriority="high">
+<div class="hero-video" aria-hidden="true"><div id="treme-player"></div></div>
+<button class="video-toggle" type="button" hidden>Pausar vídeo</button>
 <div class="wrap"><p class="eyebrow">Projetos e construções elétricas · São José do Rio Preto</p>
-<h1>ENERGIA <span><em>do projeto à rede.</em></span></h1>
-<div class="hero-foot"><p>Projetos elétricos personalizados e execução de redes eficientes para loteamentos e vias públicas.</p><div class="actions"><a class="button" href="https://wa.me/5517992034774?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20com%20a%20TREME.">Pedir orçamento ↗</a><a class="button outline" href="#trabalhos">Nossos trabalhos ↓</a></div></div>
+<h1>ENERGIA <span class="hero-dash">—</span> <em>em rede</em></h1>
+<div class="hero-foot"><a class="hero-feature" href="#trabalhos"><img src="https://tremeconstrucoes.com/wp-content/uploads/apollo13_images/bf13fb9d-fc07-4c86-a390-3aa6c71a8018-7ndzetqeudf3xrxety7yy7wxfr4u7diw2i.jpg" width="640" height="480" loading="lazy" decoding="async" alt=""><span><strong>Redes em campo</strong><small>Conheça os trabalhos da TREME ↗</small></span></a><p>Projetos elétricos personalizados e execução de redes eficientes para loteamentos e vias públicas.</p><div class="actions"><a class="button" href="https://wa.me/5517992034774?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20com%20a%20TREME.">Pedir orçamento ↗</a><a class="button outline" href="#trabalhos">Nossos trabalhos ↓</a></div></div>
 </div></section>
 <div class="proof"><div class="wrap"><strong>Projetos elétricos e infraestrutura urbana</strong><a href="https://maps.google.com/?cid=2503456913807772987">5,0 no Google · 17 avaliações ↗</a></div></div>
 <section class="section info" id="sobre"><div class="wrap split"><div><p class="eyebrow">Por que a TREME</p><h2>Engenharia elétrica <em>em campo.</em></h2></div>
@@ -62,6 +82,50 @@ menu.addEventListener('keydown', event => {
     menu.querySelector('summary').focus();
   }
 });
+
+const videoFrame = document.querySelector('.hero-video');
+const videoToggle = document.querySelector('.video-toggle');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let player;
+function initializeVideo() {
+  if (reducedMotion.matches || navigator.connection?.saveData) return;
+  window.onYouTubeIframeAPIReady = () => {
+    player = new YT.Player('treme-player', {
+      host: 'https://www.youtube-nocookie.com',
+      videoId: 'az3WoEUbWIk',
+      playerVars: { autoplay: 1, controls: 0, playsinline: 1, loop: 1, playlist: 'az3WoEUbWIk', rel: 0, origin: location.origin },
+      events: {
+        onReady({target}) {
+          target.getIframe().tabIndex = -1;
+          target.mute();
+          target.playVideo();
+        },
+        onStateChange({data}) {
+          if (data === YT.PlayerState.PLAYING) {
+            videoFrame.classList.add('playing');
+            videoToggle.hidden = false;
+            videoToggle.textContent = 'Pausar vídeo';
+          } else if (data === YT.PlayerState.PAUSED) {
+            videoToggle.textContent = 'Reproduzir vídeo';
+          }
+        },
+        onError() {
+          videoFrame.classList.remove('playing');
+          videoToggle.hidden = true;
+        }
+      }
+    });
+  };
+  const api = document.createElement('script');
+  api.src = 'https://www.youtube.com/iframe_api';
+  api.async = true;
+  document.head.append(api);
+}
+videoToggle.addEventListener('click', () => {
+  if (player.getPlayerState() === YT.PlayerState.PLAYING) player.pauseVideo();
+  else player.playVideo();
+});
+window.addEventListener('load', () => setTimeout(initializeVideo, 1600), {once:true});
 </script>
 <script data-skadi-pv>(function(){try{var s=(location.pathname.match(/\/p\/([a-z0-9-]+)/)||[])[1];if(!s||/bot|crawl|spider|lighthouse|headless|pagespeed/i.test(navigator.userAgent))return;for(var i=0;i<localStorage.length;i++){if(/^sb-.*-auth-token$/.test(localStorage.key(i)||""))return}var k="skpv_"+s;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");var b=JSON.stringify({s:s});if(navigator.sendBeacon)navigator.sendBeacon("/api/pv",new Blob([b],{type:"application/json"}));else fetch("/api/pv",{method:"POST",headers:{"Content-Type":"application/json"},body:b,keepalive:true})}catch(e){}})();</script>
 </body>
