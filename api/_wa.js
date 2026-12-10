@@ -332,6 +332,31 @@ async function pool(items, n, fn) {
    4) cadastra os novos no RoiData  5) registra e anda a etapa no skadi
    6) etiqueta "Prospectados skadi" nos abordados das rodadas anteriores
    ============================================================ */
+/* ---------- etiqueta "Prospectados skadi" ----------
+   Só dá pra etiquetar depois que o "oi" saiu (antes a conversa não existe).
+   Roda às 20h (api/wa-label.js), quando o lote do dia já terminou, e de novo
+   às 9h pra pegar o que sobrar. Só marca como etiquetado quando deu certo. */
+export async function labelPending(plan, runKey) {
+  let labeled = 0;
+  const rows = [];
+  for (const t of (plan.to_label || []).slice(0, 80)) {
+    try {
+      const d = await setLabel(t.jid || t.phone, "prospect");
+      if (d.length) { labeled++; rows.push({ lead_id: t.id, phone: t.phone, jid: t.jid, step: "lbl", direction: "out" }); }
+    } catch (e) {}
+  }
+  if (rows.length) await rpc("wa_log", { p_key: runKey, p_rows: rows }).catch(() => null);
+  return labeled;
+}
+export async function runLabels() {
+  const { runKey } = env();
+  const plan = await rpc("wa_plan", { p_key: runKey });
+  const st = await waStatus().catch(e => ({ connected: false, err: e.message }));
+  if (!st.connected) return { ok: false, note: "WhatsApp desconectado: etiquetas ficam pra próxima rodada." };
+  const n = await labelPending(plan, runKey);
+  return { ok: true, labeled: n, pending: (plan.to_label || []).length };
+}
+
 export async function runDaily({ manual = false } = {}) {
   const { runKey } = env();
   const note = async (t) => { try { await rpc("wa_run_note", { p_key: runKey, p_note: t }); } catch (e) {} return t; };
@@ -345,14 +370,8 @@ export async function runDaily({ manual = false } = {}) {
   const st = await waStatus().catch(e => ({ connected: false, err: e.message }));
   if (!st.connected) return { ok: false, note: await note(`WhatsApp desconectado: nada foi enviado. ${st.err || ""}`.trim()) };
 
-  // etiqueta os abordados das rodadas anteriores (a conversa já existe no WhatsApp)
-  let labeled = 0;
-  const lblRows = [];
-  for (const t of (plan.to_label || []).slice(0, 60)) {
-    try { const d = await setLabel(t.jid || t.phone, "prospect"); if (d.length) labeled++; } catch (e) {}
-    lblRows.push({ lead_id: t.id, phone: t.phone, jid: t.jid, step: "lbl", direction: "out" });
-  }
-  if (lblRows.length) await rpc("wa_log", { p_key: runKey, p_rows: lblRows }).catch(() => null);
+  // etiqueta quem ficou sem etiqueta nas rodadas anteriores (a das 20h pega quase todos)
+  const labeled = await labelPending(plan, runKey);
 
   let budget = Math.max(0, (cfg.daily_limit || 30) - (plan.sent_today || 0));
   if (!budget) return { ok: true, note: await note(`Limite de hoje já atingido (${cfg.daily_limit}).`) };

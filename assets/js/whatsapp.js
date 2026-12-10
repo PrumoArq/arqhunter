@@ -358,7 +358,7 @@
         <summary>Como o robô trabalha</summary>
         <ul>
           <li>Pega os leads em <b>Novos</b> e <b>Diagnosticados</b> que têm WhatsApp (confere antes de mandar), começando pelos de nota mais alta.</li>
-          <li>Manda o "oi" → <b>Abordados</b> no skadi, <b>Primeiro Contato</b> no RoiData (nome, telefone, cidade) e etiqueta <b>Prospectados skadi</b>. As mensagens saem espalhadas no horário (seg a sex 9h–20h, sábado 9h–12h). Respostas são atendidas na hora, a qualquer momento.</li>
+          <li>Manda o "oi" → <b>Abordados</b> no skadi, <b>Primeiro Contato</b> no RoiData (nome, telefone, cidade) e, às 20h, etiqueta <b>Prospectados skadi</b>. As mensagens saem espalhadas no horário (seg a sex 9h–20h, sábado 9h–12h). Respostas são atendidas na hora, a qualquer momento.</li>
           <li>Respondeu o "oi": manda o restante em mensagens separadas, com "digitando…" → <b>Em conversa</b> (RoiData: <b>Em Negociação</b>).</li>
           <li>Respondeu de novo: você recebe um aviso no seu WhatsApp e assume a conversa. O robô não manda mais nada.</li>
           <li>Não respondeu: manda a mensagem 3 e o encerramento, nos dias que você escolheu.</li>

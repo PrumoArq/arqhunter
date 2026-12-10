@@ -1,5 +1,12 @@
 {
   "crons": [
-    { "path": "/api/wa-run", "schedule": "0 12 * * 1-6" }
+    {
+      "path": "/api/wa-run",
+      "schedule": "0 12 * * 1-6"
+    },
+    {
+      "path": "/api/wa-label",
+      "schedule": "0 23 * * 1-6"
+    }
   ]
 }
