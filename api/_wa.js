@@ -287,10 +287,19 @@ export async function sendBubbles(to, bubbles) {
    Depois da sequência, a resposta é um sim pra prévia? (sem IA: palavras-chave).
    Na dúvida, NÃO marca — aí segue como hoje: você vê a conversa e decide. */
 export function wantsPreview(text) {
-  const t = " " + String(text || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ") + " ";
+  const t = " " + String(text || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim() + " ";
   if (t.length > 200) return false;                                   // textão: melhor você ler
-  if (/(^|\W)(nao|n|nem|nunca)(\W|$)|agora nao|depois|mais tarde|sem tempo|ocupad|ja temos|ja tenho|nao precis|quanto custa|valor|preco|\?/.test(t)) return false;
-  return /(^|\W)(sim|ss+|claro|pode|podes|manda|mande|envia|envie|quero|queria|gostaria|adoraria|bora|vamos|ok|okay|blz|beleza|show|top|perfeito|otimo|massa|legal|com certeza|por favor|pf|pfv|pode ser|fechou|demorou|opa|uhum|aham)(\W|$)|👍|🙏|👏|😍|🤩/.test(t);
+  const POS = /(^|\W)(sim|ss+|claro|pode|podes|manda|mande|envia|envie|quero|queria|gostaria|adoraria|bora|vamos|ok|okay|blz|beleza|show|top|perfeito|otimo|massa|legal|com certeza|por favor|pf|pfv|pode ser|fechou|demorou|opa|uhum|aham)(\W|$)|👍|🙏|👏|😍|🤩/;
+  // recusa clara, em qualquer lugar da frase
+  if (/agora nao|nao agora|depois|mais tarde|sem tempo|ocupad|ja temos|ja tenho|nao precis|nao quero|nao tenho interesse|sem interesse|nao obrigad|nao, obrigad|dispenso|nao me interess/.test(t)) return false;
+  // começa com um sim ("Pode sim, se não tiver custo", "Sim, quanto fica?") → é sim
+  const head = t.trim().split(" ").slice(0, 3).join(" ");
+  if (/^(nao|n|nem|nunca)(\W|$)/.test(head)) return false;
+  if (POS.test(" " + head + " ")) return true;
+  // senão: sim no meio da frase, sem "não" e sem ser só uma pergunta
+  const t2 = t.replace(/(^|\W)se nao(\W)/g, "$1se$2");              // "se não tiver custo" é condição, não recusa
+  if (/(^|\W)(nao|n|nem|nunca)(\W|$)|\?/.test(t2)) return false;
+  return POS.test(t2);
 }
 
 /* nota de oportunidade (mesma lógica do lead.js) — define quem é abordado primeiro */

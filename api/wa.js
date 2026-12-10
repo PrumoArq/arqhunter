@@ -13,7 +13,7 @@
 // Sempre exige o login do skadi (Authorization: Bearer <token do Supabase>)
 // e só funciona pra quem é dono da chave do robô (CRON_SECRET).
 // ============================================================
-import { env, missingEnv, rpc, rest, userFromJwt, uaz, waStatus, waLimits, sendText, labelIds, syncStage, runDaily, messageFor, waPhone, PUBLIC_URL } from "./_wa.js";
+import { env, missingEnv, rpc, rest, userFromJwt, uaz, waStatus, waLimits, sendText, labelIds, syncStage, runDaily, messageFor, waPhone, wantsPreview, PUBLIC_URL } from "./_wa.js";
 
 export const config = { maxDuration: 60 };
 
@@ -35,6 +35,7 @@ export default async function handler(req, res) {
   try {
     if (a === "status") {
       const out = { missing, owner_ok: ownerOk, connected: false };
+      if (ownerOk) out.rescued = await rescanWants(user.id, jwt, runKey).catch(() => 0);
       // na configuração inicial (sem chave do robô ainda) deixa conferir a conexão
       if (env().uazUrl && env().uazToken && (ownerOk || !runKey)) {
         const st = await waStatus().catch(e => ({ connected: false, err: e.message }));
@@ -161,4 +162,24 @@ export default async function handler(req, res) {
   } catch (e) {
     return res.status(500).json({ error: String(e.message || e) });
   }
+}
+
+/* Relê as respostas dos últimos 7 dias: quem respondeu "sim" depois da sequência
+   e ainda não está em "Querem ver a prévia" (nem recebeu o link) entra na lista.
+   Corrige respostas que o robô não entendeu na hora. */
+async function rescanWants(uid, jwt, runKey) {
+  const since = new Date(Date.now() - 7 * 864e5).toISOString();
+  const rows = await rest(`wa_messages?select=lead_id,phone,jid,step,direction,body,created_at&owner=eq.${uid}&lead_id=not.is.null&created_at=gte.${since}&order=created_at.asc&limit=5000`, jwt);
+  const by = {};
+  (rows || []).forEach(r => (by[r.lead_id] = by[r.lead_id] || []).push(r));
+  const add = [];
+  for (const [id, ms] of Object.entries(by)) {
+    if (ms.some(m => ["quer_previa", "link", "link_skip", "link_manual"].includes(m.step))) continue;
+    const lastPitch = ms.filter(m => m.step === "pitch_txt").pop();
+    if (!lastPitch) continue;
+    const yes = ms.find(m => m.direction === "in" && m.created_at > lastPitch.created_at && wantsPreview(m.body));
+    if (yes) add.push({ lead_id: id, phone: yes.phone || lastPitch.phone, jid: lastPitch.jid || yes.jid, step: "quer_previa", body: String(yes.body || "").slice(0, 500), direction: "out" });
+  }
+  if (add.length) await rpc("wa_log", { p_key: runKey, p_rows: add });
+  return add.length;
 }
