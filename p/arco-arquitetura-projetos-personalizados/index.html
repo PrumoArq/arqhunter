@@ -82,11 +82,11 @@ h3{font-size:1.12rem;letter-spacing:-.015em}
 .b--wide img{max-height:270px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:clamp(28px,4vw,44px);border-top:1px solid var(--line);padding-top:1.6rem}
 .stats b{display:block;font-family:var(--head);font-size:clamp(2rem,4vw,2.8rem);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--green)}
-.stats span{font-size:.84rem;color:var(--muted)}
+.stats>div>span{font-size:.84rem;color:var(--muted)}
 
 /* projetos */
 .projects{padding:var(--sec) 0}
-.ptrack{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(270px,36vw,480px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad) 8px;scrollbar-width:none}
+.ptrack{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(270px,36vw,480px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:0 var(--pad) 8px;scrollbar-width:none}
 .ptrack::-webkit-scrollbar{display:none}
 .proj{scroll-snap-align:start}
 .proj__img{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:#e6e2d9}
