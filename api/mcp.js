@@ -1,3 +1,4 @@
+import { withPv } from "./_pv.js";
 // ============================================================
 // skadi — CONECTOR MCP (Claude / Codex) — servidor remoto
 // ------------------------------------------------------------
@@ -215,7 +216,7 @@ async function callTool(name, a, key, client) {
       return text(resumo);
     }
     case "publicar_site": {
-      const html = a.html;
+      const html = withPv(a.html);   // + contador de aberturas
       if (typeof html !== "string" || !/^\s*<!doctype html/i.test(html)) throw new Error("O HTML precisa ser o arquivo completo, começando com <!doctype html>.");
       if (html.length > 1_500_000) throw new Error("HTML grande demais (máx. ~1,5 MB). Tire imagens embutidas em base64 e use links.");
       if (!process.env.GITHUB_TOKEN) throw new Error("O servidor do skadi está sem GITHUB_TOKEN configurado.");

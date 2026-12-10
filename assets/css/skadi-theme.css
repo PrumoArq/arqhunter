@@ -914,3 +914,6 @@ h1, h2, h3, h4 { font-weight: 500; letter-spacing: -.015em; }
 .wa-want__gen small { color: var(--text-3); }
 .wa-want__prompt { width: 100%; font: 12px/1.5 ui-monospace, Menlo, monospace; resize: vertical; }
 .toast { z-index: 400; }      /* aparece por cima das janelas (WhatsApp, Claude/Codex) */
+.pv-views { margin-top: 10px; padding: 9px 12px; border-radius: 10px; font-size: 13px; color: var(--text-3); background: var(--surface-2); border: 1px solid var(--border-2); }
+.pv-views.is-on { color: var(--ink); border-color: color-mix(in srgb, #D44AFE 45%, transparent); background: color-mix(in srgb, #D44AFE 8%, var(--surface-2)); }
+.card__views { font-size: 11.5px; font-weight: 700; color: #D44AFE; }

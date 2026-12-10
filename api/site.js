@@ -1,3 +1,4 @@
+import { withPv } from "./_pv.js";
 // ============================================================
 // skadi — BACK-END do editor de sites
 // ------------------------------------------------------------
@@ -99,7 +100,7 @@ export default async function handler(req, res) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         message: `site: edita ${slug} (editor skadi)`,
-        content: Buffer.from(html, "utf8").toString("base64"),
+        content: Buffer.from(withPv(html), "utf8").toString("base64"),   // + contador de aberturas
         branch: "main",
         ...(sha ? { sha } : {})
       })

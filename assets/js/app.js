@@ -8,6 +8,7 @@ const App = {
   prospects: [],          // resultados da última busca
   crm: {},                // { prospectId: { stage, prospect } }
   reqs: { bySlug: {}, at: 0 }, // ajustes pedidos pelos clientes (link de revisão), por site
+  views: {},              // aberturas das prévias: { slug: { n, last, mobile } }
   activeView: "painel",   // a tela que abre primeiro (index.html: #view-painel)
   prospectFilter: "todos",
   prospectQuery: "",
@@ -42,6 +43,46 @@ function openReqs(url) {
   const slug = previewSlug(url);
   return slug && App.reqs.bySlug[slug] ? App.reqs.bySlug[slug].open : 0;
 }
+/* Quantas vezes o cliente abriu a prévia (supabase/visitas.sql + /api/pv). */
+async function viewsLoad() {
+  const sb = window.ARQHUNTER_SB;
+  if (!sb) return;
+  try {
+    const { data, error } = await sb.from("preview_views").select("slug, ua, created_at").order("created_at", { ascending: false }).limit(5000);
+    if (error) return;                                   // tabela ainda não criada: não mostra nada
+    const v = {};
+    (data || []).forEach(r => {
+      const x = v[r.slug] || (v[r.slug] = { n: 0, last: r.created_at, mobile: /Mobi|Android|iPhone/i.test(r.ua || "") });
+      x.n++;
+    });
+    const before = JSON.stringify(App.views);
+    App.views = v;
+    if (JSON.stringify(v) !== before) {
+      if (App.activeView === "crm") renderBoard();
+      const openId = !$("#drawer")?.hidden && $("#drawer")?.dataset?.id;
+      const slot = $("#pvViews");
+      if (slot && openId && App.crm[openId]) slot.outerHTML = viewsLine(App.crm[openId].prospect);
+    }
+  } catch (e) { console.warn("Aberturas:", e.message || e); }
+}
+function viewsOf(p) { const s = previewSlug(p && p.previewUrl); return s ? App.views[s] || null : null; }
+function agoBR(iso) {
+  const m = Math.max(0, Math.round((Date.now() - new Date(iso)) / 60000));
+  if (m < 1) return "agora há pouco";
+  if (m < 60) return `há ${m} min`;
+  const h = Math.round(m / 60);
+  if (h < 24) return `há ${h} h`;
+  const d = Math.round(h / 24);
+  return d === 1 ? "ontem" : `há ${d} dias`;
+}
+function viewsLine(p) {
+  if (!previewSlug(p.previewUrl)) return `<div id="pvViews"></div>`;
+  const v = viewsOf(p);
+  return v
+    ? `<div id="pvViews" class="pv-views is-on">👁 <b>Abriu a prévia ${v.n} ${v.n === 1 ? "vez" : "vezes"}</b> · última ${agoBR(v.last)}${v.mobile ? " no celular" : " no computador"}</div>`
+    : `<div id="pvViews" class="pv-views">👁 Ninguém abriu a prévia ainda.</div>`;
+}
+
 async function reviewsLoad(force) {
   const sb = window.ARQHUNTER_SB;
   if (!sb) return;
@@ -695,6 +736,8 @@ function openDrawer(id, tab = "geral") {
   // procura na última busca; se não achar, pega do CRM (negócio já salvo)
   const p = App.prospects.find(x => x.id === id) || (App.crm[id] && App.crm[id].prospect);
   if (!p) return;
+  $("#drawer").dataset.id = id;
+  viewsLoad();                                          // atualiza "abriu a prévia N vezes"
 
   const temDiag = Array.isArray(p.diagnostico) && p.diagnostico.length > 0;
   const proj = projectedScore(p);
@@ -774,6 +817,7 @@ function openDrawer(id, tab = "geral") {
         <a class="btn btn--sm btn--brand" href="${p.previewUrl}" target="_blank" rel="noopener">🔗 Abrir prévia</a>
         <button class="btn btn--sm btn--ghost" id="medirNovoBtn">⚡ Medir site novo</button>
       </div>
+      ${viewsLine(p)}
       ${openReqs(p.previewUrl) ? `
       <div class="req-note">💬 O cliente pediu <b>${openReqs(p.previewUrl)} ${openReqs(p.previewUrl) === 1 ? "ajuste" : "ajustes"}</b> no site. Abra o editor, aba <b>Pedidos</b>.</div>` : ""}
       ${previewSlug(p.previewUrl) ? `
@@ -1303,6 +1347,7 @@ async function crmLoad() {
     if (App.activeView === "painel") renderDashboard();
     reviewsLoad(true);
     loadWeekStats();
+    viewsLoad();
   } catch (e) { console.warn("CRM carregar:", e.message || e); }
 }
 
@@ -1401,6 +1446,7 @@ function cardCrm(entry) {
       <span>${p.categoria}</span>
       ${prox ? `<span class="card__due${due ? " is-due" : ""}">${due ? (prox < isoDate(0) ? "Atrasado · " + fmtDia(prox) : "Hoje") : "📅 " + fmtDia(prox)}</span>` : ""}
       ${ajustes ? `<span class="card__req">💬 ${ajustes} ${ajustes === 1 ? "ajuste" : "ajustes"}</span>` : ""}
+      ${viewsOf(p) ? `<span class="card__views" title="Vezes que o cliente abriu a prévia · última ${agoBR(viewsOf(p).last)}">👁 ${viewsOf(p).n}</span>` : ""}
     </div>
   </div>`;
 }
@@ -1541,6 +1587,10 @@ document.addEventListener("DOMContentLoaded", () => {
       filtro: fd.get("filtro")
     });
   });
+
+  // aberturas das prévias: confere a cada 2 min com o skadi aberto
+  setInterval(() => { if (document.visibilityState === "visible") viewsLoad(); }, 120000);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") viewsLoad(); });
 
   // medidor da semana: confere a cada minuto (o robô vai abordando ao longo do dia)
   setInterval(() => { if (App.activeView === "painel" && document.visibilityState === "visible") loadWeekStats(); }, 60000);
