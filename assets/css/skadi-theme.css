@@ -910,3 +910,7 @@ h1, h2, h3, h4 { font-weight: 500; letter-spacing: -.015em; }
 .wa-want__link { font-size: 13px; font-weight: 600; }
 .wa-want__msg { width: 100%; resize: vertical; font: 13px/1.5 'Manrope', system-ui, sans-serif; }
 .sidebar__connect--wa.has-wants small { color: #D44AFE; font-weight: 700; }
+.wa-want__gen { display: grid; gap: 6px; padding: 10px; border-radius: 10px; background: color-mix(in srgb, #002FFF 8%, var(--bg)); border: 1px solid color-mix(in srgb, #002FFF 35%, transparent); font-size: 13px; }
+.wa-want__gen small { color: var(--text-3); }
+.wa-want__prompt { width: 100%; font: 12px/1.5 ui-monospace, Menlo, monospace; resize: vertical; }
+.toast { z-index: 400; }      /* aparece por cima das janelas (WhatsApp, Claude/Codex) */

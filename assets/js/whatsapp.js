@@ -155,6 +155,7 @@
               <button class="btn btn--sm btn--claude" data-act="aigen" data-ai="claude" data-i="${i}" type="button"><span class="ai-ico ai-ico--claude"></span>Gerar no Claude</button>
               <button class="btn btn--sm btn--codex" data-act="aigen" data-ai="codex" data-i="${i}" type="button"><span class="ai-ico ai-ico--codex"></span>Gerar no Codex</button>
             </div>
+            ${genBox(i)}
             ${has ? `
             <a class="wa-want__link" href="${esc(w.p.previewUrl)}" target="_blank" rel="noopener">🔗 Abrir a prévia antes de mandar</a>
             <textarea class="field__input wa-want__msg" data-i="${i}" rows="4">${esc(linkMsg(w))}</textarea>
@@ -271,6 +272,34 @@
       say("Mandei o \"oi\". Responda pelo número de teste.");
     } catch (e) { say(e.message); }
     S.busy = ""; render();
+  }
+
+  // copia o pedido ANTES de abrir o app (se abrir antes, a página perde o foco e a cópia falha)
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+    try {
+      const ta = document.createElement("textarea"); ta.value = text; ta.style.cssText = "position:fixed;opacity:0";
+      modal.appendChild(ta); ta.select(); const ok = document.execCommand("copy"); ta.remove(); return ok;
+    } catch (e) { return false; }
+  }
+  async function aiGen(i, which) {
+    const w = (S.wants || [])[i]; if (!w || !window.skadiSitePrompt) return;
+    const name = which === "codex" ? "Codex" : "Claude";
+    const text = window.skadiSitePrompt(w.p);
+    const ok = await copyText(text);
+    S.gen = { i, name, ok, text };
+    render();
+    if (ok) { const l = document.createElement("a"); l.href = which + "://"; l.click(); }
+  }
+  function genBox(i) {
+    const g = S.gen; if (!g || g.i !== i) return "";
+    return `
+      <div class="wa-want__gen">
+        <b>${g.ok ? `✓ Pedido copiado. No ${g.name}, abra uma conversa nova e cole (Cmd+V).` : `Não consegui copiar sozinho. Copie o pedido abaixo e cole no ${g.name}.`}</b>
+        <small>O ${g.name} precisa estar com o conector skadi ligado. Quando ele publicar a prévia, clique em <b>verificar</b> aqui.</small>
+        <textarea class="field__input wa-want__prompt" data-i="${i}" rows="6" readonly>${esc(g.text)}</textarea>
+        <div class="wa-want__row"><button class="mcp-mini" data-act="copyprompt" data-i="${i}" type="button">Copiar de novo</button></div>
+      </div>`;
   }
 
   async function linkAct(a, i) {
@@ -501,12 +530,10 @@
     if (a === "save") return save();
     if (a === "setup") return act("setup", "Pronto: as respostas dos leads agora chegam no skadi.");
     if (a === "trial") return trial();
-    if (a === "aigen") {
-      const w = (S.wants || [])[+t.dataset.i]; if (!w || !window.skadiSitePrompt) return;
-      const which = t.dataset.ai, text = window.skadiSitePrompt(w.p);
-      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).catch(() => window.prompt("Copie o pedido:", text));
-      say(`Pedido copiado! Abrindo o ${which === "codex" ? "Codex" : "Claude"}… cole numa conversa nova (Cmd+V).`);
-      const l = document.createElement("a"); l.href = which + "://"; l.click();
+    if (a === "aigen") return aiGen(+t.dataset.i, t.dataset.ai);
+    if (a === "copyprompt") {
+      const ta = modal.querySelector(`.wa-want__prompt[data-i="${t.dataset.i}"]`);
+      if (ta) { ta.select(); copyText(ta.value).then(ok => { t.textContent = ok ? "✓ Copiado" : "Selecione e copie (Cmd+C)"; }); }
       return;
     }
     if (a === "sendlink" || a === "skiplink") return linkAct(a, +t.dataset.i);
