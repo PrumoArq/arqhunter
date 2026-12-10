@@ -929,3 +929,11 @@ h1, h2, h3, h4 { font-weight: 500; letter-spacing: -.015em; }
   background: linear-gradient(135deg, #D44AFE, #002FFF); }
 /* cards não encolhem dentro das colunas (antes cortava os botões do card de Sites); a coluna rola */
 .column__body > .scard, .column__body > .card { flex-shrink: 0; }
+.crm-stat--btn { cursor: pointer; transition: border-color .15s, transform .15s; }
+.crm-stat--btn:hover { border-color: color-mix(in srgb, #D44AFE 45%, transparent); transform: translateY(-1px); }
+.crm-stat--btn.is-active { border-color: #D44AFE; box-shadow: 0 0 0 1px color-mix(in srgb, #D44AFE 40%, transparent); }
+.crm-stat__hint { float: right; font-size: 11px; font-weight: 600; color: #D44AFE; }
+.crm-discard-note[hidden] { display: none; }
+.crm-discard-note { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; margin-bottom: 12px; border-radius: 12px; font-size: 13px;
+  color: var(--text-2); background: var(--surface-2); border: 1px solid var(--border-2); }
+.crm-discard-note .mcp-mini { margin-left: auto; }

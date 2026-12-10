@@ -1385,13 +1385,19 @@ function renderBoard() {
       { label: "Ajustes do cliente", num: ajustes, hot: ajustes > 0, req: true },
       { label: "Ganhos",           num: c.fechado },
       { label: "Taxa de resposta", num: pct(responderam, contatados) },
-      { label: "Descartados",      num: c.descartado }
+      { label: "Descartados",      num: c.descartado, act: "descartados" }
     ];
     crmStats.innerHTML = cards.map(k => `
-      <div class="crm-stat${k.hot ? (k.req ? " crm-stat--req" : " crm-stat--hot") : ""}">
-        <div class="crm-stat__label">${k.label}</div>
+      <div class="crm-stat${k.hot ? (k.req ? " crm-stat--req" : " crm-stat--hot") : ""}${k.act ? " crm-stat--btn" : ""}${k.act && App.crmOnlyDiscarded ? " is-active" : ""}"${k.act ? ` data-act="${k.act}" role="button" tabindex="0" title="${App.crmOnlyDiscarded ? "Voltar pro funil" : "Ver só os descartados"}"` : ""}>
+        <div class="crm-stat__label">${k.label}${k.act ? `<span class="crm-stat__hint">${App.crmOnlyDiscarded ? "✕ voltar" : "ver ›"}</span>` : ""}</div>
         <div class="crm-stat__num">${k.num}</div>
       </div>`).join("");
+    const disc = crmStats.querySelector('[data-act="descartados"]');
+    if (disc) {
+      const toggle = () => { App.crmOnlyDiscarded = !App.crmOnlyDiscarded; renderBoard(); };
+      disc.addEventListener("click", toggle);
+      disc.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+    }
   }
 
   // faixa com os sites que têm ajuste pedido pelo cliente (inclui prévias sem lead no CRM)
@@ -1409,7 +1415,14 @@ function renderBoard() {
       `<a class="crm-reqs__chip" href="editor.html?slug=${slug}" target="_blank" rel="noopener">${esc(nomeDo(slug))} <b>${r.open} ${r.open === 1 ? "ajuste" : "ajustes"}</b> →</a>`).join("");
   } else { strip.hidden = true; strip.innerHTML = ""; }
 
-  board.innerHTML = CRM_STAGES.map(stage => {
+  // clicou em "Descartados": mostra só eles (o lead volta pro funil mudando a etapa na ficha)
+  const stages = App.crmOnlyDiscarded ? [{ id: "descartado", label: "Descartados" }] : CRM_STAGES;
+  board.classList.toggle("board--discarded", !!App.crmOnlyDiscarded);
+  let note = $("#crmDiscNote");
+  if (!note) { note = document.createElement("div"); note.id = "crmDiscNote"; note.className = "crm-discard-note"; board.before(note); }
+  note.hidden = !App.crmOnlyDiscarded;
+  note.innerHTML = App.crmOnlyDiscarded ? `Mostrando só os <b>descartados</b>. Abra o lead e mude a etapa pra trazê-lo de volta ao funil. <button class="mcp-mini" type="button" id="crmDiscBack">✕ Voltar pro funil</button>` : "";
+  board.innerHTML = stages.map(stage => {
     // atrasados/hoje primeiro, depois pela nota
     const cards = all.filter(c => c.stage === stage.id)
       .sort((a, b) => (isDueToday(b) - isDueToday(a)) || (leadScore(b.prospect) - leadScore(a.prospect)));
@@ -1425,6 +1438,7 @@ function renderBoard() {
         <div class="column__body" data-stage="${stage.id}">${cardsHtml}</div>
       </div>`;
   }).join("");
+  $("#crmDiscBack")?.addEventListener("click", () => { App.crmOnlyDiscarded = false; renderBoard(); });
 
   setupDragDrop();
 }
