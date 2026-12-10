@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VTR Engenharia — Construção de casas alto padrão em São José do Rio Preto/SP</title>
+<meta name="description" content="Engenharia, arquitetura e construção em São José do Rio Preto desde 2011. Do terreno à entrega das chaves, cumprindo orçamento e prazo. Peça seu orçamento pelo WhatsApp.">
+<meta name="theme-color" content="#232422">
+<meta name="arqhunter-criado" content="2026-12-10">
+<link rel="preconnect" href="https://wsrv.nl">
+<link rel="preload" as="image" imagesrcset="https://wsrv.nl/?url=vtreng.com.br/uploads/banners/1ab04a74c66b675e55cfca613e588130.jpg&w=480&h=360&fit=cover&output=webp&q=68 480w, https://wsrv.nl/?url=vtreng.com.br/uploads/banners/1ab04a74c66b675e55cfca613e588130.jpg&w=960&h=720&fit=cover&output=webp&q=68 960w" imagesizes="(max-width:860px) 100vw, 46vw" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 118'%3E%3Cpath fill='%235da92f' d='M69.72 78.48 48.36 96.48 26.88 78.48H1.08L48.36 118.2l47.28-39.72zM62.64 32.88V0L27.48 12.72v9.36L0 29v47.2h27.72l20.64 17.28L68.88 76.2h27.84v-30z'/%3E%3C/svg%3E">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --brand:#5da92f;--brand-d:#3f7d1f;--brand-l:#eef6e8;
+  --ink:#232422;--graphite:#41413e;--muted:#5f625c;--bg:#fff;--surface:#f4f5f2;--border:#e3e5df;
+  --radius:14px;--shadow:0 10px 30px rgba(20,22,18,.08);--shadow-lg:0 24px 60px rgba(20,22,18,.16);
+  --container:1180px;--pad:clamp(20px,5vw,40px);--sec:clamp(64px,10vw,116px);
+  --font:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
+h1,h2,h3{line-height:1.12;letter-spacing:-.02em;font-weight:800}
+h1{font-size:clamp(2.1rem,5.6vw,3.9rem)}
+h2{font-size:clamp(1.7rem,3.8vw,2.7rem)}
+h3{font-size:1.12rem;font-weight:700;letter-spacing:-.01em}
+p{max-width:65ch}
+.container{max-width:var(--container);margin:0 auto;padding-inline:var(--pad)}
+.section{padding:var(--sec) 0}
+.section--tint{background:var(--surface)}
+.muted{color:var(--muted)}
+.center{text-align:center}.center p{margin-inline:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:.6em;font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--brand-d);margin-bottom:1rem}
+.eyebrow::before{content:"";width:22px;height:2px;background:currentColor}
+.sec-head{max-width:720px;margin-bottom:clamp(32px,5vw,56px)}
+.sec-head p{margin-top:1rem;color:var(--muted);font-size:1.05rem}
+.sec-head.center{margin-inline:auto}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;font-weight:700;font-size:.95rem;padding:.95em 1.5em;border-radius:10px;border:2px solid transparent;transition:transform .2s,background .2s,box-shadow .2s,border-color .2s;cursor:pointer;font-family:inherit;line-height:1.2;text-align:center}
+.btn:active{transform:scale(.98)}
+.btn--brand{background:var(--brand-d);color:#fff}
+.btn--brand:hover{background:#346a18;box-shadow:0 10px 24px rgba(63,125,31,.3);transform:translateY(-2px)}
+.btn--wa{background:#1fa855;color:#fff}
+.btn--wa:hover{background:#178a45;transform:translateY(-2px);box-shadow:0 10px 24px rgba(31,168,85,.35)}
+.btn--ghost{border-color:var(--border);color:var(--ink);background:transparent}
+.btn--ghost:hover{border-color:var(--ink)}
+.btn--line{border-color:rgba(255,255,255,.35);color:#fff}
+.btn--line:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+.btn--lg{padding:1.05em 1.7em;font-size:1rem}
+.btn--block{width:100%}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+.nav.is-scrolled{border-color:var(--border);box-shadow:0 6px 20px rgba(0,0,0,.05)}
+.nav__row{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px;transition:height .3s}
+.nav.is-scrolled .nav__row{height:64px}
+.logo{display:block;width:118px;color:var(--graphite)}
+.logo svg{width:100%;height:auto;display:block}
+.logo .t{fill:currentColor}.logo .i{fill:var(--brand)}
+.nav__links{display:none;gap:30px;font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--graphite)}
+.nav__links a{position:relative;padding:6px 0}
+.nav__links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--brand);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav__links a:hover::after{transform:scaleX(1)}
+.nav__cta{display:flex;align-items:center;gap:10px}
+.nav__cta .btn{padding:.7em 1.1em;font-size:.85rem}
+.burger{width:44px;height:44px;display:grid;place-items:center;border:0;background:transparent;color:var(--ink);cursor:pointer;border-radius:10px}
+.burger:hover{background:var(--surface)}
+.menu{position:fixed;inset:64px 0 auto 0;background:#fff;border-bottom:1px solid var(--border);padding:12px var(--pad) 24px;display:grid;gap:2px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:.25s;box-shadow:0 20px 40px rgba(0,0,0,.08)}
+.menu.open{transform:none;opacity:1;visibility:visible}
+.menu a{padding:14px 4px;border-bottom:1px solid var(--border);font-weight:600}
+.menu .btn{margin-top:14px;border:0}
+@media(min-width:960px){.nav__links{display:flex}.burger,.menu{display:none}}
+@media(max-width:520px){.nav__cta .btn{display:none}}
+
+/* hero blueprint */
+.blueprint{background-color:var(--ink);color:#fff;position:relative;overflow:hidden;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:40px 40px}
+.blueprint::after{content:"";position:absolute;inset:auto -20% -40% auto;width:70vw;height:70vw;max-width:780px;max-height:780px;background:radial-gradient(circle,rgba(93,169,47,.22),transparent 62%);pointer-events:none}
+.hero{padding:clamp(48px,8vw,96px) 0 clamp(56px,9vw,104px)}
+.hero__grid{display:grid;gap:clamp(36px,5vw,64px);align-items:center;position:relative;z-index:1}
+.hero .eyebrow{color:var(--brand)}
+.hero h1 span{color:var(--brand)}
+.hero .lead{color:rgba(255,255,255,.74);font-size:clamp(1rem,1.6vw,1.14rem);margin-top:1.3rem}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:2rem}
+.rating{display:inline-flex;align-items:center;gap:10px;margin-top:1.8rem;font-size:.9rem;color:rgba(255,255,255,.8)}
+.rating b{color:#fff;font-size:1.05rem}
+.stars{color:#f5b92e;letter-spacing:2px}
+.hero__media{position:relative}
+.hero__img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius);box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.panel{background:rgba(35,36,34,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:8px 22px;margin:-56px 14px 0;position:relative}
+.panel .row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 0;border-bottom:1px dashed rgba(255,255,255,.16);font-size:.9rem;color:rgba(255,255,255,.78)}
+.panel .row:last-child{border:0}
+.panel b{color:var(--brand);font-size:1.2rem;font-weight:800;white-space:nowrap}
+@media(min-width:861px){
+  .hero__grid{grid-template-columns:1.05fr .95fr}
+  .panel{position:absolute;left:-48px;bottom:-36px;margin:0;width:min(320px,80%)}
+}
+
+/* marquee */
+.marq{background:var(--brand-d);color:#fff;overflow:hidden;padding:16px 0;font-weight:600;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+.marq__track{display:flex;width:max-content;animation:marq 38s linear infinite}
+.marq__track span{display:inline-flex;align-items:center;padding:0 28px;white-space:nowrap}
+.marq__track span::after{content:"";width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);margin-left:56px}
+.marq:hover .marq__track{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* serviços */
+.serv{display:grid;gap:clamp(14px,2vw,22px)}
+@media(min-width:640px){.serv{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.serv{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:28px 26px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#cfe3c1}
+.card__ico{width:52px;height:52px;border-radius:12px;background:var(--brand-l);color:var(--brand-d);display:grid;place-items:center;margin-bottom:18px}
+.card p{color:var(--muted);margin-top:.5rem;font-size:.95rem}
+
+/* processo */
+.proc{display:grid;gap:26px;counter-reset:p}
+@media(min-width:640px){.proc{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.proc{grid-template-columns:repeat(4,1fr)}}
+.proc__item{position:relative;padding-top:3.2rem}
+.proc__item::before{counter-increment:p;content:counter(p,decimal-leading-zero);position:absolute;top:0;left:0;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--brand-d);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.9rem}
+.proc__item::after{content:"";position:absolute;top:1.3rem;left:3.2rem;right:0;border-top:2px dashed #cfd6c9}
+.proc__item:last-child::after{display:none}
+.proc__item p{color:var(--muted);font-size:.94rem;margin-top:.5rem}
+
+/* obras */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.tab{font:inherit;font-weight:600;font-size:.88rem;padding:.6em 1.15em;border-radius:999px;border:1px solid var(--border);background:#fff;color:var(--graphite);cursor:pointer;transition:.2s}
+.tab:hover{border-color:var(--graphite)}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.obras{display:grid;gap:14px}
+@media(min-width:600px){.obras{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.obras{grid-template-columns:repeat(3,1fr)}.obra--big{grid-column:span 2;grid-row:span 2}}
+.obra{position:relative;overflow:hidden;border-radius:var(--radius);background:var(--surface);aspect-ratio:4/3}
+.obra--big{aspect-ratio:auto}
+.obra img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.obra:hover img{transform:scale(1.045)}
+.obra figcaption{position:absolute;inset:auto 0 0 0;padding:44px 18px 16px;background:linear-gradient(transparent,rgba(15,16,14,.86));color:#fff;display:grid;gap:2px}
+.obra figcaption b{font-size:1rem;font-weight:700;line-height:1.3}
+.obra figcaption span{font-size:.82rem;color:rgba(255,255,255,.78)}
+.obra figcaption::before{content:"";width:28px;height:3px;background:var(--brand);margin-bottom:8px;border-radius:2px}
+
+/* sobre */
+.sobre{display:grid;gap:clamp(32px,5vw,64px);align-items:center}
+@media(min-width:861px){.sobre{grid-template-columns:.9fr 1.1fr}}
+.sobre__media{position:relative}
+.sobre__media img{border-radius:var(--radius);width:100%;aspect-ratio:10/11;object-fit:cover}
+.badge{position:absolute;right:-10px;top:24px;background:var(--brand-d);color:#fff;border-radius:12px;padding:16px 20px;box-shadow:var(--shadow-lg);line-height:1.15}
+.badge b{display:block;font-size:2rem;font-weight:800}
+.badge span{font-size:.78rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;opacity:.9}
+.sobre p+p{margin-top:1rem}
+.sobre .muted{font-size:1.02rem}
+.difs{display:grid;gap:12px;margin-top:2rem}
+@media(min-width:520px){.difs{grid-template-columns:1fr 1fr}}
+.dif{display:flex;gap:12px;align-items:flex-start;font-weight:600;font-size:.94rem;padding:14px 16px;background:#fff;border-radius:12px}
+.dif svg{flex:none;color:var(--brand-d);margin-top:2px}
+.quote{margin-top:2rem;padding:20px 22px;border-left:4px solid var(--brand);background:var(--brand-l);border-radius:0 12px 12px 0;font-weight:600;font-size:1.02rem;color:var(--graphite)}
+
+/* imóveis */
+.imoveis{display:grid;gap:clamp(16px,2.4vw,24px)}
+@media(min-width:861px){.imoveis{grid-template-columns:repeat(3,1fr)}}
+.imovel{background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.imovel:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.imovel img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.imovel__body{padding:22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.imovel__body .muted{font-size:.9rem}
+.tag{align-self:flex-start;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-d);background:var(--brand-l);padding:.35em .8em;border-radius:999px;margin-bottom:4px}
+.imovel dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 18px;padding:14px 0;border-block:1px dashed var(--border)}
+.imovel dt{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.imovel dd{font-weight:700;font-size:.95rem}
+.imovel .btn{margin-top:auto}
+.nota{font-size:.82rem;color:var(--muted);margin-top:22px}
+
+/* avaliações / credibilidade */
+.prova{display:grid;gap:28px;align-items:center;background:#fff;border:1px solid var(--border);border-radius:20px;padding:clamp(26px,4vw,44px)}
+@media(min-width:861px){.prova{grid-template-columns:auto 1fr}}
+.score{display:flex;align-items:center;gap:18px}
+.score__n{font-size:clamp(3.2rem,8vw,4.6rem);font-weight:800;line-height:1;letter-spacing:-.04em}
+.score .stars{font-size:1.25rem}
+.score small{display:block;color:var(--muted);font-size:.9rem;margin-top:4px}
+.cert{display:flex;flex-wrap:wrap;gap:10px}
+.cert span{border:1px solid var(--border);border-radius:999px;padding:.6em 1.1em;font-weight:600;font-size:.86rem;color:var(--graphite);background:var(--surface)}
+.prova .btn{margin-top:18px}
+
+/* faq */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:10px}
+.faq__item{border:1px solid var(--border);border-radius:12px;background:#fff;overflow:hidden}
+.faq__item summary{list-style:none;cursor:pointer;padding:20px 22px;font-weight:700;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq__item summary::-webkit-details-marker{display:none}
+.faq__item summary span{flex:none;width:22px;height:22px;position:relative}
+.faq__item summary span::before,.faq__item summary span::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;background:var(--brand-d);transform:translate(-50%,-50%);transition:transform .25s}
+.faq__item summary span::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq__item[open] summary span::after{transform:translate(-50%,-50%) rotate(0)}
+.faq__a{padding:0 22px 20px;color:var(--muted)}
+
+/* cta */
+.cta{border-radius:22px;padding:clamp(36px,6vw,72px);color:#fff;text-align:center;position:relative;overflow:hidden;background-color:var(--brand-d);background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:36px 36px}
+.cta h2{max-width:760px;margin:0 auto}
+.cta .lead{margin:1rem auto 0;color:rgba(255,255,255,.86);font-size:1.06rem}
+.cta .hero__cta{justify-content:center}
+.cta .btn--wa{background:#fff;color:#14532d}
+.cta .btn--wa:hover{background:#f0f7eb}
+
+/* contato */
+.contato{display:grid;gap:16px}
+@media(min-width:700px){.contato{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.contato{grid-template-columns:repeat(4,1fr)}}
+.ct{display:flex;flex-direction:column;gap:6px;padding:24px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;transition:border-color .2s,transform .2s}
+a.ct:hover{border-color:var(--brand);transform:translateY(-3px)}
+.ct small{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-d)}
+.ct b{font-size:1.02rem;word-break:break-word}
+.ct span{color:var(--muted);font-size:.9rem}
+
+/* footer */
+.footer{background:var(--ink);color:rgba(255,255,255,.7);padding:56px 0 28px;font-size:.92rem}
+.footer__grid{display:grid;gap:32px}
+@media(min-width:800px){.footer__grid{grid-template-columns:1.4fr 1fr 1fr}}
+.footer .logo{color:#fff;width:132px;margin-bottom:16px}
+.footer h4{color:#fff;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+.footer a:hover{color:#fff}
+.footer__bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:22px;font-size:.8rem;color:rgba(255,255,255,.5)}
+
+/* whatsapp flutuante */
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:#1fa855;display:grid;place-items:center;box-shadow:0 12px 30px rgba(31,168,85,.45);transition:transform .2s}
+.wa-float:hover{transform:scale(1.07)}
+.wa-float svg{width:30px;height:30px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+.no-js .reveal{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body class="no-js">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="vtr" viewBox="0 0 217.56 118.2"><polygon class="t" points="134.04 79.2 123.24 79.2 112.08 19.8 122.04 19.8 128.88 63.84 135.84 19.8 145.32 19.8 134.04 79.2"/><polygon class="t" points="180.12 28.44 170.16 28.44 170.16 79.2 160.32 79.2 160.32 28.44 150.36 28.44 150.36 19.8 180.12 19.8 180.12 28.44"/><path class="t" d="M207.48,79.2,200,55.44h-4.92V79.2h-10V19.8h15.36c9,0,15,3.480,15,12.48V43c0,5.640-2.4,9.24-6.48,11l8.52,25.2ZM195.12,47h5.16c3.24,0,5.4-1.2,5.4-5.52V33.84c0-4.2-2.16-5.4-5.4-5.4h-5.16Z"/><polygon class="t" points="123.24 98.28 123.24 88.68 126.84 88.68 126.84 89.16 123.72 89.16 123.72 93.12 126.48 93.12 126.48 93.6 123.72 93.6 123.72 97.8 126.96 97.8 126.96 98.28 123.24 98.28"/><polygon class="t" points="132.84 98.28 132.84 88.68 133.44 88.68 136.8 96.96 136.8 88.68 137.4 88.68 137.4 98.28 136.8 98.28 133.44 90 133.44 98.28 132.84 98.28"/><path class="t" d="M148,96.36c0,1.32-.6,2-2.16,2h-.12a1.79,1.79,0,0,1-2-2V90.6a1.79,1.79,0,0,1,2-2h.12c1.56,0,2.16.72,2.16,2v1.2h-.48v-1c0-1.2-.48-1.8-1.68-1.8s-1.68.6-1.68,1.8v5.28c0,1.2.48,1.68,1.68,1.68s1.68-.48,1.68-1.68v-2h-1.8V93.6H148Z"/><polygon class="t" points="154.2 98.28 154.2 88.68 157.92 88.68 157.92 89.16 154.8 89.16 154.8 93.12 157.44 93.12 157.44 93.6 154.8 93.6 154.8 97.8 157.92 97.8 157.92 98.28 154.2 98.28"/><polygon class="t" points="163.8 98.28 163.8 88.68 164.4 88.68 167.76 96.96 167.76 88.68 168.36 88.68 168.36 98.28 167.76 98.28 164.4 90 164.4 98.28 163.8 98.28"/><polygon class="t" points="175.2 88.68 175.2 93.12 178.56 93.12 178.56 88.68 179.04 88.68 179.04 98.28 178.56 98.28 178.56 93.6 175.2 93.6 175.2 98.28 174.6 98.28 174.6 88.68 175.2 88.68"/><path class="t" d="M188.64,95.76h-2.76l-.48,2.52h-.6l2.16-9.6h.6l2.28,9.6h-.6Zm-.12-.6-1.2-5.52L186,95.16Z"/><path class="t" d="M199.68,98.28,198,94.08h-1.92v4.2h-.48v-9.6h2.16c1.44,0,2.16.72,2.16,2V92A1.76,1.76,0,0,1,198.6,94l1.68,4.32Zm-.36-6.48V91c0-1.32-.36-1.8-1.56-1.8h-1.68v4.32h1.68C199,93.48,199.32,93,199.32,91.8Z"/><rect class="t" x="206.16" y="88.56" width="0.6" height="9.72"/><path class="t" d="M216.36,95.76H213.6l-.6,2.52h-.48l2.16-9.6h.6l2.28,9.6H217Zm-.12-.6L215,89.64l-1.32,5.52Z"/><polygon class="i" points="69.72 78.48 48.36 96.48 26.88 78.48 1.08 78.48 48.36 118.2 95.64 78.48 69.72 78.48"/><path class="i" d="M62.64,32.88V0L27.48,12.72v9.36L0,29V76.2H27.72L48.36,93.48,68.88,76.2H96.72v-30ZM1.92,30.48,27.48,24V74.28H1.92ZM33.24,78.24,29.4,75V23.52l3.84-1ZM50.88,88.8,48.36,91,35.16,79.8V20L29.4,21.48V14L60.72,2.76v29.4l-9.84-3.84ZM52.8,31.08l7.92,3.12V80.64l-7.920,6.6Zm42,43.2H68.28L62.64,79V35L94.8,47.52Z"/></symbol></svg>
+
+<header class="nav" id="nav">
+  <div class="container nav__row">
+    <a class="logo" href="#topo" aria-label="VTR Engenharia — início"><svg viewBox="0 0 217.56 118.2" role="img" aria-label="VTR Engenharia"><use href="#vtr"/></svg></a>
+    <nav class="nav__links" aria-label="Principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#como">Como trabalhamos</a>
+      <a href="#obras">Obras</a>
+      <a href="#negocios">Negócios</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--brand" href="https://wa.me/5517996291304?text=Ol%C3%A1%2C%20VTR%20Engenharia%21%20Quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Pedir orçamento</a>
+      <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </div>
+  <nav class="menu" id="menu" aria-label="Menu do celular">
+    <a href="#servicos">Serviços</a>
+    <a href="#como">Como trabalhamos</a>
+    <a href="#obras">Obras</a>
+    <a href="#negocios">Negócios</a>
+    <a href="#contato">Contato</a>
+    <a class="btn btn--wa btn--lg" href="https://wa.me/5517996291304?text=Ol%C3%A1%2C%20VTR%20Engenharia%21%20Quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
+  </nav>
+</header>
+
+<main id="topo">
+<section class="hero blueprint">
+  <div class="container hero__grid">
+    <div>
+      <span class="eyebrow">Engenharia · Arquitetura · Construção</span>
+      <h1>Sua casa construída do terreno às chaves, <span>no prazo e no orçamento.</span></h1>
+      <p class="lead">Desde 2011 em São José do Rio Preto, a VTR reúne engenheiros, arquitetos e equipe de obra própria para criar, executar e acompanhar o seu projeto, do primeiro traço à entrega das chaves.</p>
+      <div class="hero__cta">
+        <a class="btn btn--wa btn--lg" href="https://wa.me/5517996291304?text=Ol%C3%A1%2C%20VTR%20Engenharia%21%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento%20para%20a%20minha%20obra." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.7 14.3c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.5-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.2-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2a1 1 0 0 1 .7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.3c-.2.2-.3.4-.2.6.2.4.8 1.3 1.6 2 1 .9 1.8 1.1 2.1 1.3.2.1.4 0 .5-.1l.8-1c.2-.2.3-.2.6-.1l2 .9c.2.1.4.2.4.3.1.2.1.6-.1 1.2Z"/></svg>Pedir orçamento no WhatsApp</a>
+        <a class="btn btn--line btn--lg" href="#obras">Ver obras</a>
+      </div>
+      <a class="rating" href="https://maps.google.com/?cid=2178543846149849438" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span><span><b>4,7</b> · 43 avaliações no Google</span></a>
+    </div>
+    <div class="hero__media">
+      <img class="hero__img" src="https://wsrv.nl/?url=vtreng.com.br/uploads/banners/1ab04a74c66b675e55cfca613e588130.jpg&w=900&h=675&fit=cover&output=webp&q=68" srcset="https://wsrv.nl/?url=vtreng.com.br/uploads/banners/1ab04a74c66b675e55cfca613e588130.jpg&w=480&h=360&fit=cover&output=webp&q=68 480w, https://wsrv.nl/?url=vtreng.com.br/uploads/banners/1ab04a74c66b675e55cfca613e588130.jpg&w=960&h=720&fit=cover&output=webp&q=68 960w" sizes="(max-width:860px) 100vw, 46vw" width="900" height="675" alt="Residência alto padrão construída pela VTR Engenharia em São José do Rio Preto" fetchpriority="high" decoding="async">
+      <div class="panel" aria-label="A VTR em números">
+        <div class="row"><span>No mercado desde</span><b>2011</b></div>
+        <div class="row"><span>Residências no portfólio</span><b><span data-count="30">30</span></b></div>
+        <div class="row"><span>Salas comerciais entregues</span><b><span data-count="10">10</span></b></div>
+        <div class="row"><span>Nota no Google</span><b>4,7 ★</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-label="Onde já construímos"><div class="marq__track"><span>Quinta do Golfe</span><span>Quinta do Golfe Jardins</span><span>Parque Residencial Damha</span><span>Village Flamboyant</span><span>Village La Montagne</span><span>Harmonia Residence</span><span>Damha Baías de Santa Mônica</span><span>Iguatemi Business</span><span>Ônix Center Sul</span><span>Quinta do Golfe</span><span>Quinta do Golfe Jardins</span><span>Parque Residencial Damha</span><span>Village Flamboyant</span><span>Village La Montagne</span><span>Harmonia Residence</span><span>Damha Baías de Santa Mônica</span><span>Iguatemi Business</span><span>Ônix Center Sul</span></div></div>
+
+<section class="section" id="servicos">
+  <div class="container">
+    <div class="sec-head reveal"><span class="eyebrow">O que fazemos</span><h2>Soluções completas e customizadas, num só lugar</h2><p>Especializados em projetos residenciais e comerciais, cuidamos de tudo: engenharia, arquitetura e a obra em si.</p></div>
+    <div class="serv"><div class="card reveal"><div class="card__ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/><path d="M12 4v3"/></svg></div><h3>Engenharia</h3><p>Engenheiros acompanham cada etapa da obra, com cronograma e orçamento sob controle do começo ao fim.</p></div><div class="card reveal d1"><div class="card__ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21 12 3l9 18"/><path d="M7 13h10"/><circle cx="12" cy="3" r="1.4"/></svg></div><h3>Arquitetura</h3><p>Projeto único, criado a partir das suas necessidades e desejos — pensado para o seu terreno e o seu jeito de viver.</p></div><div class="card reveal d2"><div class="card__ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M6 21V10h12v11"/><path d="M6 14h12M10 10v11M14 10v11"/><path d="M4 6h16l-2-3H6z"/></svg></div><h3>Construção</h3><p>Equipe de obra própria executando com qualidade e praticidade, da fundação à entrega das chaves.</p></div><div class="card reveal"><div class="card__ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v11h14V10"/><path d="M10 21v-5h4v5"/></svg></div><h3>Residencial alto padrão</h3><p>Casas nos principais condomínios de Rio Preto: Quinta do Golfe, Damha, Village Flamboyant e La Montagne.</p></div><div class="card reveal d1"><div class="card__ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></svg></div><h3>Comercial</h3><p>Salas e conjuntos comerciais entregues no Iguatemi Business e no Ônix Center Sul.</p></div><div class="card reveal d2"><div class="card__ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-3 4 4 3-3h4"/><path d="M5 15l4 4h6l4-4"/></svg></div><h3>Negócios</h3><p>Imóveis à venda e para locação da VTR e de clientes. Fale com a gente e encontre o seu.</p></div></div>
+  </div>
+</section>
+
+<section class="section section--tint" id="como">
+  <div class="container">
+    <div class="sec-head reveal"><span class="eyebrow">Como trabalhamos</span><h2>Aqui todo mundo é bem-vindo, não importa em que etapa você está</h2></div>
+    <div class="proc">
+      <div class="proc__item reveal"><h3>Começando do zero</h3><p>Para quem prefere fazer todo o processo conosco: ajudamos desde a escolha do melhor terreno.</p></div>
+      <div class="proc__item reveal d1"><h3>Primeiro passo já foi dado</h3><p>Já tem o terreno? Elaboramos o projeto e executamos a obra de acordo com as suas necessidades e desejos.</p></div>
+      <div class="proc__item reveal d2"><h3>Concretização do sonho</h3><p>Tem terreno e projeto de outro profissional? Vestimos a camisa por você e cuidamos de toda a construção.</p></div>
+      <div class="proc__item reveal d3"><h3>Entrega das chaves</h3><p>Obra organizada, no orçamento e no prazo combinado. E um parceiro para a vida toda.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="obras">
+  <div class="container">
+    <div class="sec-head reveal"><span class="eyebrow">Nossas obras</span><h2>Casas que já estão de pé nos melhores condomínios de Rio Preto</h2></div>
+    <div class="tabs" role="tablist" aria-label="Filtrar obras">
+      <button class="tab" role="tab" aria-selected="true" data-f="res">Residencial</button>
+      <button class="tab" role="tab" aria-selected="false" data-f="int">Ambientes</button>
+      <button class="tab" role="tab" aria-selected="false" data-f="com">Comercial</button>
+    </div>
+    <div class="obras" id="obrasGrid">
+<figure class="obra obra--big" data-cat="res"><img src="https://wsrv.nl/?url=vtreng.com.br/uploads/residencial/89f329081f89f62cd86056c929db45f9.jpg&w=720&h=540&fit=cover&output=webp&q=68" width="720" height="540" alt="Village Flamboyant — obra da VTR Engenharia" loading="lazy" decoding="async"><figcaption><b>Village Flamboyant</b><span>São José do Rio Preto/SP · 803,25 m² construídos</span></figcaption></figure>
+<figure class="obra" data-cat="res"><img src="https://wsrv.nl/?url=vtreng.com.br/uploads/residencial/94aa6e4e4e6a83dc9f6aee7d228473e8.jpg&w=720&h=540&fit=cover&output=webp&q=68" width="720" height="540" alt="Residencial Quinta do Golfe Jardins — obra da VTR Engenharia" loading="lazy" decoding="async"><figcaption><b>Residencial Quinta do Golfe Jardins</b><span>São José do Rio Preto/SP · 480,14 m² construídos</span></figcaption></figure>
+<figure class="obra" data-cat="res"><img src="https://wsrv.nl/?url=vtreng.com.br/uploads/residencial/c5cd28b31d94c2618f0d4ebe7a79d594.jpg&w=720&h=540&fit=cover&output=webp&q=68" width="720" height="540" alt="Residencial Quinta do Golfe Jardins — obra da VTR Engenharia" loading="lazy" decoding="async"><figcaption><b>Residencial Quinta do Golfe Jardins</b><span>São José do Rio Preto/SP · 522,19 m² construídos</span></figcaption></figure>
+<figure class="obra" data-cat="res"><img src="https://wsrv.nl/?url=vtreng.com.br/uploads/residencial/0f272d34230601c974e55bcb9693f70c.jpg&w=720&h=540&fit=cover&output=webp&q=68" width="720" height="540" alt="Parque Residencial Damha — obra da VTR Engenharia" loading="lazy" decoding="async"><figcaption><b>Parque Residencial Damha</b><span>São José do Rio Preto/SP · 321,73 m² construídos</span></figcaption></figure>
+<figure class="obra" data-cat="res"><img src="https://wsrv.nl/?url=vtreng.com.br/uploads/residencial/c55ceef5b36c0d381e7be422c1854b83.jpg&w=720&h=540&fit=cover&output=webp&q=68" width="720" height="540" alt="Parque Residencial Damha — obra da VTR Engenharia" loading="lazy" decoding="async"><figcaption><b>Parque Residencial Damha</b><span>São José do Rio Preto/SP · 364,59 m² construídos</span></figcaption></figure>
+<figure class="obra" data-cat="res"><img src="https://wsrv.nl/?url=vtreng.com.br/uploads/residencial/8719352ee6b3904e9bed07ab0b3d6b97.jpg&w=720&h=540&fit=cover&output=webp&q=68" width="720" height="540" alt="Village La Montagne — obra da VTR Engenharia" loading="lazy" decoding="async"><figcaption><b>Village La Montagne</b><span>São José do Rio Preto/SP · 261,14 m² construídos</span></figcaption></figure>
+<figure class="obra" data-cat="res"><img src="https://wsrv.nl/?url=vtreng.com.br/uploads/residencial/0864aec0f3bc8273feabd0e7a039dc6f.jpg&w=720&h=540&fit=cover&output=webp&q=68" width="720" height="540" alt="Parque Residencial Damha IV — obra da VTR Engenharia" loading="lazy" decoding="async"><figcaption><b>Parque Residencial Damha IV</b><span>São José do Rio Preto/SP · 353,79 m² construídos</span></figcaption></figure>
+<figure class="obra" data-cat="res"><img src="https://wsrv.nl/?url=vtreng.com.br/uploads/residencial/70efcfd7d8e7bb5f4c54d23fb49e9214.jpg&w=720&h=540&fit=cover&output=webp&q=68" width="720" height="540" alt="Residencial Quinta do Golfe — obra da VTR Engenharia" loading="lazy" decoding="async"><figcaption><b>Residencial Quinta do Golfe</b><span>São José do Rio Preto/SP · 269,48 m² construídos</span></figcaption></figure>
+<figure class="obra" data-cat="int" hidden><img src="https://wsrv.nl/?url=vtreng.com.br/uploads/banners/9a1962239049ff9eea00964b400f1aa8.jpg&w=720&h=540&fit=cover&output=webp&q=68" width="720" height="540" alt="Área gourmet integrada à piscina — obra da VTR Engenharia" loading="lazy" decoding="async"><figcaption><b>Área gourmet integrada à piscina</b><span>Residência alto padrão · Ambientes</span></figcaption></figure>
+<figure class="obra" data-cat="int" hidden><img src="https://wsrv.nl/?url=vtreng.com.br/uploads/banners/77e1682b232639c6eb85cc5d9d77d466.jpg&w=720&h=540&fit=cover&output=webp&q=68" width="720" height="540" alt="Varanda com deck de madeira — obra da VTR Engenharia" loading="lazy" decoding="async"><figcaption><b>Varanda com deck de madeira</b><span>Residência alto padrão · Ambientes</span></figcaption></figure>
+<figure class="obra" data-cat="int" hidden><img src="https://wsrv.nl/?url=vtreng.com.br/uploads/banners/11381b2d501811f3ce8bc99c3581e9e1.jpg&w=720&h=540&fit=cover&output=webp&q=68" width="720" height="540" alt="Cozinha integrada — obra da VTR Engenharia" loading="lazy" decoding="async"><figcaption><b>Cozinha integrada</b><span>Residência alto padrão · Ambientes</span></figcaption></figure>
+<figure class="obra" data-cat="int" hidden><img src="https://wsrv.nl/?url=vtreng.com.br/uploads/banners/abefcd2bae71654dc4346912f96e7eb4.jpg&w=720&h=540&fit=cover&output=webp&q=68" width="720" height="540" alt="Cozinha com ilha — obra da VTR Engenharia" loading="lazy" decoding="async"><figcaption><b>Cozinha com ilha</b><span>Residência alto padrão · Ambientes</span></figcaption></figure>
+<figure class="obra" data-cat="int" hidden><img src="https://wsrv.nl/?url=vtreng.com.br/uploads/banners/3c872758346f93bb614052e2b6854f51.jpg&w=720&h=540&fit=cover&output=webp&q=68" width="720" height="540" alt="Sala de estar — obra da VTR Engenharia" loading="lazy" decoding="async"><figcaption><b>Sala de estar</b><span>Residência alto padrão · Ambientes</span></figcaption></figure>
+<figure class="obra" data-cat="int" hidden><img src="https://wsrv.nl/?url=vtreng.com.br/uploads/banners/14e1b19232f28b6ede7542611fdb5371.jpg&w=720&h=540&fit=cover&output=webp&q=68" width="720" height="540" alt="Fachada e paisagismo — obra da VTR Engenharia" loading="lazy" decoding="async"><figcaption><b>Fachada e paisagismo</b><span>Residência alto padrão · Exterior</span></figcaption></figure>
+<figure class="obra" data-cat="com" hidden><img src="https://wsrv.nl/?url=vtreng.com.br/uploads/comercial/77af5e69eb710c9ef04cc8ecad0bc3c9.jpg&w=720&h=540&fit=cover&output=webp&q=68" width="720" height="540" alt="Iguatemi Business, salas térreo 1, 2 e 3 — obra da VTR Engenharia" loading="lazy" decoding="async"><figcaption><b>Iguatemi Business — Salas térreo 1, 2 e 3</b><span>São José do Rio Preto/SP · 144,54 m²</span></figcaption></figure>
+<figure class="obra" data-cat="com" hidden><img src="https://wsrv.nl/?url=vtreng.com.br/uploads/comercial/9a2b8e2a76e99c1b5ff9c40b38ad9a88.jpg&w=720&h=540&fit=cover&output=webp&q=68" width="720" height="540" alt="Iguatemi Business, salas 1609/1610 — obra da VTR Engenharia" loading="lazy" decoding="async"><figcaption><b>Iguatemi Business — Salas 1609/1610</b><span>São José do Rio Preto/SP · 97,03 m²</span></figcaption></figure>
+<figure class="obra" data-cat="com" hidden><img src="https://wsrv.nl/?url=vtreng.com.br/uploads/comercial/d7f76338ae4a01d1de69270dd1151ca8.jpg&w=720&h=540&fit=cover&output=webp&q=68" width="720" height="540" alt="Ônix Center Sul, sala 71 — obra da VTR Engenharia" loading="lazy" decoding="async"><figcaption><b>Ônix Center Sul — Sala 71</b><span>São José do Rio Preto/SP · 61,55 m²</span></figcaption></figure>
+<figure class="obra" data-cat="com" hidden><img src="https://wsrv.nl/?url=vtreng.com.br/uploads/comercial/65a801fdc7557d955e50cf29b5c05294.jpg&w=720&h=540&fit=cover&output=webp&q=68" width="720" height="540" alt="Iguatemi Business, sala 503 — obra da VTR Engenharia" loading="lazy" decoding="async"><figcaption><b>Iguatemi Business — Sala 503</b><span>São José do Rio Preto/SP · 48,53 m²</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" id="escritorio">
+  <div class="container sobre">
+    <div class="sobre__media reveal"><img src="https://wsrv.nl/?url=vtreng.com.br/uploads/banners/9104c9a4b130c7641c2301c530a1f437.jpg&w=720&h=792&fit=cover&output=webp&q=68" width="720" height="792" alt="Residência construída pela VTR Engenharia" loading="lazy" decoding="async"><div class="badge"><b>15 anos</b><span>construindo em Rio Preto</span></div></div>
+    <div class="reveal d1">
+      <span class="eyebrow">A VTR Engenharia</span>
+      <h2>Qualidade e praticidade, com gente de confiança em cada etapa</h2>
+      <p class="muted" style="margin-top:1.2rem">Desde 2011 na construção civil, buscamos levar qualidade e praticidade ao cliente com soluções completas e customizadas. Engenheiros, arquitetos e equipe de obra acompanham tudo, da criação do projeto até a entrega das chaves.</p>
+      <p class="muted">Com atenção e comprometimento, ajudamos você a concretizar sua obra de forma eficaz e organizada, pensando no seu sonho de um projeto único e especial.</p>
+      <div class="difs">
+        <div class="dif"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Orçamento cumprido</div>
+        <div class="dif"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Prazos de entrega respeitados</div>
+        <div class="dif"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Engenheiros e arquitetos na equipe</div>
+        <div class="dif"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Equipe de obra própria</div>
+      </div>
+      <p class="quote">“Ao entregar as chaves, não estamos mais diante de simples clientes, mas de parceiros para a vida!”</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="negocios">
+  <div class="container">
+    <div class="sec-head reveal"><span class="eyebrow">Negócios</span><h2>Imóveis disponíveis para venda</h2><p>Casas da VTR e de clientes em condomínios de São José do Rio Preto. Fale com a gente e saiba mais.</p></div>
+    <div class="imoveis">
+<article class="imovel reveal"><img src="https://wsrv.nl/?url=vtreng.com.br/uploads/negocios/660a31f606d02cc2f0d5eed7fae97070.jpg&w=720&h=480&fit=cover&output=webp&q=68" width="720" height="480" alt="Residencial Quinta do Golfe, quadra 27, lote 17" loading="lazy" decoding="async"><div class="imovel__body"><span class="tag">À venda</span><h3>Residencial Quinta do Golfe</h3><p class="muted">São José do Rio Preto/SP · Quadra 27 – Lote 17</p><dl><div><dt>Terreno</dt><dd>467,96 m²</dd></div><div><dt>Construção</dt><dd>409,56 m² (em andamento)</dd></div></dl><a class="btn btn--brand btn--block" href="https://wa.me/5517996291304?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20im%C3%B3vel%20Residencial%20Quinta%20do%20Golfe%2C%20Quadra%2027%20%E2%80%93%20Lote%2017.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener">Quero saber mais</a></div></article>
+<article class="imovel reveal d1"><img src="https://wsrv.nl/?url=vtreng.com.br/uploads/negocios/af8ea3cad6da71a818bf945ad13fe76d.jpg&w=720&h=480&fit=cover&output=webp&q=68" width="720" height="480" alt="Residencial Quinta do Golfe, quadra 34, lote 13" loading="lazy" decoding="async"><div class="imovel__body"><span class="tag">À venda</span><h3>Residencial Quinta do Golfe</h3><p class="muted">São José do Rio Preto/SP · Quadra 34 – Lote 13</p><dl><div><dt>Terreno</dt><dd>496,00 m²</dd></div><div><dt>Construção</dt><dd>276,04 m² (em andamento)</dd></div></dl><a class="btn btn--brand btn--block" href="https://wa.me/5517996291304?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20im%C3%B3vel%20Residencial%20Quinta%20do%20Golfe%2C%20Quadra%2034%20%E2%80%93%20Lote%2013.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener">Quero saber mais</a></div></article>
+<article class="imovel reveal d2"><img src="https://wsrv.nl/?url=vtreng.com.br/uploads/negocios/8b7bd53afc8d11a948433c1fa4371d84.jpg&w=720&h=480&fit=cover&output=webp&q=68" width="720" height="480" alt="Residencial Quinta do Golfe Jardins, quadra 27, lote 02" loading="lazy" decoding="async"><div class="imovel__body"><span class="tag">À venda</span><h3>Residencial Quinta do Golfe Jardins</h3><p class="muted">São José do Rio Preto/SP · Quadra 27 – Lote 02</p><dl><div><dt>Terreno</dt><dd>525,00 m²</dd></div><div><dt>Construção</dt><dd>480,14 m²</dd></div></dl><a class="btn btn--brand btn--block" href="https://wa.me/5517996291304?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20im%C3%B3vel%20Residencial%20Quinta%20do%20Golfe%20Jardins%2C%20Quadra%2027%20%E2%80%93%20Lote%2002.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener">Quero saber mais</a></div></article>
+    </div>
+    <p class="nota">*Divulgação de imóveis disponíveis para venda e locação pertencentes à VTR Engenharia e a nossos clientes. Não deixe de contatar um corretor de sua confiança.</p>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container">
+    <div class="prova reveal">
+      <div class="score">
+        <div class="score__n">4,7</div>
+        <div><div class="stars" aria-label="4,7 de 5 estrelas">★★★★★</div><small>43 avaliações no Google</small></div>
+      </div>
+      <div>
+        <h3 style="font-size:1.35rem">Quem construiu com a VTR, recomenda</h3>
+        <div class="cert" style="margin-top:14px"><span>Desde 2011</span><span>Residencial e comercial</span><span>Engenharia + arquitetura</span><span>Do terreno às chaves</span></div>
+        <a class="btn btn--ghost" href="https://maps.google.com/?cid=2178543846149849438" target="_blank" rel="noopener">Ler as avaliações no Google</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="container">
+    <div class="sec-head center reveal"><span class="eyebrow">Dúvidas frequentes</span><h2>Antes de começar a sua obra</h2></div>
+    <div class="faq reveal">
+<details class="faq__item"><summary>Ainda não tenho terreno. A VTR ajuda?<span aria-hidden="true"></span></summary><div class="faq__a"><p>Sim. Para quem prefere fazer todo o processo com a gente, auxiliamos desde a escolha do melhor terreno até a entrega das chaves.</p></div></details>
+<details class="faq__item"><summary>Já tenho o terreno. Por onde começamos?<span aria-hidden="true"></span></summary><div class="faq__a"><p>Damos andamento elaborando o projeto e executando a obra de acordo com as suas necessidades e desejos.</p></div></details>
+<details class="faq__item"><summary>Meu projeto foi feito por outro profissional. Vocês executam?<span aria-hidden="true"></span></summary><div class="faq__a"><p>Executamos. Nós vestimos a camisa por você e ficamos responsáveis por todo o desenvolvimento da construção.</p></div></details>
+<details class="faq__item"><summary>Vocês cumprem orçamento e prazo?<span aria-hidden="true"></span></summary><div class="faq__a"><p>Esse é o nosso compromisso: obra eficaz e organizada, sempre cumprindo o orçamento e respeitando os prazos de entrega acordados.</p></div></details>
+<details class="faq__item"><summary>Em quais regiões vocês constroem?<span aria-hidden="true"></span></summary><div class="faq__a"><p>Principalmente em São José do Rio Preto/SP e região, nos principais condomínios da cidade. Também já construímos no Damha Baías de Santa Mônica, em Fronteira/MG.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container"><div class="cta reveal">
+    <h2>Vamos tirar a sua casa do papel?</h2>
+    <p class="lead">Conte o que você tem hoje, terreno, projeto ou só a ideia, e receba um orçamento sem compromisso.</p>
+    <div class="hero__cta">
+      <a class="btn btn--wa btn--lg" href="https://wa.me/5517996291304?text=Ol%C3%A1%21%20Quero%20conversar%20sobre%20a%20constru%C3%A7%C3%A3o%20da%20minha%20casa%20com%20a%20VTR." target="_blank" rel="noopener">Falar no WhatsApp</a>
+      <a class="btn btn--line btn--lg" href="tel:+5517996291304">(17) 99629-1304</a>
+    </div>
+  </div></div>
+</section>
+
+<section class="section section--tint" id="contato">
+  <div class="container">
+    <div class="sec-head reveal"><span class="eyebrow">Contato</span><h2>Venha conhecer o nosso escritório</h2></div>
+    <div class="contato">
+      <a class="ct reveal" href="tel:+5517996291304"><small>Telefone / WhatsApp</small><b>(17) 99629-1304</b><span>Toque para ligar</span></a>
+      <a class="ct reveal d1" href="mailto:contato@vtreng.com.br"><small>E-mail</small><b>contato@vtreng.com.br</b><span>Mande sua dúvida ou projeto</span></a>
+      <a class="ct reveal d2" href="https://maps.google.com/?cid=2178543846149849438" target="_blank" rel="noopener"><small>Endereço</small><b>Av. Anísio Haddad, 8001</b><span>Georgina Business Park · Jardim Vivendas · S. J. do Rio Preto/SP · CEP 15091-751</span></a>
+      <a class="ct reveal d3" href="https://www.instagram.com/vtrengenharia/" target="_blank" rel="noopener"><small>Instagram</small><b>@vtrengenharia</b><span>Obras e bastidores</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div><a class="logo" href="#topo" aria-label="VTR Engenharia — voltar ao topo"><svg viewBox="0 0 217.56 118.2" aria-hidden="true"><use href="#vtr"/></svg></a><p>Engenharia, arquitetura e construção em São José do Rio Preto/SP desde 2011.</p></div>
+      <div><h4>Navegue</h4><p style="line-height:2.1"><a href="#servicos">Serviços</a><br><a href="#obras">Obras</a><br><a href="#negocios">Negócios</a><br><a href="#faq">Dúvidas</a></p></div>
+      <div><h4>Contato</h4><p style="line-height:1.9"><a href="tel:+5517996291304">(17) 99629-1304</a><br><a href="mailto:contato@vtreng.com.br">contato@vtreng.com.br</a><br>Av. Anísio Haddad, 8001 — Georgina Business Park<br>São José do Rio Preto/SP</p></div>
+    </div>
+    <div class="footer__bottom"><span>© 2026 VTR Engenharia. Todos os direitos reservados.</span><span>Feito com skadi</span></div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5517996291304?text=Ol%C3%A1%2C%20VTR%20Engenharia%21%20Vim%20pelo%20site." target="_blank" rel="noopener" aria-label="Falar com a VTR no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.7 14.3c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.5-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.2-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2a1 1 0 0 1 .7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.3c-.2.2-.3.4-.2.6.2.4.8 1.3 1.6 2 1 .9 1.8 1.1 2.1 1.3.2.1.4 0 .5-.1l.8-1c.2-.2.3-.2.6-.1l2 .9c.2.1.4.2.4.3.1.2.1.6-.1 1.2Z"/></svg>
+</a>
+
+<script>
+(function(){
+  var b=document.body;b.classList.remove("no-js");
+  /* prévia ARQHunter: expira em 7 dias */
+  try{var d=document.querySelector('meta[name="arqhunter-criado"]');if(d){var c=new Date(d.content),dias=(Date.now()-c)/864e5;if(dias>7){b.innerHTML='<div style="font-family:Montserrat,sans-serif;min-height:100vh;display:grid;place-items:center;text-align:center;padding:40px;color:#232422"><div><h1 style="font-size:2rem">Prévia expirada</h1><p style="color:#5f625c;margin-top:12px">Esta demonstração ficou disponível por 7 dias. Fale com a gente para reativar.</p></div></div>';return}}}catch(e){}
+  var nav=document.getElementById("nav");
+  var onS=function(){nav.classList.toggle("is-scrolled",scrollY>12)};addEventListener("scroll",onS,{passive:true});onS();
+  var bt=document.getElementById("burger"),m=document.getElementById("menu");
+  bt.addEventListener("click",function(){var o=m.classList.toggle("open");bt.setAttribute("aria-expanded",o)});
+  m.addEventListener("click",function(e){if(e.target.closest("a")){m.classList.remove("open");bt.setAttribute("aria-expanded","false")}});
+  var tabs=document.querySelectorAll(".tab"),obras=document.querySelectorAll(".obra");
+  tabs.forEach(function(t){t.addEventListener("click",function(){
+    tabs.forEach(function(x){x.setAttribute("aria-selected",x===t)});
+    var f=t.dataset.f,first=true;
+    obras.forEach(function(o){var show=o.dataset.cat===f;o.hidden=!show;o.classList.toggle("obra--big",show&&first);if(show)first=false});
+  })});
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function count(el){var to=+el.dataset.count,t0=null;if(reduce)return;function st(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1200,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st)}el.textContent="0";requestAnimationFrame(st)}
+  var r=document.querySelectorAll(".reveal");
+  if("IntersectionObserver"in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+    r.forEach(function(x){io.observe(x)});
+    var ic=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){count(x.target);ic.unobserve(x.target)}})},{threshold:.6});
+    document.querySelectorAll("[data-count]").forEach(function(x){ic.observe(x)});
+  }else{r.forEach(function(x){x.classList.add("in")})}
+})();
+</script>
+</body>
+</html>
