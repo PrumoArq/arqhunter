@@ -927,3 +927,5 @@ h1, h2, h3, h4 { font-weight: 500; letter-spacing: -.015em; }
 .card--want { border-color: color-mix(in srgb, #D44AFE 60%, transparent) !important; box-shadow: 0 0 0 1px color-mix(in srgb, #D44AFE 35%, transparent), 0 8px 22px color-mix(in srgb, #D44AFE 18%, transparent) !important; }
 .card__want { margin: -2px 0 8px; padding: 4px 9px; border-radius: 999px; width: fit-content; font-size: 11px; font-weight: 700; color: #fff;
   background: linear-gradient(135deg, #D44AFE, #002FFF); }
+/* cards não encolhem dentro das colunas (antes cortava os botões do card de Sites); a coluna rola */
+.column__body > .scard, .column__body > .card { flex-shrink: 0; }
