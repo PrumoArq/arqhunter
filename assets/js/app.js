@@ -1435,8 +1435,10 @@ function cardCrm(entry) {
   const due = isDueToday(entry);
   const prox = p.proximoContato;
   const ajustes = openReqs(p.previewUrl);
+  const want = (window.skadiWants || []).find(w => w.id === p.id);
   return `
-  <div class="card${ajustes ? " card--req" : ""}" draggable="true" data-id="${p.id}">
+  <div class="card${ajustes ? " card--req" : ""}${want ? " card--want" : ""}" draggable="true" data-id="${p.id}">
+    ${want ? `<div class="card__want">${want.ready ? "🎯 Quer ver · mandar o link" : "🎯 Quer ver · gerar o site"}</div>` : ""}
     <div class="card__top">
       <div class="card__name">${p.nome}</div>
       <span class="card__score card__score--${gradeClass(grade)}">${score}</span>
@@ -1587,6 +1589,9 @@ document.addEventListener("DOMContentLoaded", () => {
       filtro: fd.get("filtro")
     });
   });
+
+  // quem quer ver a prévia (vem da janela do WhatsApp): selo no card
+  document.addEventListener("skadi:wants", () => { if (App.activeView === "crm") renderBoard(); });
 
   // aberturas das prévias: confere a cada 2 min com o skadi aberto
   setInterval(() => { if (document.visibilityState === "visible") viewsLoad(); }, 120000);

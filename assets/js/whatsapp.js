@@ -575,16 +575,26 @@
     else if (ready && st.can_new === false) label = "limitado";
     else if (ready) label = "desligado";
     const n = (S.wants || []).length;
-    if (n) label = `${n} quer${n > 1 ? "em" : ""} ver`;
-    b.classList.toggle("has-wants", !!n);
     const small = b.querySelector("small");
     if (small) small.textContent = label;
+    // aviso acima do WhatsApp: quem quer ver a prévia
+    const wb = document.getElementById("waWantsBtn");
+    if (wb) {
+      wb.hidden = !n;
+      wb.querySelector("b").textContent = n;
+      wb.querySelector("span").textContent = n === 1 ? "quer ver a prévia" : "querem ver a prévia";
+    }
+    // avisa o CRM (selo no card de cada lead)
+    window.skadiWants = (S.wants || []).map(w => ({ id: w.ext_id, ready: /^https?:\/\//.test(w.p.previewUrl || "") }));
+    document.dispatchEvent(new CustomEvent("skadi:wants"));
   }
 
   function init() {
     if (init.done) return; init.done = true;
     const b = document.getElementById("waBtn");
     if (b) b.addEventListener("click", open);
+    const wb = document.getElementById("waWantsBtn");
+    if (wb) wb.addEventListener("click", open);
     let tries = 0, hooked = false;
     const t = setInterval(() => {
       const c = sb();
