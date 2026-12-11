@@ -86,7 +86,8 @@ export async function uaz(method, path, body) {
   const r = await fetch(uazUrl + path, {
     method,
     headers: { token: uazToken, "Content-Type": "application/json", Accept: "application/json" },
-    body: body ? JSON.stringify(body) : undefined
+    body: body ? JSON.stringify(body) : undefined,
+    signal: AbortSignal.timeout(path === "/sender/advanced" ? 30000 : path === "/chat/labels" ? 8000 : 15000)   // não deixa uma chamada travar a rodada
   });
   const t = await r.text();
   let d; try { d = t ? JSON.parse(t) : null; } catch { d = t; }
@@ -138,7 +139,8 @@ export async function roi(method, path, body) {
   const r = await fetch(ROIDATA_URL + path, {
     method,
     headers: { "Content-Type": "application/json", "x-api-key": roiKey },
-    body: body ? JSON.stringify(body) : undefined
+    body: body ? JSON.stringify(body) : undefined,
+    signal: AbortSignal.timeout(10000)
   });
   const d = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(`RoiData ${r.status}: ${d.error || ""}`);
@@ -355,16 +357,23 @@ async function pool(items, n, fn) {
    Só dá pra etiquetar depois que o "oi" saiu (antes a conversa não existe).
    Roda às 20h (api/wa-label.js), quando o lote do dia já terminou, e de novo
    às 9h pra pegar o que sobrar. Só marca como etiquetado quando deu certo. */
-export async function labelPending(plan, runKey) {
-  let labeled = 0;
-  const rows = [];
-  for (const t of (plan.to_label || []).slice(0, 80)) {
-    try {
-      const d = await setLabel(t.jid || t.phone, "prospect");
-      if (d.length) { labeled++; rows.push({ lead_id: t.id, phone: t.phone, jid: t.jid, step: "lbl", direction: "out" }); }
-    } catch (e) {}
-  }
-  if (rows.length) await rpc("wa_log", { p_key: runKey, p_rows: rows }).catch(() => null);
+export async function labelPending(plan, runKey, budgetMs = 25000) {
+  // com limite de tempo: o que não der agora fica pra próxima rodada (nunca trava o disparo)
+  const t0 = Date.now(), list = (plan.to_label || []).slice(0, 80);
+  let labeled = 0, i = 0;
+  const worker = async () => {
+    while (i < list.length && Date.now() - t0 < budgetMs - 8000) {   // cada etiqueta leva no máx. 8 s
+      const t = list[i++];
+      try {
+        const d = await setLabel(t.jid || t.phone, "prospect");
+        if (d.length) {
+          labeled++;
+          await rpc("wa_log", { p_key: runKey, p_rows: [{ lead_id: t.id, phone: t.phone, jid: t.jid, step: "lbl", direction: "out" }] }).catch(() => null);
+        }
+      } catch (e) {}
+    }
+  };
+  await Promise.all([worker(), worker(), worker(), worker()]);
   return labeled;
 }
 export async function runLabels() {
@@ -372,7 +381,7 @@ export async function runLabels() {
   const plan = await rpc("wa_plan", { p_key: runKey });
   const st = await waStatus().catch(e => ({ connected: false, err: e.message }));
   if (!st.connected) return { ok: false, note: "WhatsApp desconectado: etiquetas ficam pra próxima rodada." };
-  const n = await labelPending(plan, runKey);
+  const n = await labelPending(plan, runKey, 45000);
   return { ok: true, labeled: n, pending: (plan.to_label || []).length };
 }
 
@@ -389,11 +398,13 @@ export async function runDaily({ manual = false } = {}) {
   const st = await waStatus().catch(e => ({ connected: false, err: e.message }));
   if (!st.connected) return { ok: false, note: await note(`WhatsApp desconectado: nada foi enviado. ${st.err || ""}`.trim()) };
 
-  // etiqueta quem ficou sem etiqueta nas rodadas anteriores (a das 20h pega quase todos)
-  const labeled = await labelPending(plan, runKey);
+  // (etiquetas das rodadas anteriores: agora vão DEPOIS do disparo, com limite de tempo)
+  const t0 = Date.now();
+  let labeled = 0;
+  const labelLeft = async () => { const left = 52000 - (Date.now() - t0); if (left > 10000) labeled = await labelPending(plan, runKey, left); return labeled; };
 
   let budget = Math.max(0, (cfg.daily_limit || 30) - (plan.sent_today || 0));
-  if (!budget) return { ok: true, note: await note(`Limite de hoje já atingido (${cfg.daily_limit}).`) };
+  if (!budget) { await labelLeft(); return { ok: true, note: await note(`Limite de hoje já atingido (${cfg.daily_limit}).${labeled ? ` · ${labeled} etiquetados` : ""}`) }; }
 
   const optout = new Set(plan.optout || []);
   const msgs = [];        // { lead, step, number, phone, jid, lid, text }
@@ -430,6 +441,7 @@ export async function runDaily({ manual = false } = {}) {
 
   if (!msgs.length) {
     const why = !limits.canNew ? `O WhatsApp limitou novas conversas agora. ${limits.msg}` : "Nenhum lead novo com WhatsApp e nenhum follow-up vencido.";
+    await labelLeft();
     return { ok: true, note: await note(`${why}${labeled ? ` · ${labeled} etiquetados` : ""}`) };
   }
 
@@ -441,6 +453,12 @@ export async function runDaily({ manual = false } = {}) {
     messages: msgs.map(m => ({ number: m.number, type: "text", text: m.text }))
   });
 
+  // registra JÁ o que foi pra fila (assim ninguém recebe duas vezes, mesmo se o resto demorar)
+  await rpc("wa_log", {
+    p_key: runKey,
+    p_rows: msgs.map(m => ({ lead_id: m.lead.id, phone: m.phone, jid: m.jid, lid: m.lid, step: m.step, body: m.text, direction: "out" }))
+  });
+
   // RoiData: cadastra os novos (Primeiro Contato) — follow-up continua em Primeiro Contato
   const roiIds = await pool(msgs.filter(m => m.step === "d0"), 4, async (m) => {
     const d = await roiCreate(m.lead.prospect || {}, m.phone, cfg.site_value);
@@ -448,12 +466,10 @@ export async function runDaily({ manual = false } = {}) {
     return m.roidata_id;
   });
   const roiFail = roiIds.filter(x => x && x.error).length;
+  const roiRows = msgs.filter(m => m.roidata_id).map(m => ({ lead_id: m.lead.id, step: "roi", direction: "out", roidata_id: m.roidata_id }));
+  if (roiRows.length) await rpc("wa_log", { p_key: runKey, p_rows: roiRows }).catch(() => null);
 
-  await rpc("wa_log", {
-    p_key: runKey,
-    p_rows: msgs.map(m => ({ lead_id: m.lead.id, phone: m.phone, jid: m.jid, lid: m.lid, step: m.step, body: m.text, direction: "out", roidata_id: m.roidata_id || null }))
-  });
-
+  await labelLeft();                                   // etiquetas pendentes, com o tempo que sobrou
   const novos = msgs.filter(m => m.step === "d0").length, fups = msgs.length - novos;
   const t = `${msgs.length} mensagens na fila (${novos} novos, ${fups} follow-ups)${semWa.length ? ` · ${semWa.length} sem WhatsApp` : ""}${labeled ? ` · ${labeled} etiquetados` : ""}${roiFail ? ` · ${roiFail} falharam no RoiData` : ""}${!limits.canNew ? " · WhatsApp limitou novas conversas" : ""}.`;
   if (cfg.notify_number) sendText(cfg.notify_number, `🤖 skadi: disparo de hoje começou. ${t} Elas saem aos poucos ao longo do dia, até ${workEnd(weekday)}h.`).catch(() => null);
