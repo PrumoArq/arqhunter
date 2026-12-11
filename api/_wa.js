@@ -87,7 +87,7 @@ export async function uaz(method, path, body) {
     method,
     headers: { token: uazToken, "Content-Type": "application/json", Accept: "application/json" },
     body: body ? JSON.stringify(body) : undefined,
-    signal: AbortSignal.timeout(path === "/sender/advanced" ? 30000 : path === "/chat/labels" ? 8000 : 15000)   // não deixa uma chamada travar a rodada
+    signal: AbortSignal.timeout(path === "/sender/advanced" || path === "/send/media" ? 30000 : path === "/chat/labels" ? 8000 : 15000)   // não deixa uma chamada travar a rodada
   });
   const t = await r.text();
   let d; try { d = t ? JSON.parse(t) : null; } catch { d = t; }

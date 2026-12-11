@@ -937,3 +937,6 @@ h1, h2, h3, h4 { font-weight: 500; letter-spacing: -.015em; }
 .crm-discard-note { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; margin-bottom: 12px; border-radius: 12px; font-size: 13px;
   color: var(--text-2); background: var(--surface-2); border: 1px solid var(--border-2); }
 .crm-discard-note .mcp-mini { margin-left: auto; }
+.wa-file { display: grid; gap: 7px; margin: 12px 0; padding: 12px; border-radius: 14px; background: var(--surface-2); border: 1px solid color-mix(in srgb, #D44AFE 40%, transparent); }
+.wa-file small { color: var(--text-3); font-size: 12px; line-height: 1.4; }
+.wa-file textarea { resize: vertical; font: 13px/1.5 'Manrope', system-ui, sans-serif; }

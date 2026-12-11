@@ -8,6 +8,7 @@
 //                           seu (outro WhatsApp), como se fosse um lead
 //   POST /api/wa?a=sendlink → manda o link da prévia pro lead (você aprovou)
 //   POST /api/wa?a=skiplink → tira o lead da lista "Querem ver a prévia" ({sent:true} = "já mandei por fora")
+//   POST /api/wa?a=sendfile → manda uma imagem ou PDF (proposta, orçamento…) pro lead, com legenda
 //   POST /api/wa?a=run    → roda o disparo agora (fora do horário automático)
 //   POST /api/wa?a=sync   → etapa mudou no CRM → RoiData + etiquetas
 // Sempre exige o login do skadi (Authorization: Bearer <token do Supabase>)
@@ -121,6 +122,26 @@ export default async function handler(req, res) {
         { lead_id: lead.id, phone, jid, step: "lbl", direction: "out" }      // não etiqueta o teste
       ] });
       return res.status(200).json({ ok: true, text });
+    }
+
+    // manda um arquivo (imagem ou PDF) na conversa do lead — você escolhe na ficha do lead
+    if (a === "sendfile") {
+      const ext = String(body.ext_id || "");
+      const lead = ext && (await rest(`crm_leads?select=id,prospect&owner=eq.${user.id}&ext_id=eq.${encodeURIComponent(ext)}`, jwt))[0];
+      if (!lead) return res.status(404).json({ error: "Lead não encontrado no CRM." });
+      const mime = String(body.mime || "");
+      const data = String(body.data || "").replace(/^data:[^;]+;base64,/, "");
+      if (!/^(image\/(png|jpe?g|webp)|application\/pdf)$/.test(mime)) return res.status(400).json({ error: "Mande uma imagem (PNG/JPG) ou um PDF." });
+      if (!data || data.length > 4_000_000) return res.status(400).json({ error: "Arquivo grande demais (máx. ~3 MB)." });
+      const last = (await rest(`wa_messages?select=jid,phone&lead_id=eq.${lead.id}&direction=eq.out&jid=not.is.null&order=created_at.desc&limit=1`, jwt))[0];
+      const to = (last && (last.jid || last.phone)) || waPhone(lead.prospect || {});
+      if (!to) return res.status(400).json({ error: "Esse lead não tem WhatsApp." });
+      const isPdf = mime === "application/pdf";
+      const name = String(body.name || (isPdf ? "proposta.pdf" : "proposta.png")).replace(/[^\w.\- ]+/g, "").slice(0, 80) || "arquivo";
+      const caption = String(body.caption || "").trim().slice(0, 1500);
+      await uaz("POST", "/send/media", { number: to, type: isPdf ? "document" : "image", file: data, text: caption, ...(isPdf ? { docName: name } : {}) });
+      await rpc("wa_log", { p_key: runKey, p_rows: [{ lead_id: lead.id, phone: last && last.phone, jid: last && last.jid, step: "file", body: `[${name}] ${caption}`.slice(0, 2000), direction: "out" }] }).catch(() => null);
+      return res.status(200).json({ ok: true });
     }
 
     // você aprovou: manda o link da prévia na conversa do lead

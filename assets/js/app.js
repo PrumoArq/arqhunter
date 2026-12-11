@@ -964,6 +964,14 @@ function openDrawer(id, tab = "geral") {
       <span>${kind === "celular" ? "Celular encontrado no Google." : (kind === "fixo" ? "Só tem fixo — peça o número direto na ligação." : "Sem telefone — use Instagram ou o Maps.")}</span>
       <span class="wa-goal__obj">Objetivo: conseguir um “pode mandar” e transformar a resposta numa prévia do site aceita.</span>
     </div>
+    ${App.crm[p.id] && kind === "celular" ? `
+    <div class="wa-file">
+      <span class="field__label">📎 Mandar arquivo no WhatsApp</span>
+      <small>Proposta, orçamento ou contrato (imagem ou PDF, até 3 MB). Sai pelo WhatsApp do robô, na conversa com ${esc(p.nome)}.</small>
+      <input class="field__input" id="waFileIn" type="file" accept="image/png,image/jpeg,image/webp,application/pdf" />
+      <textarea class="field__input" id="waFileCap" rows="3" placeholder="Legenda (opcional)">Segue a proposta do site novo 👇 Qualquer dúvida é só me chamar por aqui.</textarea>
+      <button class="btn btn--sm btn--brand btn--block" id="waFileBtn" type="button">Mandar no WhatsApp</button>
+    </div>` : ""}
     ${seqHtml}
     <div class="section-label">Depois do primeiro contato</div>
     ${repliesHtml}
@@ -1154,6 +1162,27 @@ function openDrawer(id, tab = "geral") {
     persist(next); reopen();
     toast(p.seq[step] ? (p.proximoContato ? `Enviada ✓ Próximo contato: ${fmtDia(p.proximoContato)}` : "Enviada ✓ Sequência encerrada.") : "Marcação desfeita.");
   }));
+  // mandar arquivo (proposta) pelo WhatsApp do robô
+  $("#waFileBtn")?.addEventListener("click", async () => {
+    const f = $("#waFileIn").files && $("#waFileIn").files[0];
+    if (!f) return toast("Escolha a imagem ou o PDF primeiro.");
+    if (f.size > 3 * 1024 * 1024) return toast("Arquivo grande demais (máx. 3 MB).");
+    if (!confirm(`Mandar "${f.name}" pra ${p.nome} no WhatsApp agora?`)) return;
+    const btn = $("#waFileBtn"); btn.disabled = true; btn.textContent = "Mandando…";
+    try {
+      const data = await new Promise((ok, bad) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = bad; r.readAsDataURL(f); });
+      const { data: { session } } = await window.ARQHUNTER_SB.auth.getSession();
+      const r = await fetch("/api/wa?a=sendfile", { method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${session && session.access_token}` },
+        body: JSON.stringify({ ext_id: p.id, data, mime: f.type, name: f.name, caption: $("#waFileCap").value }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || `Erro ${r.status}`);
+      toast(`Enviado pra ${p.nome} no WhatsApp. 📎`);
+      $("#waFileIn").value = "";
+    } catch (e) { toast("Não foi: " + e.message); }
+    btn.disabled = false; btn.textContent = "Mandar no WhatsApp";
+  });
+
   $("#claudeBtn")?.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(buildClaudePrompt(p)); } catch (e) {}
     window.open("https://claude.ai/new", "_blank");
