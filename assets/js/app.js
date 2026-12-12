@@ -660,20 +660,15 @@ function buildClaudePrompt(p) {
 /* Templates do skadi (aba Templates) — o pedido do "Gerar site" sugere os que
    mais combinam com o tipo de negócio, e o Claude escolhe olhando o site atual. */
 const TEMPLATES = [
-  { slug: "arquitetura",         nome: "Studio Lume",       tags: "arquitet interior design", desc: "escritório de arquitetura e interiores, editorial e minimalista" },
   { slug: "arquitetura-traco",   nome: "Traço",             tags: "arquitet constru engenh alto padrão casa", desc: "arquitetura e construção de casas, escuro e sofisticado, abertura que vira do croqui pra foto, galeria em movimento" },
   { slug: "arquitetura-aurora",  nome: "Aurora",            tags: "arquitet alto padrão",     desc: "arquitetura de alto padrão, cards arredondados, carrossel de projetos, moderno" },
   { slug: "interiores-atrio",    nome: "Átrio",             tags: "interior design reforma",  desc: "interiores e reforma, quente e editorial, títulos fortes, portfólio grande" },
   { slug: "interiores-oliva",    nome: "Oliva",             tags: "interior móve mobili marcenar", desc: "interiores e mobiliário autoral, verde-oliva, serifa elegante" },
   { slug: "interiores-sereno",   nome: "Sereno",            tags: "interior arquitet design", desc: "interiores minimalista, calmo, fotos grandes, muito respiro" },
   { slug: "interiores-abrigo",   nome: "Abrigo",            tags: "interior arquitet luxo",   desc: "interiores de luxo, tipografia enorme, fotos em tela cheia" },
-  { slug: "construtora",         nome: "Marco Zero",        tags: "constru incorpor empreend", desc: "construtora e incorporadora, empreendimentos, agende uma visita" },
   { slug: "construtora-brava",   nome: "Brava",             tags: "constru obra empreit incorpor", desc: "obras e incorporação, industrial, laranja e preto, títulos gigantes" },
-  { slug: "engenharia",          nome: "EstruturaPro",      tags: "engenh estrutur laudo projeto topograf", desc: "projetos, laudos e gerenciamento de obra, técnico, azul" },
   { slug: "reforma-refaz",       nome: "Refaz",             tags: "reforma pedreiro pintur manuten", desc: "reformas de cozinha, banheiro e casa, antes e depois" },
-  { slug: "imobiliaria-morada",  nome: "Morada",            tags: "imobili corretor imóve imove", desc: "imobiliária com vitrine de imóveis e filtro venda/aluguel" },
-  { slug: "esquadrias",          nome: "Alumix",            tags: "esquadri alumín alumin vidra vidro pvc janela", desc: "alumínio, PVC e vidro, industrial clean, foco no produto" },
-  { slug: "materiais",           nome: "Casa Forte",        tags: "material depósito deposito construção loja", desc: "loja e depósito de material, comercial, categorias e ofertas" }
+  { slug: "imobiliaria-morada",  nome: "Morada",            tags: "imobili corretor imóve imove", desc: "imobiliária com vitrine de imóveis e filtro venda/aluguel" }
 ];
 function suggestTemplates(p, n = 3) {
   const cat = `${p.categoria || ""} ${p.nome || ""}`.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
