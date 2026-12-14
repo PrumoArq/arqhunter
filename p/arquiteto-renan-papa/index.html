@@ -43,15 +43,16 @@ h2{font-size:clamp(2rem,4.6vw,3.6rem)}
 /* nav */
 .nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;width:min(1080px,calc(100% - 24px));border-radius:99px;background:rgba(20,26,39,.42);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .4s,top .4s}
 .nav.solid{background:rgba(20,26,39,.88);top:10px}
-.nav__in{display:flex;align-items:center;justify-content:space-between;height:58px;padding:0 10px 0 12px;gap:12px}
-.logo{display:flex;align-items:center;gap:.7rem}
-.logo img{width:36px;height:36px;border-radius:50%}
-.logo b{font-family:var(--disp);font-weight:400;font-size:.95rem;letter-spacing:.32em;text-transform:uppercase;line-height:1.1}
-.logo small{display:block;font-family:var(--font);font-size:.5rem;letter-spacing:.2em;color:var(--muted);margin-top:2px}
+.nav__in{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 10px 0 10px;gap:12px}
+.logo{display:flex;align-items:center;gap:.8rem}
+.logo img{width:44px;height:44px;border-radius:4px;box-shadow:0 0 0 1px rgba(255,189,89,.55);flex:none}
+.logo span{display:block}
+.logo b{display:block;font-family:var(--disp);font-weight:400;font-size:1rem;letter-spacing:.42em;text-transform:uppercase;line-height:1.1;padding-bottom:4px;border-bottom:1px solid rgba(243,241,236,.45)}
+.logo small{display:block;font-family:var(--font);font-size:.5rem;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:#c9ccd3;margin-top:4px;white-space:nowrap}
 .nav__links{display:flex;gap:2rem;list-style:none;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase}
 .nav__links a{opacity:.75;transition:opacity .25s,color .25s}.nav__links a:hover{opacity:1;color:var(--gold)}
 .nav .btn{padding:.75rem 1.2rem;font-size:.66rem}
-.burger{display:none;width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer}
+.burger{display:none;width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer;flex:none}
 .burger span{display:block;width:18px;height:1.5px;background:currentColor;margin:4px auto}
 
 /* hero: do croqui à obra */
@@ -205,6 +206,10 @@ h2{font-size:clamp(2rem,4.6vw,3.6rem)}
 /* rodapé */
 .foot{background:var(--bg);padding:clamp(56px,7vw,80px) 0 28px;font-size:.88rem}
 .foot__grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.foot .logo{display:inline-flex}
+.foot .logo img{width:58px;height:58px}
+.foot .logo b{font-size:1.15rem}
+.foot .logo small{font-size:.56rem}
 .foot p{color:var(--muted);max-width:22rem;margin-top:1rem}
 .foot h4{font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:1rem}
 .foot ul{list-style:none;display:grid;gap:.6rem;color:#cdd0d7}
@@ -220,7 +225,7 @@ h2{font-size:clamp(2rem,4.6vw,3.6rem)}
   .nav__links,.nav .btn{display:none}
   .burger{display:block}
   .nav.open{border-radius:24px}
-  .nav.open .nav__links{display:grid;position:absolute;top:66px;left:0;right:0;background:rgba(20,26,39,.97);border:1px solid var(--line);border-radius:20px;padding:22px 24px;gap:1.2rem}
+  .nav.open .nav__links{display:grid;position:absolute;top:72px;left:0;right:0;background:rgba(20,26,39,.97);border:1px solid var(--line);border-radius:20px;padding:22px 24px;gap:1.2rem}
   .split__grid,.idea__grid,.about__grid,.faq__grid,.nums__head{grid-template-columns:1fr}
   .split__txt{position:static}
   .split__imgs{grid-template-columns:1fr 1fr;gap:12px}
@@ -237,7 +242,10 @@ h2{font-size:clamp(2rem,4.6vw,3.6rem)}
   .split__imgs figcaption{left:10px;bottom:10px;font-size:.52rem;letter-spacing:.14em}
   .creds{grid-template-columns:1fr}
   .hero__cta .btn{width:100%;justify-content:center}
-  .logo small{display:none}
+  .nav .logo{gap:.65rem}
+  .nav .logo img{width:40px;height:40px}
+  .nav .logo b{font-size:.86rem;letter-spacing:.34em}
+  .nav .logo small{font-size:.43rem;letter-spacing:.09em}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -252,7 +260,7 @@ h2{font-size:clamp(2rem,4.6vw,3.6rem)}
 
 <nav class="nav" id="nav" aria-label="Principal">
   <div class="nav__in">
-    <a class="logo" href="#inicio" aria-label="Renan Papa Arquitetura — início"><img src="https://wsrv.nl/?url=static.wixstatic.com/media/e1f580_a8d5784e8c6a4e3ea98f510935683228~mv2.png&w=72&output=webp" width="36" height="36" alt=""><span><b>Renan Papa</b><small>Arquitetura + Urbanismo + Interiores</small></span></a>
+    <a class="logo" href="#inicio" aria-label="Renan Papa Arquitetura — início"><img src="https://wsrv.nl/?url=static.wixstatic.com/media/e1f580_a8d5784e8c6a4e3ea98f510935683228~mv2.png&w=96&output=webp" width="44" height="44" alt=""><span><b>Renan Papa</b><small>Arquitetura · Urbanismo · Interiores</small></span></a>
     <ul class="nav__links">
       <li><a href="#projetos">Projetos</a></li>
       <li><a href="#sobre">Sobre</a></li>
@@ -451,7 +459,7 @@ h2{font-size:clamp(2rem,4.6vw,3.6rem)}
 <footer class="foot">
   <div class="wrap">
     <div class="foot__grid">
-      <div><a class="logo" href="#inicio"><img src="https://wsrv.nl/?url=static.wixstatic.com/media/e1f580_a8d5784e8c6a4e3ea98f510935683228~mv2.png&w=72&output=webp" width="36" height="36" loading="lazy" alt=""><span><b>Renan Papa</b><small>Arquitetura + Urbanismo + Interiores</small></span></a><p>Projetos residenciais, comerciais, institucionais e de urbanismo em Americana e região.</p></div>
+      <div><a class="logo" href="#inicio"><img src="https://wsrv.nl/?url=static.wixstatic.com/media/e1f580_a8d5784e8c6a4e3ea98f510935683228~mv2.png&w=120&output=webp" width="58" height="58" loading="lazy" alt=""><span><b>Renan Papa</b><small>Arquitetura · Urbanismo · Interiores</small></span></a><p>Projetos residenciais, comerciais, institucionais e de urbanismo em Americana e região.</p></div>
       <div><h4>Navegação</h4><ul><li><a href="#projetos">Projetos</a></li><li><a href="#sobre">Sobre</a></li><li><a href="#duvidas">Dúvidas</a></li><li><a href="#contato">Contato</a></li></ul></div>
       <div><h4>Contato</h4><ul><li><a href="https://wa.me/5519998848276" target="_blank" rel="noopener">(19) 99884-8276</a></li><li><a href="https://www.instagram.com/arquiteto_renanpapa/" target="_blank" rel="noopener">@arquiteto_renanpapa</a></li><li><a href="mailto:renanpapa.arq@gmail.com">renanpapa.arq@gmail.com</a></li><li>Trabalhe conosco: envie seu currículo para renanpap.arq@gmail.com</li></ul></div>
     </div>
