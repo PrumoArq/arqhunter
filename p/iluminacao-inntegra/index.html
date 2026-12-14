@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ínntegra Iluminação e Decoração · Loja de iluminação e projeto luminotécnico em Salto/SP</title>
+<meta name="description" content="Loja conceito em iluminação em Salto/SP: peças técnicas e decorativas, importadas e nacionais, projeto de iluminação a partir da sua planta e atendimento a arquitetos. Parcele em até 12x.">
+<meta name="theme-color" content="#303030">
+<meta name="arqhunter-criado" content="2026-12-14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://wsrv.nl">
+<link rel="preload" as="image" imagesrcset="https://wsrv.nl/?url=https://yata-apix-1daf01a2-eb4d-4245-af3b-6de35b080282.s3-object.locaweb.com.br/b59def179fb74b599f5900825cc7065e.jpg&w=640&h=600&fit=cover&output=webp&q=60 640w, https://wsrv.nl/?url=https://yata-apix-1daf01a2-eb4d-4245-af3b-6de35b080282.s3-object.locaweb.com.br/b59def179fb74b599f5900825cc7065e.jpg&w=1000&h=1075&fit=cover&output=webp&q=66 1000w" imagesizes="(max-width:960px) 100vw, 55vw" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Kristi&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf8f3;--bg-2:#f1ede4;--paper:#fffefb;--ink:#262626;--muted:#5e5a55;--line:#dcd6ca;
+  --graf:#303030;--graf-2:#3b3b3b;--gold:#c2ae5a;--gold-d:#7a6c2a;--sand:#cfc8ba;
+  --head:"Quicksand",system-ui,-apple-system,"Segoe UI",sans-serif;--script:"Kristi","Brush Script MT",cursive;
+  --wrap:1240px;--pad:clamp(20px,4.5vw,48px);--sec:clamp(72px,10vw,128px)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--head);background:var(--bg);color:var(--ink);font-size:16.5px;line-height:1.65;font-weight:500;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.08;letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:clamp(2.1rem,4.3vw,3.9rem);font-weight:300}
+h2{font-size:clamp(1.9rem,4.2vw,3.1rem);font-weight:300}
+h3{font-size:clamp(1.15rem,1.7vw,1.4rem);font-weight:600;letter-spacing:.06em}
+.kr{font-family:var(--script);text-transform:none;letter-spacing:0;font-weight:400;color:var(--gold-d);font-size:1.18em;line-height:.9}
+.eyebrow{display:inline-flex;align-items:center;gap:.7rem;font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-d);margin-bottom:1.1rem}
+.eyebrow::before{content:"";width:13px;height:13px;border:1.5px solid currentColor;transform:rotate(45deg) scaleY(.66)}
+.lead{color:var(--muted);max-width:34rem}
+
+/* botões com marcas de canto (assinatura do template) */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:1rem 1.5rem;font-family:var(--head);font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:background .25s,color .25s}
+.btn::before,.btn::after{content:"";position:absolute;width:6px;height:6px;background:var(--gold);transition:transform .25s}
+.btn::before{left:-3px;top:-3px}.btn::after{right:-3px;bottom:-3px}
+.btn:hover::before{transform:translate(-2px,-2px)}.btn:hover::after{transform:translate(2px,2px)}
+.btn--dark{background:var(--graf);color:#fff}
+.btn--dark:hover{background:#1f1f1f}
+.btn--gold{background:var(--gold);color:#1f1f1f}
+.btn--gold::before,.btn--gold::after{background:var(--graf)}
+.btn--gold:hover{background:#d3c172}
+.btn--line{border:1px solid var(--graf);color:var(--graf)}
+.btn--line:hover{background:var(--graf);color:#fff}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* régua */
+.ruler{height:26px;background:
+  repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 64px) bottom/100% 100% no-repeat,
+  repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 16px) bottom/100% 45% no-repeat;
+  border-bottom:1px solid var(--line)}
+
+/* NAV (grafite, como o topo do site atual) */
+.nav{position:sticky;top:0;z-index:50;background:rgba(48,48,48,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;transition:box-shadow .3s}
+.nav.is-scrolled{box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.nav__in{display:flex;align-items:center;justify-content:space-between;height:76px;transition:height .3s}
+.nav.is-scrolled .nav__in{height:64px}
+.logo{display:flex;align-items:center;gap:.75rem;line-height:1}
+.logo svg{width:36px;height:42px;flex:none}
+.logo__t{display:flex;flex-direction:column;align-items:center}
+.logo__n{font-family:var(--head);font-weight:400;font-size:1.55rem;letter-spacing:.08em;color:#fff}
+.logo__s{font-family:var(--script);font-size:1.02rem;color:var(--gold);margin-top:2px;white-space:nowrap}
+.nav__links{display:flex;gap:2.2rem;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.nav__links a{position:relative;padding:.3rem 0;color:#e8e4db}
+.nav__links a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--gold);transition:right .3s}
+.nav__links a:hover{color:#fff}.nav__links a:hover::after{right:0}
+.nav__burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.nav__burger span{display:block;width:24px;height:2px;background:#fff;margin:5px auto;transition:.3s}
+
+/* HERO */
+.hero{padding:clamp(36px,6vw,84px) 0 clamp(56px,8vw,100px);position:relative;overflow:hidden}
+.hero__grid{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1{margin-bottom:1.4rem}
+.hero h1 .kr{display:block;font-size:1.32em;margin-top:.12em}
+.hero__cta{display:flex;flex-wrap:wrap;gap:1.1rem;margin:2.2rem 0 2.6rem}
+.proof{display:flex;align-items:center;gap:1.1rem;padding-top:1.6rem;border-top:1px solid var(--line);flex-wrap:wrap}
+.proof b{font-size:1.9rem;font-weight:400;line-height:1;display:block}
+.proof small{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.proof .sep{width:1px;height:38px;background:var(--line)}
+.hero__media{position:relative}
+.hero__img{aspect-ratio:4/4.3;object-fit:cover;width:100%;background:#2a2a2a}
+.hero__glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 62% 30%,rgba(255,214,140,.32),transparent 46%);mix-blend-mode:screen;animation:glow 5s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.35}to{opacity:1}}
+.hero__badge{position:absolute;left:clamp(-28px,-2vw,-12px);bottom:clamp(20px,4vw,44px);background:var(--paper);padding:1rem 1.2rem;box-shadow:0 18px 40px rgba(28,26,24,.16);display:flex;gap:.9rem;align-items:center}
+.hero__badge b{font-size:2.3rem;font-weight:400;line-height:1}
+.stars{color:#c9932e;letter-spacing:2px;font-size:.85rem}
+.hero__badge small{display:block;font-size:.74rem;color:var(--muted);font-weight:600}
+.hero__tag{position:absolute;right:14px;top:14px;background:rgba(48,48,48,.86);color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:.55rem .8rem}
+.hero__deco{position:absolute;right:-60px;top:-40px;width:340px;opacity:.07;pointer-events:none}
+
+/* SOBRE */
+.about{padding:var(--sec) 0;background:var(--paper)}
+.about__grid{display:grid;grid-template-columns:2.1fr 1fr;gap:clamp(20px,3vw,32px)}
+.about__img{width:100%;height:100%;min-height:340px;object-fit:cover}
+.stats{display:grid;gap:clamp(14px,2vw,20px)}
+.stat{padding:1.4rem 1.4rem 1.2rem;border:1px solid var(--line);background:var(--bg);display:flex;justify-content:space-between;align-items:flex-end;gap:1rem}
+.stat--dark{background:var(--graf);color:#fff;border-color:var(--graf)}
+.stat__lbl{font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.4rem}
+.stat--dark .stat__lbl{color:#c9c3b6}
+.stat b{font-size:clamp(2.5rem,4vw,3.2rem);font-weight:300;line-height:1;display:block}
+.stat p{font-size:.84rem;color:var(--muted)}
+.stat--dark p{color:#d6d0c4}
+.stat svg{width:42px;height:42px;flex:none;color:var(--gold-d)}
+.stat--dark svg{color:var(--gold)}
+.about__txt{display:grid;grid-template-columns:2.1fr 1fr;gap:clamp(20px,3vw,32px);margin-top:clamp(28px,4vw,44px)}
+.about__txt p{color:var(--muted)}
+.mission{margin-top:1.2rem;padding-left:1rem;border-left:2px solid var(--gold);color:var(--ink)!important}
+
+/* SERVIÇOS */
+.services{padding:var(--sec) 0}
+.center{text-align:center}
+.center .lead{margin:1rem auto 0}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,22px);margin-top:clamp(36px,5vw,56px)}
+.svc__card{position:relative;min-height:clamp(320px,34vw,430px);overflow:hidden;color:#fff;padding:clamp(20px,2.6vw,30px);display:flex;flex-direction:column;isolation:isolate;background:#2a2a2a}
+.svc__card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.svc__card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(24,24,24,.88) 0%,rgba(24,24,24,.35) 50%,rgba(24,24,24,.7) 100%)}
+.svc__card:hover img{transform:scale(1.06)}
+.svc__top{display:flex;justify-content:space-between;gap:1rem}
+.svc__card p{font-size:.92rem;color:rgba(255,255,255,.84);max-width:26rem;margin-top:.5rem}
+.svc__n{font-size:clamp(3.2rem,6vw,4.6rem);font-weight:300;line-height:.85;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.7)}
+.svc__foot{margin-top:auto;display:flex;align-items:center;gap:.6rem;font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.svc__foot::before{content:"";width:22px;height:1px;background:currentColor}
+
+/* AMBIENTES */
+.works{padding:var(--sec) 0;background:var(--bg-2)}
+.works__grid{display:grid;grid-template-columns:1fr 2.2fr;gap:clamp(28px,5vw,72px);align-items:start}
+.works__side{position:sticky;top:110px}
+.works__side .btn{margin-top:2rem}
+.works__side h2{font-size:clamp(1.8rem,3.2vw,2.6rem)}
+.work + .work{margin-top:clamp(36px,5vw,56px)}
+.work__img{overflow:hidden;background:#ddd}
+.work__img img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.work:hover .work__img img{transform:scale(1.04)}
+.work__cap{display:grid;grid-template-columns:1.2fr 2fr auto;gap:1rem;align-items:center;padding-top:1rem;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.work__cap b{font-size:1.1rem;font-weight:500;letter-spacing:.06em}
+.work__cap span{color:var(--muted)}
+.work__cap em{font-style:normal;color:var(--gold-d)}
+
+/* CONCEITO (no lugar dos depoimentos) */
+.concept{padding:var(--sec) 0;background:var(--graf);color:#fff;position:relative;overflow:hidden}
+.concept .eyebrow{color:var(--gold)}
+.concept__big{font-size:clamp(1.9rem,4.4vw,3.4rem);font-weight:300;line-height:1.12;letter-spacing:.03em;text-transform:uppercase;max-width:52rem}
+.concept__big .kr{color:var(--gold);font-size:1.3em}
+.concept__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,22px);margin-top:clamp(40px,5vw,64px)}
+.ccard{border:1px solid #4a4a4a;padding:clamp(22px,2.6vw,30px);display:flex;flex-direction:column;gap:1rem;background:var(--graf-2)}
+.ccard p{color:#d9d4ca;font-size:.95rem}
+.ccard h3{color:#fff}
+.ccard svg{width:34px;height:34px;color:var(--gold)}
+.gcard{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.gcard b{font-size:3.4rem;font-weight:300;line-height:1}
+.gcard p{color:var(--muted)}
+.gcard a{margin-top:auto;font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);display:inline-flex;gap:.5rem;align-items:center}
+.concept__deco{position:absolute;right:-80px;bottom:-90px;width:420px;opacity:.06;pointer-events:none}
+
+/* PROCESSO */
+.process{padding:var(--sec) 0;background:var(--paper)}
+.process__head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap}
+.process__head h2{max-width:44rem}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,30px);margin-top:clamp(40px,5vw,64px);align-items:start}
+.step{position:relative;background:var(--bg);border:1px solid var(--line);padding:clamp(22px,2.4vw,30px);min-height:240px;display:flex;flex-direction:column}
+.step:nth-child(2){margin-top:clamp(0px,5vw,64px)}
+.step:nth-child(3){margin-top:clamp(0px,10vw,128px)}
+.step::before,.step::after{content:"";position:absolute;width:7px;height:7px;background:var(--gold)}
+.step::before{left:-4px;top:-4px}.step::after{right:-4px;bottom:-4px}
+.step__n{font-size:4rem;font-weight:300;line-height:.9;color:transparent;-webkit-text-stroke:1px var(--gold-d)}
+.step__of{position:absolute;right:20px;top:18px;font-size:.72rem;color:var(--muted);letter-spacing:.1em;font-weight:700}
+.step h3{margin:auto 0 .5rem;padding-top:2.4rem}
+.step p{font-size:.92rem;color:var(--muted)}
+
+/* MARCAS */
+.brands{border-block:1px solid var(--line);overflow:hidden;padding:24px 0;background:var(--bg)}
+.brands__lbl{text-align:center;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.marquee{display:flex;gap:18px;width:max-content;animation:mq 34s linear infinite}
+.brands:hover .marquee{animation-play-state:paused}
+.marquee span{width:168px;height:78px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;padding:12px 18px;flex:none}
+.marquee span.blk{background:#000;border-color:#000}
+.marquee img{max-height:46px;width:auto;object-fit:contain;filter:grayscale(1);opacity:.8;transition:filter .3s,opacity .3s}
+.marquee span:hover img{filter:none;opacity:1}
+@keyframes mq{to{transform:translateX(calc(-50% - 9px))}}
+
+/* FAQ */
+.faq{padding:var(--sec) 0}
+.faq__grid{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(28px,5vw,72px);align-items:start}
+.qa{border-bottom:1px solid var(--line)}
+.qa:first-child{border-top:1px solid var(--line)}
+.qa button{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1.3rem 0;cursor:pointer;font-weight:700;font-size:1.02rem}
+.qa button:focus-visible{outline:2px solid var(--gold-d);outline-offset:4px}
+.qa button i{width:12px;height:12px;flex:none;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .3s;margin-top:-6px}
+.qa.open button i{transform:rotate(-135deg);margin-top:6px}
+.qa__a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.qa.open .qa__a{grid-template-rows:1fr}
+.qa__a>div{overflow:hidden}
+.qa__a p{color:var(--muted);padding-bottom:1.3rem;max-width:40rem}
+
+/* ORÇAMENTO */
+.quote{position:relative;padding:var(--sec) 0;color:#fff;isolation:isolate;background:#222}
+.quote>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.quote::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(28,28,28,.92),rgba(28,28,28,.62))}
+.quote__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.quote .eyebrow{color:var(--gold)}
+.quote p{color:rgba(255,255,255,.84);margin-top:1.2rem;max-width:30rem}
+.contacts{display:grid;gap:.95rem;margin-top:2rem;font-size:.98rem}
+.contacts a,.contacts span{display:flex;gap:.8rem;align-items:flex-start}
+.contacts svg{width:20px;height:20px;color:var(--gold);flex:none;margin-top:3px}
+.contacts a:hover{color:var(--gold)}
+.form{background:var(--paper);color:var(--ink);padding:clamp(24px,3vw,38px);display:grid;gap:1rem}
+.form h3{font-size:1.3rem}
+.form label{display:grid;gap:.4rem;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.form input,.form select,.form textarea{font:inherit;font-size:.98rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:.85rem .9rem;border-radius:0;width:100%;text-transform:none;letter-spacing:0;font-weight:500}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--gold-d);outline-offset:-1px}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form .btn{width:100%;border:0;cursor:pointer}
+
+/* RODAPÉ */
+.footer{background:#262626;color:#d6d1c7;padding-top:clamp(56px,8vw,96px);overflow:hidden}
+.footer__grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:clamp(32px,5vw,72px)}
+.footer .logo{margin-bottom:1.4rem}
+.footer__lbl{font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#9a948a;margin-bottom:1rem;display:block}
+.footer__links{display:grid;gap:.7rem;font-size:1.02rem;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.footer__links a:hover,.footer a.u:hover{color:var(--gold)}
+.footer p{font-size:.95rem}
+.footer a.u{text-decoration:underline;text-underline-offset:3px}
+.giant{font-size:clamp(3rem,15vw,13.5rem);font-weight:300;line-height:.8;color:transparent;-webkit-text-stroke:1px #575757;text-align:center;margin-top:clamp(36px,5vw,64px);letter-spacing:.06em;user-select:none;white-space:nowrap}
+.footer__bar{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.4rem 0 1.8rem;font-size:.78rem;color:#9a948a;border-top:1px solid #3d3d3d;position:relative;margin-top:-2px}
+
+/* WhatsApp flutuante */
+.wa{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 28px rgba(0,0,0,.25);transition:transform .25s}
+.wa:hover{transform:scale(1.07)}
+.wa svg{width:30px;height:30px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+/* linhas do losango se desenhando */
+.draw path{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s cubic-bezier(.6,0,.2,1) forwards}
+.draw path:nth-child(2){animation-delay:.2s}.draw path:nth-child(3){animation-delay:.4s}.draw path:nth-child(4){animation-delay:.6s}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+@media (max-width:960px){
+  .nav__links,.nav .btn{display:none}
+  .nav__burger{display:block}
+  .nav.open .nav__links{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--graf);padding:.5rem var(--pad) 1.2rem}
+  .nav.open .nav__links a{padding:1rem 0;border-bottom:1px solid #474747}
+  .nav.open .nav__burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav.open .nav__burger span:nth-child(2){opacity:0}
+  .nav.open .nav__burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .hero__grid,.works__grid,.quote__grid,.faq__grid{grid-template-columns:1fr}
+  .hero__badge{left:12px}
+  .about__grid,.about__txt{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .works__side{position:static}
+  .concept__grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .step:nth-child(2),.step:nth-child(3){margin-top:0}
+  .footer__grid{grid-template-columns:1fr 1fr}
+  .footer__grid>div:first-child{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .logo svg{width:30px;height:35px}
+  .logo__n{font-size:1.3rem}.logo__s{font-size:.9rem}
+  .hero__img{aspect-ratio:16/15}
+  .svc{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+  .work__cap{grid-template-columns:1fr auto}
+  .work__cap span{display:none}
+  .form .row,.footer__grid{grid-template-columns:1fr}
+  .proof .sep{display:none}
+  .proof{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;align-items:start;gap:.6rem 1.4rem}
+  .proof>div{display:flex;flex-direction:column}
+  .proof b{font-size:1.55rem}
+  .proof small{font-size:.62rem;letter-spacing:.1em;display:block;max-width:7.5rem;line-height:1.35;margin-top:.25rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none;transition:none}
+  .marquee,.hero__glow{animation:none}
+  .draw path{animation:none;stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="lz" viewBox="0 0 440 520"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linejoin="round"><path d="M220 10 435 150 220 290 5 150Z"/><path d="M220 80 435 220 220 360 5 220Z"/><path d="M220 150 435 290 220 430 5 290Z"/><path d="M220 220 435 360 220 500 5 360Z"/></g></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.7 14.3c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.5-.1-.4-.1-.9-.3-1.600-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></symbol>
+</svg>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a href="#topo" class="logo" aria-label="Ínntegra Iluminação e Decoração, início">
+      <svg aria-hidden="true" style="color:#fff"><use href="#lz"/></svg>
+      <span class="logo__t"><span class="logo__n">ÍNNTEGRA</span><span class="logo__s">iluminação e decoração</span></span>
+    </a>
+    <nav class="nav__links" aria-label="Menu">
+      <a href="#sobre">Quem somos</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#ambientes">Ambientes</a>
+      <a href="#parceiros">Parceiros</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn--gold" href="https://wa.me/551144568939?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20falar%20sobre%20ilumina%C3%A7%C3%A3o." target="_blank" rel="noopener">WhatsApp</a>
+    <button class="nav__burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="topo">
+<!-- HERO -->
+<section class="hero">
+  <svg class="hero__deco draw" viewBox="0 0 440 520" aria-hidden="true"><g fill="none" stroke="#303030" stroke-width="3" stroke-linejoin="round"><path d="M220 10 435 150 220 290 5 150Z"/><path d="M220 80 435 220 220 360 5 220Z"/><path d="M220 150 435 290 220 430 5 290Z"/><path d="M220 220 435 360 220 500 5 360Z"/></g></svg>
+  <div class="wrap hero__grid">
+    <div>
+      <span class="eyebrow">Loja conceito em iluminação · Salto/SP</span>
+      <h1>Luz e conforto para o melhor lugar do mundo:<span class="kr">a sua casa.</span></h1>
+      <p class="lead">Peças técnicas e decorativas, importadas e nacionais, e um projeto de iluminação desenhado para o seu ambiente. Um novo conceito em exclusividade e design.</p>
+      <div class="hero__cta">
+        <a class="btn btn--dark" href="https://wa.me/551144568939?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento%20de%20ilumina%C3%A7%C3%A3o." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Pedir orçamento</a>
+        <a class="btn btn--line" href="#servicos">Ver serviços</a>
+      </div>
+      <div class="proof">
+        <div><b>12x</b><small>parcelamento</small></div>
+        <span class="sep" aria-hidden="true"></span>
+        <div><b>7</b><small>marcas parceiras</small></div>
+        <span class="sep" aria-hidden="true"></span>
+        <div><b>À mão</b><small>peças exclusivas</small></div>
+      </div>
+    </div>
+    <div class="hero__media">
+      <img class="hero__img" src="https://wsrv.nl/?url=https://yata-apix-1daf01a2-eb4d-4245-af3b-6de35b080282.s3-object.locaweb.com.br/b59def179fb74b599f5900825cc7065e.jpg&w=1000&h=1075&fit=cover&output=webp&q=66"
+        srcset="https://wsrv.nl/?url=https://yata-apix-1daf01a2-eb4d-4245-af3b-6de35b080282.s3-object.locaweb.com.br/b59def179fb74b599f5900825cc7065e.jpg&w=640&h=600&fit=cover&output=webp&q=60 640w, https://wsrv.nl/?url=https://yata-apix-1daf01a2-eb4d-4245-af3b-6de35b080282.s3-object.locaweb.com.br/b59def179fb74b599f5900825cc7065e.jpg&w=1000&h=1075&fit=cover&output=webp&q=66 1000w"
+        sizes="(max-width:960px) 100vw, 55vw" width="1000" height="1075" alt="Showroom com pendentes de cobre, globos de vidro e lustres acesos" fetchpriority="high">
+      <span class="hero__glow" aria-hidden="true"></span>
+      <span class="hero__tag">Técnica + decorativa</span>
+      <a class="hero__badge" href="https://maps.google.com/?cid=10010597241424474946" target="_blank" rel="noopener">
+        <b>4,6</b>
+        <div><span class="stars" aria-label="Nota 4,6 de 5">★★★★★</span><small>10 avaliações no Google</small></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="ruler" aria-hidden="true"></div>
+
+<!-- QUEM SOMOS -->
+<section class="about" id="sobre">
+  <div class="wrap">
+    <div class="about__grid">
+      <img class="about__img rv" src="https://wsrv.nl/?url=https://yata.s3-object.locaweb.com.br/8b4cb58de26cabf29f8e03722a8e7f535737a7005e0fef4563a433cc369d6357&w=1300&h=860&fit=cover&output=webp&q=62" width="1300" height="860" loading="lazy" decoding="async" alt="Sala de estar com pendente preto sobre a mesa de centro, sanca iluminada e luz quente">
+      <div class="stats">
+        <div class="stat rv d1"><div><span class="stat__lbl">Avaliação</span><b>4,6</b><p>de 5,0 no Google</p></div>
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M24 7l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/></svg></div>
+        <div class="stat stat--dark rv d2"><div><span class="stat__lbl">Parcelamento</span><b data-count="12" data-suf="x">12x</b><p>no seu projeto</p></div>
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="6" y="12" width="36" height="24" rx="2"/><path d="M6 19h36M12 29h8"/></svg></div>
+        <div class="stat rv d3"><div><span class="stat__lbl">Marcas</span><b data-count="7">7</b><p>parceiras em iluminação</p></div>
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M24 6v6M16 12h16l4 14H12zM18 26c0 6 2.7 10 6 10s6-4 6-10M24 36v6"/></svg></div>
+      </div>
+    </div>
+    <div class="about__txt">
+      <div class="rv"><span class="eyebrow">Quem somos</span><h2>Iluminação com<br>exclusividade e design</h2></div>
+      <div class="rv d1">
+        <p>Somos uma loja conceito em iluminação, com peças técnicas e decorativas e projetos de iluminação. Nosso foco é um atendimento exclusivo para clientes, arquitetos e engenheiros.</p>
+        <p class="mission"><strong>Nossa missão:</strong> levar luz e conforto para o melhor lugar do mundo, a sua casa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="services" id="servicos">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow rv">Para cada ambiente</span>
+      <h2 class="rv d1">O que fazemos</h2>
+      <p class="lead rv d2">Do projeto técnico à peça que vira o ponto alto da sala, tudo em um só lugar.</p>
+    </div>
+    <div class="svc">
+      <article class="svc__card rv">
+        <img src="https://wsrv.nl/?url=https://yata-apix-1daf01a2-eb4d-4245-af3b-6de35b080282.s3-object.locaweb.com.br/e6d836343c42486186429291470ea0b4.jpg&w=900&h=640&fit=cover&output=webp&q=60" width="900" height="640" loading="lazy" decoding="async" alt="Corredor com perfis de LED embutidos no teto e nas paredes">
+        <div class="svc__top"><div><h3>Projeto de iluminação</h3><p>Você envia a planta e nossa equipe desenha a iluminação do seu projeto, com orçamento claro.</p></div><span class="svc__n">01</span></div>
+        <span class="svc__foot">Envie sua planta</span>
+      </article>
+      <article class="svc__card rv d1">
+        <img src="https://wsrv.nl/?url=https://yata-apix-1daf01a2-eb4d-4245-af3b-6de35b080282.s3-object.locaweb.com.br/49abe560394447739a816d3bb53a8550.jpg&w=900&h=640&fit=cover&a=top&output=webp&q=60" width="900" height="640" loading="lazy" decoding="async" alt="Lustre de globos de vidro dourados sobre ambiente com plantas">
+        <div class="svc__top"><div><h3>Peças exclusivas</h3><p>Marcas importadas e nacionais, exclusividades e peças feitas à mão, para quem busca personalidade.</p></div><span class="svc__n">02</span></div>
+        <span class="svc__foot">Importadas e nacionais</span>
+      </article>
+      <article class="svc__card rv">
+        <img src="https://wsrv.nl/?url=https://yata-apix-1daf01a2-eb4d-4245-af3b-6de35b080282.s3-object.locaweb.com.br/d8ce71c1125a46af89beea29874a8eb8.jpg&w=900&h=640&fit=cover&output=webp&q=60" width="900" height="640" loading="lazy" decoding="async" alt="Pendente geométrico de arame sobre poltrona e baú">
+        <div class="svc__top"><div><h3>Atendimento a profissionais</h3><p>Parceria com arquitetos e engenheiros, do primeiro contato à entrega da obra.</p></div><span class="svc__n">03</span></div>
+        <span class="svc__foot">Arquitetos e engenheiros</span>
+      </article>
+      <article class="svc__card rv d1">
+        <img src="https://wsrv.nl/?url=https://yata-apix-1daf01a2-eb4d-4245-af3b-6de35b080282.s3-object.locaweb.com.br/32376b1c196943b5a25797db0c026358.jpg&w=900&h=640&fit=cover&output=webp&q=60" width="900" height="640" loading="lazy" decoding="async" alt="Luminária de chão preta ao lado de poltrona branca e quadro">
+        <div class="svc__top"><div><h3>Técnica e decorativa</h3><p>Peças modernas e diferenciadas, que representam todo o estilo e a personalidade do ambiente.</p></div><span class="svc__n">04</span></div>
+        <span class="svc__foot">Parcele em até 12x</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- AMBIENTES -->
+<section class="works" id="ambientes">
+  <div class="wrap works__grid">
+    <div class="works__side">
+      <span class="eyebrow rv">Nossas referências</span>
+      <h2 class="rv d1">Ambientes que ganham vida com a luz certa</h2>
+      <p class="lead rv d2" style="margin-top:1rem">Buscamos referências nos principais nomes da arquitetura e da decoração mundial. Nossos projetos atendem às necessidades técnicas de iluminação, sem abrir mão do design.</p>
+      <a class="btn btn--dark rv d3" href="https://wa.me/551144568939?text=Ol%C3%A1!%20Quero%20um%20projeto%20de%20ilumina%C3%A7%C3%A3o%20para%20o%20meu%20ambiente." target="_blank" rel="noopener">Quero um projeto assim</a>
+    </div>
+    <div>
+      <article class="work rv">
+        <div class="work__img"><img src="https://wsrv.nl/?url=https://yata-apix-1daf01a2-eb4d-4245-af3b-6de35b080282.s3-object.locaweb.com.br/cf0ff63626cd41f39e4d90ad48b8f402.jpg&w=1300&h=812&fit=cover&a=top&output=webp&q=61" width="1300" height="812" loading="lazy" decoding="async" alt="Sala de estar clara com pendente em anel rosé sobre o sofá cinza"></div>
+        <div class="work__cap"><b>Sala de estar</b><span>Pendente decorativo · Destaque</span><em>Residencial</em></div>
+      </article>
+      <article class="work rv">
+        <div class="work__img"><img src="https://wsrv.nl/?url=https://yata-apix-1daf01a2-eb4d-4245-af3b-6de35b080282.s3-object.locaweb.com.br/e03e14fce2764464b907721e888f2b09.jpg&w=1300&h=812&fit=cover&output=webp&q=62" width="1300" height="812" loading="lazy" decoding="async" alt="Quarto de casal com lustre de globos dourados e luz indireta na cabeceira"></div>
+        <div class="work__cap"><b>Quarto</b><span>Lustre · Luz indireta</span><em>Residencial</em></div>
+      </article>
+      <article class="work rv">
+        <div class="work__img"><img src="https://wsrv.nl/?url=https://yata-apix-1daf01a2-eb4d-4245-af3b-6de35b080282.s3-object.locaweb.com.br/2e7b67562dfc4f8ba20b097fa1bb3b00.jpg&w=1300&h=812&fit=cover&output=webp&q=62" width="1300" height="812" loading="lazy" decoding="async" alt="Espaço comercial com pé-direito duplo, estante de cobre e lustre de cristal"></div>
+        <div class="work__cap"><b>Espaço comercial</b><span>Pé-direito duplo · Técnica</span><em>Comercial</em></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CONCEITO -->
+<section class="concept" id="conceito">
+  <svg class="concept__deco" viewBox="0 0 440 520" aria-hidden="true"><use href="#lz" style="color:#fff"/></svg>
+  <div class="wrap">
+    <span class="eyebrow rv">Conceito</span>
+    <p class="concept__big rv d1">Uma experiência visual entre o design e o <span class="kr">lifestyle.</span></p>
+    <div class="concept__grid">
+      <div class="ccard rv">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M24 4 44 17 24 30 4 17Z"/><path d="M4 25l20 13 20-13M4 33l20 13 20-13"/></svg>
+        <h3>Peças únicas</h3><p>Com peças exclusivas, importadas e nacionais, trabalhamos com diferentes marcas e temos exclusividade em algumas delas, com peças feitas à mão.</p>
+      </div>
+      <div class="ccard rv d1">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 40h32M12 40V18l12-10 12 10v22M20 40V28h8v12"/></svg>
+        <h3>Estilo e personalidade</h3><p>Aqui você encontra peças modernas e diferenciadas, que representam todo o estilo e a personalidade do ambiente.</p>
+      </div>
+      <div class="ccard gcard rv d2">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <b>4,6</b>
+        <p>Nota dos nossos clientes no Google, com 10 avaliações.</p>
+        <a href="https://maps.google.com/?cid=10010597241424474946" target="_blank" rel="noopener">Ver avaliações →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="process" id="processo">
+  <div class="wrap">
+    <div class="process__head">
+      <div><span class="eyebrow rv">Como funciona</span>
+        <h2 class="rv d1">Da planta à luz acesa, com orçamento claro</h2></div>
+      <a class="btn btn--gold rv d2" href="https://wa.me/551144568939?text=Ol%C3%A1!%20Quero%20enviar%20a%20planta%20para%20um%20projeto%20de%20ilumina%C3%A7%C3%A3o." target="_blank" rel="noopener">Enviar minha planta</a>
+    </div>
+    <div class="steps">
+      <div class="step rv"><span class="step__n">01</span><span class="step__of">/03</span><h3>Envie a planta</h3><p>Mande a planta do seu projeto pelo WhatsApp ou traga na loja. Se você é arquiteto ou engenheiro, a gente entra junto com você.</p></div>
+      <div class="step rv d1"><span class="step__n">02</span><span class="step__of">/03</span><h3>Desenhamos a iluminação</h3><p>Nossa equipe define as peças técnicas e decorativas de cada ambiente e te passa um orçamento claro.</p></div>
+      <div class="step rv d2"><span class="step__n">03</span><span class="step__of">/03</span><h3>Escolha e parcele</h3><p>Você escolhe as peças com a gente, parcela em até 12x e acompanhamos até a entrega da obra.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARCEIROS -->
+<div class="brands" id="parceiros" aria-label="Marcas parceiras">
+  <p class="brands__lbl">As marcas mais conceituadas em iluminação</p>
+  <div class="marquee">
+    <span><img src="https://wsrv.nl/?url=https://yata-apix-1daf01a2-eb4d-4245-af3b-6de35b080282.s3-object.locaweb.com.br/191a9f78dca547db986aec8d50de0d26.png&h=92&output=webp" width="138" height="46" loading="lazy" decoding="async" alt="Bella Iluminação"></span>
+    <span><img src="https://wsrv.nl/?url=https://yata-apix-1daf01a2-eb4d-4245-af3b-6de35b080282.s3-object.locaweb.com.br/24591e0af3e84c3a9919c810eb1a9a90.png&h=92&output=webp" width="115" height="46" loading="lazy" decoding="async" alt="Quality Iluminação"></span>
+    <span><img src="https://wsrv.nl/?url=https://yata-apix-1daf01a2-eb4d-4245-af3b-6de35b080282.s3-object.locaweb.com.br/1ec05d4153d04f179cf9670db76ab426.jpg&h=92&output=webp" width="130" height="37" loading="lazy" decoding="async" alt="Interlight"></span>
+    <span class="blk"><img src="https://wsrv.nl/?url=https://yata-apix-1daf01a2-eb4d-4245-af3b-6de35b080282.s3-object.locaweb.com.br/0ddf38f24db34858bebff54c79d13654.jpg&w=260&h=90&fit=cover&output=webp" width="130" height="45" loading="lazy" decoding="async" alt="Helizart"></span>
+    <span><img src="https://wsrv.nl/?url=https://yata-apix-1daf01a2-eb4d-4245-af3b-6de35b080282.s3-object.locaweb.com.br/a9cdf883f7fe4bd98d36d7a098312364.png&h=92&output=webp" width="129" height="46" loading="lazy" decoding="async" alt="Mart"></span>
+    <span><img src="https://wsrv.nl/?url=https://yata-apix-1daf01a2-eb4d-4245-af3b-6de35b080282.s3-object.locaweb.com.br/4455186aeca54ca98b3fe266fc7d6500.png&h=60&output=webp" width="132" height="24" loading="lazy" decoding="async" alt="Save Energy"></span>
+    <span><img src="https://wsrv.nl/?url=https://yata-apix-1daf01a2-eb4d-4245-af3b-6de35b080282.s3-object.locaweb.com.br/0495f1cde1d842069eccb2b45c47b1fc.png&h=92&output=webp" width="91" height="46" loading="lazy" decoding="async" alt="Itamonte Metalúrgica"></span>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="faq" id="duvidas">
+  <div class="wrap faq__grid">
+    <div><span class="eyebrow rv">Dúvidas</span><h2 class="rv d1">Perguntas<br>frequentes</h2>
+      <p class="lead rv d2" style="margin-top:1rem">Não achou a sua? Chama no WhatsApp que a gente responde.</p></div>
+    <div class="rv d1">
+      <div class="qa open"><button aria-expanded="true">Vocês fazem o projeto de iluminação?<i aria-hidden="true"></i></button><div class="qa__a"><div><p>Sim. Você envia a planta e nossa equipe desenha a iluminação do seu projeto, com orçamento claro, unindo as necessidades técnicas ao design das peças.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">Atendem arquitetos e engenheiros?<i aria-hidden="true"></i></button><div class="qa__a"><div><p>Sim. Temos parceria com arquitetos e engenheiros e acompanhamos do primeiro contato à entrega da obra.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">Posso parcelar?<i aria-hidden="true"></i></button><div class="qa__a"><div><p>Pode. As compras podem ser parceladas em até 12x.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">Que tipo de peça eu encontro na loja?<i aria-hidden="true"></i></button><div class="qa__a"><div><p>Peças técnicas e decorativas, importadas e nacionais, de marcas como Bella, Quality, Interlight, Helizart e Mart, além de exclusividades e peças feitas à mão.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">Onde fica e qual o horário?<i aria-hidden="true"></i></button><div class="qa__a"><div><p>Av. Dom Pedro II, 1112, Centro, Salto/SP. Segunda a sexta, das 9h às 18h, e sábado, das 9h às 13h.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="quote" id="contato">
+  <img src="https://wsrv.nl/?url=https://yata-apix-1daf01a2-eb4d-4245-af3b-6de35b080282.s3-object.locaweb.com.br/b59def179fb74b599f5900825cc7065e.jpg&w=1400&h=900&fit=cover&output=webp&q=50" width="1400" height="900" loading="lazy" decoding="async" alt="">
+  <div class="wrap quote__grid">
+    <div>
+      <span class="eyebrow rv">Orçamentos</span>
+      <h2 class="rv d1">Quer saber mais sobre nossas peças e projetos?</h2>
+      <p class="rv d2">Estamos prontos para atender você. Mande uma mensagem ou venha conhecer a loja.</p>
+      <div class="contacts rv d3">
+        <a href="https://wa.me/551144568939?text=Ol%C3%A1!%20Vim%20pelo%20site." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp (11) 4456-8939</a>
+        <a href="tel:+551144568939"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.900a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Tel. (11) 4456-8939</a>
+        <a href="https://maps.google.com/?cid=10010597241424474946" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Av. Dom Pedro II, 1112, Centro · Salto/SP · 13320-240</a>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Seg a sex: 9h às 18h · Sáb: 9h às 13h</span>
+      </div>
+    </div>
+    <form class="form rv d2" id="form">
+      <h3>Fale conosco</h3>
+      <div class="row">
+        <label>Nome<input name="nome" required autocomplete="name" placeholder="Seu nome"></label>
+        <label>Telefone<input name="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000"></label>
+      </div>
+      <label>Você procura<select name="tipo"><option>Projeto de iluminação</option><option>Peças decorativas</option><option>Iluminação técnica</option><option>Sou arquiteto(a) / engenheiro(a)</option></select></label>
+      <label>Mensagem<textarea name="msg" rows="3" placeholder="Ex.: estou reformando a sala e quero um lustre e luz indireta"></textarea></label>
+      <button class="btn btn--dark" type="submit"><svg aria-hidden="true"><use href="#wa"/></svg>Enviar pelo WhatsApp</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- RODAPÉ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a href="#topo" class="logo" aria-label="Ínntegra Iluminação e Decoração, voltar ao topo">
+          <svg aria-hidden="true" style="color:#fff"><use href="#lz"/></svg>
+          <span class="logo__t"><span class="logo__n">ÍNNTEGRA</span><span class="logo__s">iluminação e decoração</span></span>
+        </a>
+        <p>Loja conceito em iluminação. Um novo conceito em exclusividade e design.</p>
+      </div>
+      <div>
+        <span class="footer__lbl">Navegue</span>
+        <nav class="footer__links" aria-label="Rodapé">
+          <a href="#sobre">Quem somos</a><a href="#servicos">Serviços</a><a href="#ambientes">Ambientes</a><a href="#parceiros">Parceiros</a><a href="#contato">Contato</a>
+        </nav>
+      </div>
+      <div>
+        <span class="footer__lbl">Visite a loja</span>
+        <p>Av. Dom Pedro II, 1112, Centro<br>13320-240 · Salto/SP</p>
+        <p style="margin-top:.8rem">Seg a sex: 9h às 18h<br>Sábado: 9h às 13h</p>
+        <p style="margin-top:.8rem"><a class="u" href="tel:+551144568939">(11) 4456-8939</a> · <a class="u" href="https://maps.google.com/?cid=10010597241424474946" target="_blank" rel="noopener">Como chegar</a></p>
+      </div>
+    </div>
+    <div class="giant" aria-hidden="true">ÍNNTEGRA</div>
+    <div class="footer__bar">
+      <span>Iluminação Ínntegra © 2026 · Salto/SP</span>
+      <span>Tel / WhatsApp (11) 4456-8939</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/551144568939?text=Ol%C3%A1!%20Vim%20pelo%20site." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+  <svg aria-hidden="true" style="color:#fff"><use href="#wa"/></svg>
+</a>
+
+<script>
+(function(){
+  var body=document.body;
+  try{var d=document.querySelector('meta[name="arqhunter-criado"]');if(d){var c=new Date(d.content),dias=(Date.now()-c)/864e5;if(dias>7){body.innerHTML='<div style="font-family:Quicksand,sans-serif;min-height:100vh;display:grid;place-items:center;text-align:center;padding:40px;color:#303030;background:#faf8f3"><div><h1 style="font-size:2rem">Prévia expirada</h1><p style="color:#5e5a55;margin-top:12px">Esta demonstração ficou disponível por 7 dias. Fale com a gente para reativar.</p></div></div>';return}}}catch(e){}
+
+  // marquee: duplica os logos para o loop contínuo
+  var mq=document.querySelector('.marquee');
+  [].slice.call(mq.children).forEach(function(n){var k=n.cloneNode(true);k.setAttribute('aria-hidden','true');k.querySelector('img').alt='';mq.appendChild(k)});
+
+  // nav
+  var nav=document.getElementById('nav'),burger=document.getElementById('burger');
+  addEventListener('scroll',function(){nav.classList.toggle('is-scrolled',scrollY>10)},{passive:true});
+  burger.addEventListener('click',function(){var o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+  nav.querySelectorAll('.nav__links a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');burger.setAttribute('aria-expanded',false)})});
+
+  // reveal
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('in')});
+
+  // contagem
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    if(reduce||!('IntersectionObserver' in window))return;
+    var end=+el.dataset.count,suf=el.dataset.suf||'',done=false;
+    new IntersectionObserver(function(es,o){if(!es[0].isIntersecting||done)return;done=true;o.disconnect();
+      var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(end*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(f)})(t0)}).observe(el);
+  });
+
+  // FAQ
+  document.querySelectorAll('.qa button').forEach(function(b){b.addEventListener('click',function(){var q=b.parentNode,o=q.classList.toggle('open');b.setAttribute('aria-expanded',o)})});
+
+  // formulário → WhatsApp
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();var f=e.target;
+    var txt='Olá! Sou '+f.nome.value+'. Procuro: '+f.tipo.value+'.'+(f.msg.value?' '+f.msg.value:'')+(f.tel.value?' Meu telefone: '+f.tel.value:'');
+    window.open('https://wa.me/551144568939?text='+encodeURIComponent(txt),'_blank','noopener');
+  });
+})();
+</script>
+<script data-skadi-pv>(function(){try{var s=(location.pathname.match(/\/p\/([a-z0-9-]+)/)||[])[1];if(!s||/bot|crawl|spider|lighthouse|headless|pagespeed/i.test(navigator.userAgent))return;for(var i=0;i<localStorage.length;i++){if(/^sb-.*-auth-token$/.test(localStorage.key(i)||""))return}var k="skpv_"+s;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");var b=JSON.stringify({s:s});if(navigator.sendBeacon)navigator.sendBeacon("/api/pv",new Blob([b],{type:"application/json"}));else fetch("/api/pv",{method:"POST",headers:{"Content-Type":"application/json"},body:b,keepalive:true})}catch(e){}})();</script>
+</body>
+</html>
