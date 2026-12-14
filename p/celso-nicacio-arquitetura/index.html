@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141414">
+<title>Celso Nicácio Arquitetura | Arquiteto em Salto, SP</title>
+<meta name="description" content="Celso Nicácio, arquiteto e urbanista em Salto, SP. Projetos residenciais, comerciais e corporativos, design de interiores, urbanismo e acompanhamento de obras.">
+<link rel="preconnect" href="https://www.celsonicacioarquitetura.com.br">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--ink:#141414;--soft:#f5f4f2;--accent:#f16721;--muted:#55514e;--line:#dedad4;--body:Manrope,Arial,sans-serif;--display:"Playfair Display",Georgia,serif;--pad:clamp(1.2rem,5vw,4.6rem)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--soft);color:var(--ink);font:400 1rem/1.65 var(--body)}
+img{display:block;max-width:100%}a{color:inherit;text-underline-offset:.25em}button,summary{font:inherit}
+:focus-visible{outline:2px solid #b14912;outline-offset:4px}
+.skip{position:fixed;top:0;left:1rem;background:#fff;padding:.7rem;transform:translateY(-120%);z-index:10}.skip:focus{transform:none}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.08;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(2.75rem,8.9vw,6.6rem);max-width:15ch}
+h2{font-size:clamp(2.4rem,5vw,4.85rem)}
+h3{font-size:clamp(1.35rem,2vw,1.9rem)}
+.kicker{font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;font-weight:700}
+.wrap{width:min(100%,1360px);margin-inline:auto;padding-inline:var(--pad)}
+.block{padding-block:clamp(3.7rem,8vw,7.6rem)}
+section[id]{scroll-margin-top:4.7rem}
+.site-header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:5}
+.header-row{min-height:67px;display:flex;align-items:center;gap:1rem;justify-content:space-between}
+.brand{display:inline-flex;align-items:center;gap:.55rem;text-decoration:none}.brand img{width:34px;height:37px;object-fit:contain}.brand strong,.brand small{display:block;text-transform:uppercase;line-height:1.18}
+.brand strong{font:600 .91rem/1.25 var(--display);letter-spacing:.065em}.brand small{color:#ff914f;font-size:.57rem;font-weight:700;letter-spacing:.16em;margin-top:.22rem}
+.mobile-menu>summary{display:flex;align-items:center;gap:.5rem;min-height:44px;list-style:none;cursor:pointer;font-size:.87rem}.mobile-menu>summary::after{content:"☰";font-size:1.15rem}.mobile-menu[open]>summary::after{content:"×"}
+summary::-webkit-details-marker{display:none}.mobile-menu nav{position:absolute;inset:100% 0 auto;background:var(--ink);padding:.35rem var(--pad) 1rem;display:grid}.mobile-menu nav a{padding:.65rem 0}.mobile-menu nav a+a{border-top:1px solid #fff3}
+nav a{text-decoration:none}.nav-wide,.header-button{display:none}
+.hero{position:relative;isolation:isolate;display:grid;place-items:center;min-height:clamp(32rem,calc(100svh - 85px),54rem);text-align:center;color:#fff;background:#33302b;border-radius:clamp(1rem,2vw,1.9rem);overflow:hidden;margin:.55rem}
+.hero>img,.hero::after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero>img{object-fit:cover;object-position:54% 50%}.hero::after{content:"";background:linear-gradient(180deg,#14141435,#141414a6 42%,#141414a6 67%,#14141456)}
+.hero-copy{display:grid;justify-items:center;padding:2.8rem clamp(1rem,5vw,4rem) 3.6rem}
+.hero .kicker{margin-bottom:1rem}.hero h1 em{font-weight:500;color:#ff9358}.hero p:not(.kicker){margin-top:1.07rem;max-width:37ch;font-size:.96rem}
+.actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.65rem;margin-top:1.35rem}
+.button{min-height:46px;display:inline-flex;justify-content:center;align-items:center;gap:.35rem;padding:.65rem 1.14rem;border:1px solid transparent;border-radius:999px;text-decoration:none;font-weight:700;font-size:.86rem;background:var(--accent);color:#17120e}
+.button:hover{filter:brightness(1.13)}.button.outline{background:#14141450;border-color:#fffd;color:#fff}
+.teaser{display:none}
+.proof{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.55rem 1rem;padding-block:1rem;font-size:.86rem;border-bottom:1px solid var(--line)}
+.proof a,.text-link{font-weight:700}.text-link{display:inline-flex;align-items:center;min-height:44px;margin-top:1rem}
+.intro{display:grid;gap:1.8rem}.intro .kicker,.section-title .kicker,.about .kicker,.contact .kicker{margin-bottom:.58rem}
+.intro .points{display:grid;gap:1rem;align-self:end}.points article{border-top:1px solid var(--line);padding-top:.85rem}.points p,.cards p,.about p:not(.kicker),.process p:not(.kicker){margin-top:.55rem;color:var(--muted)}
+.section-title{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.62rem}
+.controls{display:flex;gap:.4rem;flex-shrink:0}.controls button{width:44px;height:44px;border-radius:50%;border:1px solid #9d9894;background:transparent;color:var(--ink);cursor:pointer;line-height:1}.controls button:hover{background:var(--ink);color:#fff}
+.gallery{display:grid;grid-auto-flow:column;grid-auto-columns:min(86%,340px);overflow-x:auto;scroll-snap-type:x mandatory;gap:.85rem;padding:.2rem .25rem .95rem;scrollbar-width:thin;scrollbar-color:#a9a29b transparent}
+.project{display:grid;align-content:start;gap:.42rem;scroll-snap-align:start;background:#fff;border-radius:1.1rem;overflow:hidden;text-decoration:none}
+.project img{width:100%;height:auto;aspect-ratio:1.41;object-fit:cover;background:#e5dfd7}.project>div{padding:.6rem .95rem .95rem}.project .kicker{color:#774120;margin-bottom:.23rem}.project h3{display:flex;justify-content:space-between;align-items:start;gap:.35rem}.project:hover h3{text-decoration:underline;text-underline-offset:.18em}
+.white{background:white}.cards{display:grid;gap:.8rem}.cards article{border-radius:1.1rem;padding:1.22rem;background:var(--soft);border:1px solid #ece8e3}
+.cards h3::before{content:"";display:block;width:1.35rem;height:2px;background:var(--accent);margin-bottom:.8rem}
+.about,.reviews,.faq,.contact-grid{display:grid;gap:1.55rem;align-items:center}.about-media{position:relative;margin:0;padding:0 .85rem .85rem 0}.about-media>img{width:100%;aspect-ratio:1.27;object-fit:cover;border-radius:1.25rem}.about-media .portrait{position:absolute;right:0;bottom:0;width:clamp(5.7rem,17vw,9rem);height:auto;aspect-ratio:5/8;border:4px solid var(--soft);border-radius:.85rem}
+.about p:not(.kicker){max-width:54ch;margin-top:1rem}
+.process{display:grid;gap:1rem;list-style:none;padding:0;margin:1.5rem 0 0}.process li{border-top:1px solid var(--line);padding-top:.85rem}.process li .kicker{display:block;margin-bottom:.55rem;color:#8c4119}
+.reviews strong{font:500 3.6rem/1 var(--display)}.review-score{border-block:1px solid var(--line);padding:1.25rem 0}
+.faq details{border-top:1px solid var(--line)}.faq details:last-child{border-bottom:1px solid var(--line)}.faq summary{min-height:57px;padding:.65rem 0;display:flex;justify-content:space-between;align-items:center;gap:.7rem;list-style:none;cursor:pointer;font-weight:700}.faq summary::after{content:"+";font-size:1.25rem}.faq details[open] summary::after{content:"−"}.faq details p{padding-bottom:1rem;color:var(--muted)}
+.contact{background:var(--ink);color:#fff}.contact p:not(.kicker){margin-top:.85rem;max-width:43ch}.contact .actions{justify-content:flex-start}.contact address{font-style:normal}.contact address a{display:block;overflow-wrap:anywhere;margin:.38rem 0}
+.footer{background:var(--ink);color:#fff;border-top:1px solid #fff3}.foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem 2rem;padding-block:1.4rem;padding-right:calc(var(--pad) + 3rem);font-size:.82rem}
+.float{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));width:54px;height:54px;display:grid;place-items:center;border-radius:50%;background:#178041;color:white;z-index:6;box-shadow:0 .15rem .8rem #0004}.float svg{width:27px;height:27px;fill:currentColor}
+@media(min-width:760px){
+ .mobile-menu{display:none}.nav-wide{display:flex;gap:clamp(.85rem,2.5vw,2.1rem);font-size:.87rem}.nav-wide a:hover{text-decoration:underline}.header-button{display:inline-flex;min-height:40px}
+ .hero{margin:.75rem;min-height:clamp(36rem,calc(100svh - 91px),54rem)}.hero-copy{padding-block:3rem}.hero p:not(.kicker){font-size:1.03rem}
+ .teaser{position:absolute;right:1rem;bottom:1rem;display:flex;align-items:center;gap:.6rem;background:#121212cf;padding:.5rem 1rem .5rem .5rem;border-radius:.9rem;font-size:.81rem;text-decoration:none}.teaser img{width:62px;height:45px;object-fit:cover;border-radius:.5rem}
+ .intro,.about,.reviews,.faq,.contact-grid{grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem)}.cards,.process{grid-template-columns:repeat(3,minmax(0,1fr))}.gallery{grid-auto-columns:calc((100% - 1.7rem)/3)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body id="inicio">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-header"><div class="wrap header-row">
+  <a class="brand" href="#inicio"><img width="37" height="40" src="https://www.celsonicacioarquitetura.com.br/img/logo/logo.webp" alt=""><span><strong>Celso Nicácio</strong><small>Arquiteto e urbanista</small></span></a>
+  <nav class="nav-wide" aria-label="Menu principal"><a href="#projetos">Projetos</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav>
+  <a class="button header-button" href="https://wa.me/5511972057879?text=Ol%C3%A1%2C%20Celso!%20Vim%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto.">Pedir orçamento ↗</a>
+  <details class="mobile-menu"><summary>Menu</summary><nav aria-label="Menu principal"><a href="#projetos">Projetos</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav></details>
+</div></header>
+<main id="conteudo">
+<section class="hero" aria-labelledby="titulo">
+  <img src="https://www.celsonicacioarquitetura.com.br/img/site/hero.webp" width="1280" height="858" alt="Área externa com jardim vertical, deck e piscina, do portfólio do escritório" fetchpriority="high">
+  <div class="hero-copy">
+    <p class="kicker">Arquitetura e urbanismo · Salto, SP</p>
+    <h1 id="titulo">Arquitetura muito além da <em>estética.</em></h1>
+    <p>Projetos com identidade, pensados para a rotina de quem vai viver e usar cada espaço.</p>
+    <div class="actions"><a class="button" href="https://wa.me/5511972057879?text=Ol%C3%A1%2C%20Celso!%20Vim%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto.">Pedir orçamento ↗</a><a class="button outline" href="#projetos">Ver projetos ↓</a></div>
+  </div>
+  <a class="teaser" href="#projetos"><img src="https://www.celsonicacioarquitetura.com.br/img/projetos/residencia-em-condominio-fechado-01/card.webp" width="62" height="45" alt="" loading="lazy" decoding="async"> Projetos recentes ↘</a>
+</section>
+<div class="wrap proof"><span>Escritório em Salto · Atendimento em todo o Brasil</span><a href="https://maps.google.com/?cid=10608534317012370313">5,0 no Google · 3 avaliações ↗</a></div>
+<section class="wrap block intro" aria-labelledby="identidade">
+  <div><p class="kicker">O escritório</p><h2 id="identidade">Cada projeto pensado com identidade única.</h2></div>
+  <div class="points">
+    <article><h3>Escuta antes do traço</h3><p>A primeira etapa é entender o modo de viver de cada cliente e o que o espaço precisa resolver.</p></article>
+    <article><h3>Da concepção à obra</h3><p>Desenvolvemos projetos arquitetônicos e urbanísticos e acompanhamos as etapas contratadas até a execução.</p></article>
+  </div>
+</section>
+<section class="wrap block" id="projetos">
+  <header class="section-title">
+    <div><p class="kicker">Portfólio</p><h2>Nossos projetos</h2></div>
+    <div class="controls" aria-label="Controles da galeria"><button type="button" data-direction="-1" aria-label="Projeto anterior">←</button><button type="button" data-direction="1" aria-label="Próximo projeto">→</button></div>
+  </header>
+  <div class="gallery" aria-label="Galeria de projetos">
+    <a class="project" href="https://www.celsonicacioarquitetura.com.br/projects/residencia-em-condominio-fechado-01"><img src="https://www.celsonicacioarquitetura.com.br/img/projetos/residencia-em-condominio-fechado-01/card.webp" width="720" height="510" alt="Residência em condomínio, projeto 01 do escritório" loading="lazy" decoding="async"><div><p class="kicker">Residencial · 01</p><h3>Residência em condomínio <span aria-hidden="true">↗</span></h3></div></a>
+    <a class="project" href="https://www.celsonicacioarquitetura.com.br/projects/projeto-corporativo-03"><img src="https://www.celsonicacioarquitetura.com.br/img/projetos/projeto-corporativo-03/card.webp" width="720" height="510" alt="Projeto corporativo, projeto 03 do escritório" loading="lazy" decoding="async"><div><p class="kicker">Corporativo · 03</p><h3>Projeto corporativo <span aria-hidden="true">↗</span></h3></div></a>
+    <a class="project" href="https://www.celsonicacioarquitetura.com.br/projects/projeto-comercial-07"><img src="https://www.celsonicacioarquitetura.com.br/img/projetos/projeto-comercial-07/card.webp" width="720" height="510" alt="Projeto comercial, projeto 07 do escritório" loading="lazy" decoding="async"><div><p class="kicker">Comercial · 07</p><h3>Projeto comercial <span aria-hidden="true">↗</span></h3></div></a>
+    <a class="project" href="https://www.celsonicacioarquitetura.com.br/projects/residencia-em-condominio-fechado-02"><img src="https://www.celsonicacioarquitetura.com.br/img/projetos/residencia-em-condominio-fechado-02/card.webp" width="720" height="510" alt="Residência em condomínio, projeto 02 do escritório" loading="lazy" decoding="async"><div><p class="kicker">Residencial · 02</p><h3>Residência em condomínio <span aria-hidden="true">↗</span></h3></div></a>
+    <a class="project" href="https://www.celsonicacioarquitetura.com.br/projects/projeto-corporativo-09"><img src="https://www.celsonicacioarquitetura.com.br/img/projetos/projeto-corporativo-09/card.webp" width="720" height="510" alt="Projeto corporativo, projeto 09 do escritório" loading="lazy" decoding="async"><div><p class="kicker">Corporativo · 09</p><h3>Projeto corporativo <span aria-hidden="true">↗</span></h3></div></a>
+    <a class="project" href="https://www.celsonicacioarquitetura.com.br/projects/residencia-em-condominio-fechado-05"><img src="https://www.celsonicacioarquitetura.com.br/img/projetos/residencia-em-condominio-fechado-05/card.webp" width="720" height="510" alt="Residência em condomínio, projeto 05 do escritório" loading="lazy" decoding="async"><div><p class="kicker">Residencial · 05</p><h3>Residência em condomínio <span aria-hidden="true">↗</span></h3></div></a>
+  </div>
+  <a class="text-link" href="https://www.celsonicacioarquitetura.com.br/projects">Ver portfólio completo ↗</a>
+</section>
+<section id="servicos" class="white"><div class="wrap block">
+  <header class="section-title"><div><p class="kicker">Serviços</p><h2>Nossas especialidades</h2></div></header>
+  <div class="cards"><article><h3>Residencial</h3><p>Casas térreas, sobrados e residências em condomínio, do estudo de implantação ao projeto executivo.</p></article>
+<article><h3>Comercial</h3><p>Lojas, clínicas e outros espaços que expressam a marca e organizam os fluxos de atendimento.</p></article>
+<article><h3>Corporativo</h3><p>Sedes, indústrias e escritórios pensados para a rotina das equipes e o crescimento da empresa.</p></article>
+<article><h3>Interiores</h3><p>Layout, iluminação, revestimentos e marcenaria planejados para casas e negócios.</p></article>
+<article><h3>Urbanismo e regularização</h3><p>Estudos de ocupação, loteamentos, regularização de imóveis e desmembramento ou unificação de lotes.</p></article>
+<article><h3>Gerenciamento de obra</h3><p>Acompanhamento para orientar a execução de acordo com o projeto, o prazo e o orçamento combinados.</p></article></div>
+  <a class="text-link" href="https://www.celsonicacioarquitetura.com.br/servicos">Conhecer todos os serviços ↗</a>
+</div></section>
+<section class="wrap block about" id="sobre">
+  <figure class="about-media">
+    <img src="https://www.celsonicacioarquitetura.com.br/img/site/escritorio.webp" width="1600" height="1073" alt="Interior de loja com mezanino projetada pelo escritório" loading="lazy" decoding="async">
+    <img class="portrait" src="https://www.celsonicacioarquitetura.com.br/img/sobre/celso-retrato.webp" width="400" height="640" alt="Celso Nicácio, arquiteto e urbanista" loading="lazy" decoding="async">
+  </figure>
+  <div><p class="kicker">Celso Nicácio</p><h2>O arquiteto por trás de cada projeto.</h2><p>Antes do traço, existe a escuta. O escritório une rigor técnico e sensibilidade estética para desenhar espaços que funcionem no dia a dia e tenham identidade própria.</p><a class="text-link" href="https://www.celsonicacioarquitetura.com.br/about">Sobre o escritório ↗</a></div>
+</section>
+<section class="white"><div class="wrap block">
+  <header class="section-title"><div><p class="kicker">Como trabalhamos</p><h2>Do primeiro encontro à obra.</h2></div></header>
+  <ol class="process"><li><span class="kicker">01</span><h3>Escuta e briefing</h3><p>Entendemos sua rotina, o imóvel ou terreno e o que você precisa do espaço.</p></li>
+<li><span class="kicker">02</span><h3>Estudo e projeto</h3><p>Apresentamos as primeiras ideias, refinamos com você e detalhamos as soluções.</p></li>
+<li><span class="kicker">03</span><h3>Aprovação e obra</h3><p>Apoiamos a documentação e acompanhamos a execução conforme o escopo contratado.</p></li></ol>
+</div></section>
+<section class="wrap block reviews" id="avaliacoes">
+  <div><p class="kicker">Avaliações</p><h2>O que dizem os clientes</h2></div>
+  <div class="review-score"><strong>5,0</strong><p>Com base em 3 avaliações no Google</p><a class="text-link" href="https://maps.google.com/?cid=10608534317012370313">Ler avaliações no Google ↗</a></div>
+</section>
+<section id="duvidas" class="white"><div class="wrap block faq">
+  <div><p class="kicker">Dúvidas frequentes</p><h2>Antes do primeiro traço.</h2></div>
+  <div>
+    <details><summary>Onde o escritório atende?</summary><p>O escritório fica em Salto, SP, e desenvolve projetos em todo o Brasil.</p></details>
+    <details><summary>Vocês também fazem regularização de imóveis?</summary><p>Sim. O escritório trabalha com regularização de imóveis, aprovação de projetos e subdivisão ou unificação de lotes.</p></details>
+    <details><summary>Como começo um projeto?</summary><p>Entre em contato para conversar sobre o imóvel, o prazo e suas necessidades. A proposta define o escopo, as etapas e os valores do serviço.</p></details>
+  </div>
+</div></section>
+<section id="contato" class="contact block"><div class="wrap contact-grid">
+  <div><p class="kicker">Contato</p><h2>Vamos conversar sobre seu projeto?</h2><p>Conte o que você tem em mente para a sua casa, seu negócio ou seu terreno.</p><div class="actions"><a class="button" href="https://wa.me/5511972057879?text=Ol%C3%A1%2C%20Celso!%20Vim%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto.">Falar no WhatsApp ↗</a></div></div>
+  <address><strong>Celso Nicácio Arquitetura</strong><p>R. Marquês de Tamandaré, 367<br>Jardim Bandeirantes · Salto, SP</p><a href="tel:+5511972057879">(11) 97205-7879</a><a href="mailto:celso_nicacio@hotmail.com">celso_nicacio@hotmail.com</a><a href="https://www.instagram.com/cn_arq/">@cn_arq</a><a href="https://maps.google.com/?cid=10608534317012370313">Abrir no Google Maps ↗</a></address>
+</div></section>
+</main>
+<footer class="footer"><div class="wrap foot-row"><a class="brand" href="#inicio"><img width="37" height="40" src="https://www.celsonicacioarquitetura.com.br/img/logo/logo.webp" alt=""><span><strong>Celso Nicácio</strong><small>Arquiteto e urbanista</small></span></a><a href="#inicio">Voltar ao início ↑</a></div></footer>
+<a class="float" href="https://wa.me/5511972057879?text=Ol%C3%A1%2C%20Celso!%20Vim%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." aria-label="Conversar com Celso no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9.83 9.83 0 0 0-8.53 14.75L2 22l5.4-1.42a9.83 9.83 0 1 0 4.6-18.58zm0 17.97a8.1 8.1 0 0 1-4.12-1.13l-.3-.18-3.2.84.86-3.11-.2-.32A8.13 8.13 0 1 1 12 19.97zm4.47-6.09c-.24-.12-1.44-.71-1.67-.79-.22-.08-.38-.12-.55.12-.16.24-.63.8-.78.96-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.97-1.22-.73-.65-1.22-1.45-1.36-1.69-.14-.24-.02-.38.11-.5.1-.11.24-.28.36-.42.13-.15.17-.25.25-.41s.04-.31-.02-.43c-.06-.12-.55-1.33-.75-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.3-.22.24-.85.83-.85 2.03s.87 2.35.99 2.51c.12.16 1.71 2.61 4.15 3.66.58.25 1.04.4 1.39.51.58.18 1.11.16 1.53.1.47-.07 1.45-.6 1.65-1.17.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.47-.28z"/></svg></a>
+<script>
+const menu = document.querySelector('.mobile-menu');
+menu.querySelector('nav').addEventListener('click', event => {
+  if (event.target.closest('a')) menu.open = false;
+});
+const gallery = document.querySelector('.gallery');
+document.querySelector('.controls').addEventListener('click', event => {
+  const button = event.target.closest('button[data-direction]');
+  if (!button) return;
+  const [first, second] = gallery.children;
+  const cardStep = second.offsetLeft - first.offsetLeft;
+  gallery.scrollBy({
+    left: cardStep * Number(button.dataset.direction),
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+  });
+});
+</script>
+<script data-skadi-pv>(function(){try{var s=(location.pathname.match(/\/p\/([a-z0-9-]+)/)||[])[1];if(!s||/bot|crawl|spider|lighthouse|headless|pagespeed/i.test(navigator.userAgent))return;for(var i=0;i<localStorage.length;i++){if(/^sb-.*-auth-token$/.test(localStorage.key(i)||""))return}var k="skpv_"+s;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");var b=JSON.stringify({s:s});if(navigator.sendBeacon)navigator.sendBeacon("/api/pv",new Blob([b],{type:"application/json"}));else fetch("/api/pv",{method:"POST",headers:{"Content-Type":"application/json"},body:b,keepalive:true})}catch(e){}})();</script>
+</body>
+</html>
