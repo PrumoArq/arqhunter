@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lara Amstalden Arquitetura e Criação — Arquitetura e interiores biofílicos em Vinhedo e Valinhos</title>
+<meta name="description" content="Arquitetura e interiores com design biofílico, minimalismo funcional e neuroarquitetura em Vinhedo, Valinhos e região. Projeto em 3D e executivo detalhado. 5,0 no Google.">
+<meta name="theme-color" content="#233754">
+<meta name="arqhunter-criado" content="2026-12-14">
+<link rel="preconnect" href="https://wsrv.nl">
+<link rel="preload" as="image" imagesrcset="https://wsrv.nl/?url=laraarqcria.netlify.app/assets/hero_bg.png&w=800&h=1200&fit=cover&output=webp&q=64 800w, https://wsrv.nl/?url=laraarqcria.netlify.app/assets/hero_bg.png&w=1400&h=900&fit=cover&output=webp&q=68 1400w" imagesizes="100vw" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf9f6;--bg2:#f5efeb;--bg3:#f2ece9;--ink:#233754;--muted:#4a5b73;--rose:#a38176;--line:rgba(35,55,84,.14);--font:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Cormorant Garamond",Georgia,serif;--wrap:1280px;--pad:clamp(20px,3.4vw,36px);--sec:clamp(72px,10vw,128px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.01em}
+h1{font-size:clamp(2.9rem,6vw,4.9rem)}
+h2{font-size:clamp(2.3rem,4.4vw,3.5rem)}
+h3{font-size:1.55rem;font-weight:500}
+em{font-style:italic;color:var(--rose)}
+.hero em{color:#ecd3ca}
+.eyebrow{display:block;font-size:.68rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--rose);margin-bottom:1rem}
+.sm{font-size:.8rem;color:var(--muted);font-weight:400}
+.ul{display:inline-flex;align-items:center;gap:.4rem;border-bottom:1px solid currentColor;padding-bottom:2px;font-size:.92rem;font-weight:400;transition:gap .25s}
+.ul:hover{gap:.7rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.9rem 1.4rem;font-size:.74rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;border-radius:2px;transition:background .25s,color .25s,transform .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:16px;height:16px;flex:none}
+.btn--rose{background:var(--rose);color:#fff}.btn--rose:hover{background:#8f6e64}
+.btn--ink{background:var(--ink);color:#fff}.btn--ink:hover{background:#192a42}
+.btn--line{border:1px solid rgba(255,255,255,.55);color:#fff}.btn--line:hover{background:#fff;color:var(--ink)}
+.btn--light{background:var(--bg);color:var(--ink)}.btn--light:hover{background:#fff}
+.sec-head{border-bottom:1px solid var(--line);padding-bottom:1.6rem;margin-bottom:clamp(28px,4vw,48px);display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap}
+.sec-head p{max-width:28rem;color:var(--muted);font-size:.95rem}
+.stars{color:var(--rose);letter-spacing:3px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,color .35s,box-shadow .35s;color:#fff}
+.nav.solid{background:rgba(250,249,246,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.nav__in{display:flex;align-items:center;justify-content:space-between;height:84px;gap:16px}
+.logo{display:block;flex:none;line-height:0}
+.logo svg{height:72px;width:auto;transition:height .35s}
+.nav.solid .logo svg{height:62px}
+.nav__links{display:flex;align-items:center;gap:1.9rem;font-size:.72rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase}
+.nav__links a{opacity:.85;transition:opacity .2s,color .2s}.nav__links a:hover{opacity:1;color:var(--rose)}
+.nav__cta{border:1px solid currentColor;padding:.6rem 1rem;opacity:1!important}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;color:inherit;flex:none}
+.burger span{display:block;width:22px;height:1.5px;background:currentColor;margin:6px auto;transition:.3s}
+
+/* hero */
+.hero{position:relative;min-height:min(100svh,940px);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:140px 0 28px;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(24,30,44,.62),rgba(24,30,44,.25) 45%,rgba(24,30,44,.72))}
+.hero__top{display:flex;justify-content:space-between;align-items:flex-start;gap:2rem}
+.hero .eyebrow{color:#f2ddd5}
+.hero h1{max-width:9.5em}
+.hero__side{max-width:22rem;font-size:.98rem;font-weight:300;opacity:.95;margin-top:clamp(40px,10vw,160px)}
+.hero__cta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+.hero__info{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;border-top:1px solid rgba(255,255,255,.35);padding-top:1rem;margin-top:3rem;font-weight:400;font-size:.95rem}
+.hero__info small{display:block;font-size:.72rem;opacity:.72;font-weight:300;letter-spacing:.06em}
+.hero__info a{border-bottom:1px solid rgba(255,255,255,.45)}
+
+/* conceito */
+.do{padding:var(--sec) 0}
+.do__grid{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(24px,4vw,56px);align-items:stretch}
+.do__media{position:relative;aspect-ratio:4/3.4;overflow:hidden;background:var(--bg2)}
+.do__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s,transform 1.2s;transform:scale(1.04)}
+.do__media img.on{opacity:1;transform:none}
+.do__list{display:flex;flex-direction:column;justify-content:flex-end}
+.do__list>p{color:var(--muted);margin-bottom:1.6rem;max-width:30rem}
+.do__item{border-bottom:1px solid var(--line)}
+.do__item:first-of-type{border-top:1px solid var(--line)}
+.do__item button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;width:100%;padding:1.1rem 0;font-family:var(--serif);font-size:1.6rem;font-weight:500;color:var(--ink)}
+.do__item button:focus-visible{outline:1px solid var(--rose);outline-offset:4px}
+.do__item button::after{content:"+";font-family:var(--font);font-size:1.2rem;color:var(--rose);transition:transform .3s}
+.do__item.on button::after{transform:rotate(45deg)}
+.do__item p{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s;color:var(--muted);font-size:.95rem}
+.do__item p span{overflow:hidden}
+.do__item.on p{grid-template-rows:1fr;padding-bottom:1.2rem}
+
+/* sobre */
+.about{background:var(--bg2);padding:var(--sec) 0}
+.about__grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,80px);align-items:center}
+.about__img{position:relative}
+.about__img img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top}
+.about__badge{position:absolute;right:-14px;bottom:28px;background:var(--ink);color:#fff;padding:1.1rem 1.3rem;text-align:center}
+.about__badge b{display:block;font-family:var(--serif);font-weight:400;font-size:2.6rem;line-height:1}
+.about__badge span{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.about h2{margin-bottom:1.4rem}
+.about p{color:var(--muted);margin-bottom:1rem;max-width:36rem}
+.about p.big{font-family:var(--serif);font-size:1.55rem;line-height:1.3;color:var(--ink)}
+.checks{list-style:none;display:grid;gap:.7rem;margin:1.6rem 0 2rem}
+.checks li{display:flex;gap:.75rem;align-items:center;font-weight:400}
+.checks li::before{content:"";width:22px;height:22px;flex:none;border-radius:50%;background:var(--bg3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a38176' stroke-width='2.4'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/13px no-repeat;border:1px solid rgba(163,129,118,.35)}
+
+/* frase */
+.belief{position:relative;color:#fff;min-height:min(88svh,780px);padding:var(--sec) 0 clamp(32px,4vw,48px);display:flex;flex-direction:column;justify-content:space-between;isolation:isolate}
+.belief>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.belief::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(24,30,44,.55)}
+.belief .eyebrow{color:#f2ddd5}
+.belief blockquote{max-width:32rem;margin:clamp(40px,8vw,100px) auto 0;font-family:var(--serif);font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.3}
+.belief blockquote footer{font-family:var(--font);font-size:.85rem;opacity:.8;margin-top:1.2rem;font-weight:300}
+.belief__end{text-align:right;font-family:var(--serif);font-style:italic;font-size:clamp(2.8rem,6vw,5rem);line-height:1}
+
+/* projetos */
+.projects{padding:var(--sec) 0}
+.prow{display:grid;grid-template-columns:.7fr 1.6fr 1.3fr;gap:clamp(16px,3vw,40px);padding:clamp(20px,3vw,32px) 0;border-bottom:1px solid var(--line);align-items:start}
+.prow__img{overflow:hidden;aspect-ratio:4/2.9;background:var(--bg2)}
+.prow__img img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.prow:hover img{transform:scale(1.04)}
+.pill{display:inline-block;border:1px solid var(--line);padding:.2rem .7rem;font-size:.7rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.9rem;color:var(--rose)}
+.prow p{color:var(--muted);font-size:.93rem;margin-top:.5rem}
+.pmore{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+.pmore p{color:var(--muted);font-size:.93rem;max-width:30rem}
+
+/* processo */
+.steps{padding:0 0 var(--sec)}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.4vw,32px)}
+.step{border-top:1px solid var(--ink);padding-top:1.2rem}
+.step b{display:block;font-family:var(--serif);font-weight:400;font-size:2.8rem;line-height:1;color:var(--rose);margin-bottom:1rem}
+.step p{color:var(--muted);font-size:.93rem;margin-top:.6rem}
+
+/* avaliações */
+.testi{padding:0 0 var(--sec)}
+.tbox{display:grid;grid-template-columns:1fr 1fr;background:var(--bg2);min-height:420px}
+.tbox__img{position:relative;overflow:hidden;min-height:300px}
+.tbox__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tbox__txt{padding:clamp(26px,4vw,52px);display:flex;flex-direction:column;justify-content:center;gap:1rem}
+.tbox__score{display:flex;align-items:center;gap:1.2rem}
+.tbox__score b{font-family:var(--serif);font-weight:400;font-size:clamp(4rem,8vw,6rem);line-height:.9}
+.tbox__score span{font-size:.92rem;color:var(--muted);line-height:1.5}
+.tbox__txt p.q{font-family:var(--serif);font-size:clamp(1.4rem,2.2vw,1.8rem);line-height:1.3}
+.tbox__txt .btn{align-self:flex-start;margin-top:.6rem}
+
+/* faq */
+.faq{padding:0 0 var(--sec)}
+.faq__grid{display:grid;grid-template-columns:1fr 2fr;gap:clamp(24px,4vw,56px);align-items:start}
+.askcard{background:var(--bg2);padding:1.8rem;position:sticky;top:100px}
+.askcard h3{margin-bottom:.5rem}
+.askcard p{color:var(--muted);font-size:.93rem;margin-bottom:1.3rem}
+.acc details{border-bottom:1px solid var(--line)}
+.acc details:first-child{border-top:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;padding:1.2rem 0;font-size:1.05rem;font-weight:400}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";color:var(--rose);transition:transform .3s}
+.acc details[open] summary::after{transform:rotate(45deg)}
+.acc details p{color:var(--muted);padding-bottom:1.25rem;max-width:44rem}
+
+/* cta */
+.cta{position:relative;min-height:min(86svh,760px);display:flex;align-items:flex-end;padding:clamp(24px,4vw,48px) 0;isolation:isolate}
+.cta>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.cta__box{background:var(--ink);color:#fff;max-width:460px;padding:clamp(24px,3vw,38px)}
+.cta__box h2{font-size:clamp(2rem,3.6vw,2.8rem)}
+.cta__box p{opacity:.82;font-size:.93rem;margin:1rem 0 1.4rem}
+.form{display:grid;gap:.75rem;margin-bottom:1rem}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.form input,.form select{font:inherit;font-weight:300;font-size:.95rem;background:transparent;color:#fff;border:0;border-bottom:1px solid rgba(255,255,255,.3);padding:.65rem 0;border-radius:0;width:100%}
+.form select option{color:var(--ink)}
+.form input::placeholder{color:rgba(255,255,255,.6)}
+.form input:focus,.form select:focus{outline:0;border-color:#fff}
+.form button{border:0;cursor:pointer;font-family:inherit;justify-self:start;margin-top:.6rem}
+
+/* rodapé */
+.footer{background:var(--ink);color:#d8dde6;padding:clamp(48px,7vw,80px) 0 1.4rem;overflow:hidden}
+.footer__grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:2rem}
+.footer .logo{color:#fff}
+.footer .logo svg{height:150px;margin:-20px 0 0 -14px}
+.footer p{font-size:.92rem;max-width:20rem;opacity:.85}
+.footer h4{font-weight:400;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#cdb2a9;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:.6rem;margin-bottom:1rem}
+.footer li{list-style:none;margin-bottom:.5rem;font-size:.92rem}
+.footer a:hover{color:#fff}
+.footer address{font-style:normal;font-size:.92rem}
+.giant{font-family:var(--serif);font-style:italic;font-size:clamp(4.4rem,17vw,15rem);line-height:.85;color:#fff;margin:clamp(40px,6vw,80px) 0 1.4rem -.03em;white-space:nowrap;opacity:.95}
+.footer__bar{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;opacity:.7;padding-right:70px}
+
+.wa{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 28px rgba(0,0,0,.25);transition:transform .25s}
+.wa:hover{transform:scale(1.07)}.wa svg{width:30px;height:30px}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.no-js .rv{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+@media (max-width:1020px){
+  .nav__links{display:none}.burger{display:block}
+  .nav.open{background:var(--bg);color:var(--ink)}
+  .nav.open .nav__links{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;top:84px;left:0;right:0;background:var(--bg);padding:.4rem var(--pad) 1.4rem;border-bottom:1px solid var(--line)}
+  .nav.open .nav__links a{padding:1rem 0;border-bottom:1px solid var(--line);opacity:1}
+  .nav.open .nav__cta{margin-top:1rem;text-align:center;border:0;background:var(--rose);color:#fff}
+  .nav.open .burger span:first-child{transform:translateY(3.75px) rotate(45deg)}.nav.open .burger span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+}
+@media (max-width:960px){
+  .hero__top{flex-direction:column}.hero__side{margin-top:0}
+  .hero__info{grid-template-columns:1fr 1fr;row-gap:1.2rem}
+  .do__grid,.tbox,.faq__grid,.about__grid{grid-template-columns:1fr}
+  .about__img{max-width:460px}
+  .prow{grid-template-columns:1fr 1.3fr}.prow>.sm{display:none}
+  .sgrid{grid-template-columns:1fr 1fr;row-gap:2rem}
+  .askcard{position:static}
+  .footer__grid{grid-template-columns:1fr 1fr}
+  .footer__grid>div:first-child{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .nav__in{height:76px}.logo svg{height:62px}.nav.solid .logo svg{height:56px}
+  .nav.open .nav__links{top:76px}
+  .hero{padding-top:120px}
+  .hero__cta .btn{flex:1 1 100%}
+  .prow,.sgrid,.footer__grid{grid-template-columns:1fr}
+  .about__badge{right:10px}
+  .form .row{grid-template-columns:1fr}
+  .footer__bar{padding-right:0;padding-bottom:64px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.rv{opacity:1;transform:none;transition:none}.do__media img,.prow img{transition:none}}
+</style>
+</head>
+<body class="no-js">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="lg" viewBox="0 0 430 200">
+    <path d="M 20 25 L 20 120 L 410 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 45 175 L 85 45 L 125 175" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 215 75 L 175 75 A 45 45 0 0 0 175 165 L 215 165" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="178" y="111" fill="currentColor" font-family="Outfit, sans-serif" font-size="17.5" font-weight="500" letter-spacing="2.2">LARA AMSTALDEN</text>
+    <text x="178" y="137" fill="currentColor" font-family="Outfit, sans-serif" font-size="11.5" font-weight="400" letter-spacing="2">ARQUITETURA E CRIAÇÃO</text>
+  </symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a href="#inicio" class="logo" aria-label="Lara Amstalden Arquitetura e Criação — início"><svg viewBox="0 0 430 200" aria-hidden="true"><use href="#lg"/></svg></a>
+    <nav class="nav__links" aria-label="Menu"><a href="#conceito">Filosofia</a><a href="#sobre">Sobre</a><a href="#projetos">Projetos</a><a href="#processo">Processo</a><a href="#duvidas">Dúvidas</a><a class="nav__cta" href="https://wa.me/5519983001201?text=Ol%C3%A1%2C%20Lara!%20Vim%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">Falar agora</a></nav>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+  <img src="https://wsrv.nl/?url=laraarqcria.netlify.app/assets/hero_bg.png&w=1400&h=900&fit=cover&output=webp&q=68" srcset="https://wsrv.nl/?url=laraarqcria.netlify.app/assets/hero_bg.png&w=800&h=1200&fit=cover&output=webp&q=64 800w, https://wsrv.nl/?url=laraarqcria.netlify.app/assets/hero_bg.png&w=1400&h=900&fit=cover&output=webp&q=68 1400w" sizes="100vw" width="1400" height="900" alt="Sala de estar clara com sofá curvo, plantas e grandes janelas para o jardim" fetchpriority="high">
+  <div class="wrap hero__top">
+    <div>
+      <span class="eyebrow rv">Arquitetura biofílica &amp; neuroarquitetura</span>
+      <h1 class="rv d1">Espaços com alma, minimalismo com <em>vida</em>.</h1>
+    </div>
+    <div class="hero__side rv d2">Projetos arquitetônicos e de interiores que integram a leveza da natureza, a funcionalidade do design e a essência de quem habita.
+      <div class="hero__cta">
+        <a class="btn btn--rose" href="https://wa.me/5519983001201?text=Ol%C3%A1%2C%20Lara!%20Vim%20pelo%20site%20e%20quero%20iniciar%20o%20meu%20projeto." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.7 14.3c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.5-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Iniciar meu projeto</a>
+        <a class="btn btn--line" href="#projetos">Conhecer projetos</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="hero__info rv d3">
+      <div><small>Arquiteta</small>Lara Amstalden</div>
+      <div><small>Atendimento</small>Vinhedo, Valinhos e região</div>
+      <div><small>Especialidade</small>Interiores biofílicos</div>
+      <div><small>Avaliação</small><a href="https://maps.google.com/?cid=14800929966864686606" target="_blank" rel="noopener">5,0 ★ · 26 no Google</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="do" id="conceito">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="eyebrow">Nossos pilares</span><h2>O conceito <em>Arq + Cria</em></h2></div><p>Acreditamos que a arquitetura vai além das paredes. Criamos espaços vivos e restauradores, focados no bem-estar físico e emocional.</p></div>
+    <div class="do__grid">
+      <div class="do__media rv" id="dmedia">
+        <img class="on" src="https://wsrv.nl/?url=laraarqcria.netlify.app/assets/project3.png&w=900&h=765&fit=cover&output=webp&q=62" width="900" height="765" loading="lazy" decoding="async" alt="Banheiro com revestimento de pedra, luz natural e plantas suspensas">
+        <img src="https://wsrv.nl/?url=laraarqcria.netlify.app/assets/project1.png&w=900&h=765&fit=cover&output=webp&q=62" width="900" height="765" loading="lazy" decoding="async" alt="Quarto minimalista com madeira clara e roupa de cama em tons de areia">
+        <img src="https://wsrv.nl/?url=laraarqcria.netlify.app/assets/project6.png&w=900&h=765&fit=cover&output=webp&q=62" width="900" height="765" loading="lazy" decoding="async" alt="Home office organizado com mesa de madeira, flores e vista para o verde">
+      </div>
+      <div class="do__list rv d1" id="dlist">
+        <div class="do__item on"><button aria-expanded="true">Design biofílico</button><p><span>Integração sutil e elegante da botânica, da luz natural e de materiais orgânicos para purificar o ambiente e renovar as energias diariamente.</span></p></div>
+        <div class="do__item"><button aria-expanded="false">Minimalismo funcional</button><p><span>Remover o excesso para valorizar o essencial. Projetos limpos, com linhas geométricas harmoniosas e soluções inteligentes de aproveitamento.</span></p></div>
+        <div class="do__item"><button aria-expanded="false">Neuroarquitetura</button><p><span>O espaço molda como nos sentimos. Planejamos cores, texturas e proporções para estimular a calma, a criatividade e o foco.</span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="sobre">
+  <div class="wrap about__grid">
+    <div class="about__img rv">
+      <img src="https://wsrv.nl/?url=laraarqcria.netlify.app/assets/profile_lara.jpg&w=720&h=900&fit=cover&a=top&output=webp&q=66" width="720" height="900" loading="lazy" decoding="async" alt="Arquiteta Lara Amstalden sorrindo em um ambiente com escada e bancada">
+      <div class="about__badge"><b>100+</b><span>espaços transformados</span></div>
+    </div>
+    <div>
+      <span class="eyebrow rv">A arquiteta</span>
+      <h2 class="rv d1">Criatividade e afeto em <em>forma de espaço</em></h2>
+      <p class="big rv d2">Olá, sou Lara. Minha missão é traduzir a sua história em soluções arquitetônicas contemporâneas que respiram natureza.</p>
+      <p class="rv d2">Com formação especializada em interiores e design biofílico, busco criar ambientes atemporais. Acredito que a sofisticação está na simplicidade, na escolha de materiais verdadeiros e na presença constante do verde, trazendo vida e frescor para o cotidiano.</p>
+      <ul class="checks rv d3">
+        <li>Projetos 100% personalizados</li>
+        <li>Foco em sustentabilidade e materiais naturais</li>
+        <li>Acompanhamento detalhado do início ao fim</li>
+      </ul>
+      <a class="btn btn--ink rv d3" href="https://wa.me/5519983001201?text=Ol%C3%A1%2C%20Lara!%20Quero%20construir%20com%20voc%C3%AA." target="_blank" rel="noopener">Quer construir comigo?</a>
+    </div>
+  </div>
+</section>
+
+<section class="belief">
+  <img src="https://wsrv.nl/?url=laraarqcria.netlify.app/assets/project4.png&w=1400&h=900&fit=cover&output=webp&q=60" width="1400" height="900" loading="lazy" decoding="async" alt="">
+  <div class="wrap"><span class="eyebrow rv">Arquitetura além das paredes</span>
+    <blockquote class="rv d1">A sofisticação está na simplicidade, na escolha de materiais verdadeiros e na presença constante do verde.<footer>Lara Amstalden, arquiteta</footer></blockquote></div>
+  <div class="wrap belief__end rv">Espaços com vida</div>
+</section>
+
+<section class="projects" id="projetos">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="eyebrow">Portfólio vivo</span><h2>Nossa galeria de <em>criações</em></h2></div><p>Ambientes que unem verde, luz natural e linhas limpas, do quarto à varanda.</p></div>
+    <article class="prow rv"><span class="sm">01</span><div class="prow__img"><img src="https://wsrv.nl/?url=laraarqcria.netlify.app/assets/project5.png&w=900&h=652&fit=cover&output=webp&q=60" width="900" height="652" loading="lazy" decoding="async" alt="Sala de estar contemporânea com teto de madeira e grandes aberturas para o jardim"></div><div><span class="pill">Interiores</span><h3>Sala de estar contemporânea</h3><p>Iluminação natural em todo o ambiente, teto em madeira e a sala aberta para o jardim.</p></div></article>
+    <article class="prow rv"><span class="sm">02</span><div class="prow__img"><img src="https://wsrv.nl/?url=laraarqcria.netlify.app/assets/project2.png&w=900&h=652&fit=cover&output=webp&q=60" width="900" height="652" loading="lazy" decoding="async" alt="Cozinha integrada com marcenaria verde-sálvia e ilha de pedra clara"></div><div><span class="pill">Interiores</span><h3>Cozinha integrada verde-sálvia</h3><p>Marcenaria em verde-sálvia, ilha central e claraboias para uma cozinha funcional e iluminada.</p></div></article>
+    <article class="prow rv"><span class="sm">03</span><div class="prow__img"><img src="https://wsrv.nl/?url=laraarqcria.netlify.app/assets/project4.png&w=900&h=652&fit=cover&output=webp&q=60" width="900" height="652" loading="lazy" decoding="async" alt="Varanda gourmet com deck de madeira, poltronas e jardim vertical"></div><div><span class="pill">Biofilia</span><h3>Varanda gourmet com jardim vertical</h3><p>Deck de madeira, jardim vertical e poltronas para aproveitar o fim de tarde.</p></div></article>
+    <article class="prow rv"><span class="sm">04</span><div class="prow__img"><img src="https://wsrv.nl/?url=laraarqcria.netlify.app/assets/project3.png&w=900&h=652&fit=cover&output=webp&q=60" width="900" height="652" loading="lazy" decoding="async" alt="Banheiro biofílico com pedra, banheira e plantas suspensas"></div><div><span class="pill">Biofilia</span><h3>Banheiro biofílico em pedra</h3><p>Revestimento de pedra, plantas suspensas e luz natural para um banho com cara de spa.</p></div></article>
+    <article class="prow rv"><span class="sm">05</span><div class="prow__img"><img src="https://wsrv.nl/?url=laraarqcria.netlify.app/assets/project1.png&w=900&h=652&fit=cover&output=webp&q=60" width="900" height="652" loading="lazy" decoding="async" alt="Quarto minimalista com parede de madeira e detalhes botânicos"></div><div><span class="pill">Minimalismo</span><h3>Quarto minimalista com detalhes botânicos</h3><p>Tons de areia, madeira e poucos elementos para um quarto que convida ao descanso.</p></div></article>
+    <article class="prow rv"><span class="sm">06</span><div class="prow__img"><img src="https://wsrv.nl/?url=laraarqcria.netlify.app/assets/project6.png&w=900&h=652&fit=cover&output=webp&q=60" width="900" height="652" loading="lazy" decoding="async" alt="Home office com mesa de madeira, flores e janela para o verde"></div><div><span class="pill">Neuroarquitetura</span><h3>Home office com detalhes florais</h3><p>Tudo no seu lugar, luz natural e cores calmas para trabalhar com foco.</p></div></article>
+    <div class="pmore rv"><p>Acompanhe a transformação das obras e os novos projetos no Instagram.</p><a class="ul" href="https://www.instagram.com/lara_arqcria/" target="_blank" rel="noopener">Siga @lara_arqcria →</a></div>
+  </div>
+</section>
+
+<section class="steps" id="processo">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="eyebrow">Passo a passo</span><h2>Como criamos a sua <em>atmosfera</em></h2></div><p>A jornada para a realização do seu sonho é simples, organizada e transparente.</p></div>
+    <div class="sgrid">
+      <div class="step rv"><b>01</b><h3>Briefing e imersão</h3><p>Conversamos sobre suas necessidades, gostos, rotina, orçamento e o estilo de vida que você deseja ter no novo espaço.</p></div>
+      <div class="step rv d1"><b>02</b><h3>Estudo preliminar &amp; 3D</h3><p>Modelamos o projeto em 3D realista para você caminhar virtualmente pelos ambientes e ver cada revestimento, planta e móvel.</p></div>
+      <div class="step rv d2"><b>03</b><h3>Projeto executivo</h3><p>O manual detalhado da obra: plantas de gesso, iluminação, marcenaria e paginação de pisos para a execução sair perfeita.</p></div>
+      <div class="step rv d3"><b>04</b><h3>Acompanhamento</h3><p>Indicação de fornecedores parceiros de confiança e visitas estratégicas na obra para garantir cada detalhe e a sua tranquilidade.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="testi" id="avaliacoes">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="eyebrow">Avaliações</span><h2>Quem viveu um projeto <em>recomenda</em></h2></div></div>
+    <div class="tbox rv">
+      <div class="tbox__img"><img src="https://wsrv.nl/?url=laraarqcria.netlify.app/assets/project5.png&w=800&h=640&fit=cover&output=webp&q=58" width="800" height="640" loading="lazy" decoding="async" alt="Sala integrada ao jardim com sofás claros"></div>
+      <div class="tbox__txt">
+        <div class="tbox__score"><b>5,0</b><span><span class="stars" aria-hidden="true">★★★★★</span><br>26 avaliações no Google</span></div>
+        <p class="q">Nota máxima em todas as avaliações dos clientes no Google.</p>
+        <a class="btn btn--ink" href="https://maps.google.com/?cid=14800929966864686606" target="_blank" rel="noopener">Ler as avaliações</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="duvidas">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="eyebrow">Dúvidas</span><h2>Perguntas <em>frequentes</em></h2></div></div>
+    <div class="faq__grid">
+      <div class="askcard rv"><h3>Ficou alguma dúvida?</h3><p>Mande uma mensagem e converse direto com a Lara pelo WhatsApp.</p><a class="btn btn--ink" href="https://wa.me/5519983001201?text=Ol%C3%A1%2C%20Lara!%20Vim%20pelo%20site%20e%20tenho%20uma%20d%C3%BAvida." target="_blank" rel="noopener">Falar com a Lara</a></div>
+      <div class="acc rv d1">
+        <details open><summary>Que tipos de projeto a Lara faz?</summary><p>Projetos residenciais completos, interiores e reformas, espaços comerciais e corporativos, e também consultorias pontuais.</p></details>
+        <details><summary>O que é design biofílico?</summary><p>É trazer a natureza para dentro do projeto: plantas, luz natural e materiais orgânicos integrados de forma elegante, para ambientes que renovam as energias no dia a dia.</p></details>
+        <details><summary>Vou ver o projeto antes da obra?</summary><p>Sim. No estudo preliminar o projeto é modelado em 3D realista, para você caminhar virtualmente pelos ambientes e ver cada revestimento, planta e móvel planejado.</p></details>
+        <details><summary>O que vem no projeto executivo?</summary><p>O manual detalhado da obra: plantas de gesso, iluminação, detalhamento de marcenaria e paginação de pisos, para que pedreiros e marceneiros executem tudo sem dúvidas.</p></details>
+        <details><summary>A Lara acompanha a obra?</summary><p>Sim. Ela indica fornecedores parceiros de confiança e faz visitas estratégicas na obra para garantir a fidelidade dos detalhes.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contato">
+  <img src="https://wsrv.nl/?url=laraarqcria.netlify.app/assets/hero_bg.png&w=1400&h=900&fit=cover&output=webp&q=58" width="1400" height="900" loading="lazy" decoding="async" alt="Sala de estar com sofá curvo e plantas">
+  <div class="wrap">
+    <div class="cta__box rv">
+      <h2>Pronto para dar vida ao seu <em style="color:#e0c3b9">novo projeto</em>?</h2>
+      <p>Conte um pouco sobre a sua ideia e receba o contato da Lara pelo WhatsApp.</p>
+      <form class="form" id="form">
+        <div class="row"><input name="nome" required autocomplete="name" placeholder="Seu nome" aria-label="Seu nome"><input name="tel" required inputmode="tel" autocomplete="tel" placeholder="Seu WhatsApp" aria-label="Seu WhatsApp"></div>
+        <div class="row"><select name="tipo" aria-label="Tipo de projeto"><option>Residencial completo</option><option>Interiores / reforma</option><option>Comercial / corporativo</option><option>Apenas consultoria</option></select><input name="cidade" autocomplete="address-level2" placeholder="Sua cidade" aria-label="Sua cidade"></div>
+        <button class="btn btn--rose" type="submit">Solicitar orçamento pelo WhatsApp</button>
+      </form>
+      <a class="ul" href="tel:+5519983001201">ou ligue (19) 98300-1201</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div><a href="#inicio" class="logo" aria-label="Lara Amstalden Arquitetura e Criação"><svg viewBox="0 0 430 200" aria-hidden="true"><use href="#lg"/></svg></a><p>Arquitetura contemporânea focada no bem-estar, na natureza e no afeto. Criando espaços com vida.</p></div>
+      <div><h4>Navegação</h4><ul><li><a href="#conceito">Filosofia</a></li><li><a href="#sobre">Sobre</a></li><li><a href="#projetos">Projetos</a></li><li><a href="#processo">Processo</a></li><li><a href="#duvidas">Dúvidas</a></li></ul></div>
+      <div><h4>Contato</h4><ul><li><a href="https://wa.me/5519983001201" target="_blank" rel="noopener">(19) 98300-1201</a></li><li><a href="mailto:amstaldenlara@gmail.com">amstaldenlara@gmail.com</a></li><li><a href="https://www.instagram.com/lara_arqcria/" target="_blank" rel="noopener">@lara_arqcria</a></li></ul></div>
+      <div><h4>Endereço</h4><address><a href="https://maps.google.com/?cid=14800929966864686606" target="_blank" rel="noopener">Rua Antônio Viel<br>Jardim Eldorado · Vinhedo/SP</a></address></div>
+    </div>
+    <div class="giant" aria-hidden="true">Arq + Cria</div>
+    <div class="footer__bar"><span>© 2026 Lara Amstalden Arquitetura e Criação</span><span>Feito com skadi</span></div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/5519983001201?text=Ol%C3%A1%2C%20Lara!%20Vim%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.7 14.3c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.5-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg></a>
+
+<script>
+(function(){
+  var body=document.body;body.classList.remove('no-js');
+  /* prévia ARQHunter: expira em 7 dias */
+  try{var d=document.querySelector('meta[name="arqhunter-criado"]');if(d){var c=new Date(d.content),dias=(Date.now()-c)/864e5;if(dias>7){body.innerHTML='<div style="font-family:Outfit,sans-serif;min-height:100vh;display:grid;place-items:center;text-align:center;padding:40px;color:#233754;background:#faf9f6"><div><h1 style="font-size:2rem">Prévia expirada</h1><p style="color:#4a5b73;margin-top:12px">Esta demonstração ficou disponível por 7 dias. Fale com a gente para reativar.</p></div></div>';return}}}catch(e){}
+  var nav=document.getElementById('nav'),b=document.getElementById('burger');
+  function solid(){nav.classList.toggle('solid',scrollY>innerHeight*.6)}addEventListener('scroll',solid,{passive:true});solid();
+  b.addEventListener('click',function(){b.setAttribute('aria-expanded',nav.classList.toggle('open'))});
+  nav.querySelectorAll('.nav__links a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');b.setAttribute('aria-expanded','false')})});
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'}):null;
+  document.querySelectorAll('.rv').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+  var items=document.querySelectorAll('.do__item'),imgs=document.querySelectorAll('#dmedia img');
+  items.forEach(function(it,i){var bt=it.querySelector('button');bt.addEventListener('click',function(){items.forEach(function(x,j){x.classList.toggle('on',j===i);x.querySelector('button').setAttribute('aria-expanded',j===i);imgs[j].classList.toggle('on',j===i)})})});
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();var f=e.target;
+    var t='Olá, Lara! Sou '+f.nome.value+'. Tipo de projeto: '+f.tipo.value+(f.cidade.value?'. Cidade: '+f.cidade.value:'')+'. Meu WhatsApp: '+f.tel.value;
+    window.open('https://wa.me/5519983001201?text='+encodeURIComponent(t),'_blank','noopener')});
+})();
+</script>
+<script data-skadi-pv>(function(){try{var s=(location.pathname.match(/\/p\/([a-z0-9-]+)/)||[])[1];if(!s||/bot|crawl|spider|lighthouse|headless|pagespeed/i.test(navigator.userAgent))return;for(var i=0;i<localStorage.length;i++){if(/^sb-.*-auth-token$/.test(localStorage.key(i)||""))return}var k="skpv_"+s;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");var b=JSON.stringify({s:s});if(navigator.sendBeacon)navigator.sendBeacon("/api/pv",new Blob([b],{type:"application/json"}));else fetch("/api/pv",{method:"POST",headers:{"Content-Type":"application/json"},body:b,keepalive:true})}catch(e){}})();</script>
+</body>
+</html>
