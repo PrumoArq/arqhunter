@@ -12,7 +12,8 @@
 <link rel="preconnect" href="https://wsrv.nl">
 <link rel="preload" as="image" media="(max-width:700px)" href="https://wsrv.nl/?url=https://media.bio.site/sites/32fc238e-6c69-429e-bab8-5854258bc0ec/PeRiLXutFjrkVk2kRrEzFK.jpg&w=640&h=900&fit=cover&output=webp&q=60" fetchpriority="high">
 <link rel="preload" as="image" media="(min-width:701px)" href="https://wsrv.nl/?url=https://media.bio.site/sites/32fc238e-6c69-429e-bab8-5854258bc0ec/KUu32ogxJpif7opynsLAj4.jpg&w=1600&h=900&fit=cover&output=webp&q=66" fetchpriority="high">
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500&family=Alegreya+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500&family=Alegreya+Sans:wght@300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500&family=Alegreya+Sans:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--bg:#f1ede6;--bg2:#e7e1d7;--paper:#faf8f4;--ink:#1a1616;--muted:#615b56;--line:rgba(26,22,22,.15);
   --serif:"Alegreya",Georgia,"Times New Roman",serif;--sans:"Alegreya Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -147,7 +148,7 @@ h3{font-size:1.35rem}
 .footer__grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:2rem}
 .footer .logo{color:#fff}
 .footer .logo svg{width:56px;height:36px}
-.footer h4{font-weight:400;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;opacity:.65;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:.6rem;margin-bottom:1rem}
+.footer .fh{font-weight:400;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;opacity:.65;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:.6rem;margin-bottom:1rem}
 .footer li{list-style:none;margin-bottom:.45rem;font-size:.98rem}
 .footer li a:hover,.footer a:hover{color:#fff}
 .footer address{font-style:normal;font-size:.98rem}
@@ -327,9 +328,9 @@ h3{font-size:1.35rem}
     <div class="footer__grid">
       <div><a href="#topo" class="logo" aria-label="M.B.R., voltar ao topo"><svg aria-hidden="true"><use href="#mb"/></svg><span><b>M.B.R.</b><small>Arquitetura &amp; Interiores</small></span></a>
         <p class="footer__about">Há mais de 5 anos transformando ideias em realidades.</p></div>
-      <div><h4>Mapa do site</h4><ul><li><a href="#servicos">Serviços</a></li><li><a href="#projetos">Projetos</a></li><li><a href="#como-funciona">Como funciona</a></li><li><a href="#duvidas">Dúvidas</a></li></ul></div>
-      <div><h4>Onde estamos</h4><address>R. Irineu Rocha Ribeiro<br>Jardim Morada do Sol<br>Indaiatuba/SP · 13348-210</address><a class="ul" style="margin-top:.6rem" href="https://maps.google.com/?cid=17003998811669448113" target="_blank" rel="noopener">Ver no mapa →</a></div>
-      <div><h4>Fale com a gente</h4><ul><li><a href="https://wa.me/5519988201292?text=Ol%C3%A1!%20Vim%20pelo%20site." target="_blank" rel="noopener">WhatsApp (19) 98820-1292</a></li><li><a href="mailto:mmanu.barbosa01@gmail.com">mmanu.barbosa01@gmail.com</a></li><li><a href="https://www.instagram.com/mbr.interiores" target="_blank" rel="noopener">@mbr.interiores</a></li></ul></div>
+      <div><p class="fh">Mapa do site</p><ul><li><a href="#servicos">Serviços</a></li><li><a href="#projetos">Projetos</a></li><li><a href="#como-funciona">Como funciona</a></li><li><a href="#duvidas">Dúvidas</a></li></ul></div>
+      <div><p class="fh">Onde estamos</p><address>R. Irineu Rocha Ribeiro<br>Jardim Morada do Sol<br>Indaiatuba/SP · 13348-210</address><a class="ul" style="margin-top:.6rem" href="https://maps.google.com/?cid=17003998811669448113" target="_blank" rel="noopener">Ver no mapa →</a></div>
+      <div><p class="fh">Fale com a gente</p><ul><li><a href="https://wa.me/5519988201292?text=Ol%C3%A1!%20Vim%20pelo%20site." target="_blank" rel="noopener">WhatsApp (19) 98820-1292</a></li><li><a href="mailto:mmanu.barbosa01@gmail.com">mmanu.barbosa01@gmail.com</a></li><li><a href="https://www.instagram.com/mbr.interiores" target="_blank" rel="noopener">@mbr.interiores</a></li></ul></div>
     </div>
     <div class="giant" aria-hidden="true">M.B.R.</div>
     <div class="footer__bar"><div><a href="https://www.instagram.com/mbr.interiores" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/5519988201292" target="_blank" rel="noopener">WhatsApp</a></div><span>© 2026 M.B.R. Consultoria &amp; Interiores · Indaiatuba/SP</span></div>
