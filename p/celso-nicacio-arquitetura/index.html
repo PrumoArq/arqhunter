@@ -53,7 +53,9 @@ nav a{text-decoration:none}.nav-wide,.header-button{display:none}
 .project img{width:100%;height:auto;aspect-ratio:1.41;object-fit:cover;background:#e5dfd7}.project>div{padding:.6rem .95rem .95rem}.project .kicker{color:#774120;margin-bottom:.23rem}.project h3{display:flex;justify-content:space-between;align-items:start;gap:.35rem}.project:hover h3{text-decoration:underline;text-underline-offset:.18em}
 .white{background:white}.cards{display:grid;gap:.8rem}.cards article{border-radius:1.1rem;padding:1.22rem;background:var(--soft);border:1px solid #ece8e3}
 .cards h3::before{content:"";display:block;width:1.35rem;height:2px;background:var(--accent);margin-bottom:.8rem}
-.about,.reviews,.faq,.contact-grid{display:grid;gap:1.55rem;align-items:center}.about-media{position:relative;margin:0;padding:0 .85rem .85rem 0}.about-media>img{width:100%;aspect-ratio:1.27;object-fit:cover;border-radius:1.25rem}.about-media .portrait{position:absolute;right:0;bottom:0;width:clamp(5.7rem,17vw,9rem);height:auto;aspect-ratio:5/8;border:4px solid var(--soft);border-radius:.85rem}
+.about,.reviews,.faq,.contact-grid{display:grid;gap:1.55rem;align-items:center}.about-media{position:relative;margin:0;width:min(100%,34rem)}
+.about-media .portrait{width:78%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 34%;border-radius:1.25rem}
+.about-media .project-detail{position:absolute;right:0;bottom:0;width:38%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 62%;border:4px solid var(--soft);border-radius:.95rem}
 .about p:not(.kicker){max-width:54ch;margin-top:1rem}
 .process{display:grid;gap:1rem;list-style:none;padding:0;margin:1.5rem 0 0}.process li{border-top:1px solid var(--line);padding-top:.85rem}.process li .kicker{display:block;margin-bottom:.55rem;color:#8c4119}
 .reviews strong{font:500 3.6rem/1 var(--display)}.review-score{border-block:1px solid var(--line);padding:1.25rem 0}
@@ -127,8 +129,8 @@ nav a{text-decoration:none}.nav-wide,.header-button{display:none}
 </div></section>
 <section class="wrap block about" id="sobre">
   <figure class="about-media">
-    <img src="https://www.celsonicacioarquitetura.com.br/img/site/escritorio.webp" width="1600" height="1073" alt="Interior de loja com mezanino projetada pelo escritório" loading="lazy" decoding="async">
     <img class="portrait" src="https://www.celsonicacioarquitetura.com.br/img/sobre/celso-retrato.webp" width="400" height="640" alt="Celso Nicácio, arquiteto e urbanista" loading="lazy" decoding="async">
+    <img class="project-detail" src="https://www.celsonicacioarquitetura.com.br/img/site/escritorio.webp" width="1600" height="1073" alt="Interior de loja com mezanino projetada pelo escritório" loading="lazy" decoding="async">
   </figure>
   <div><p class="kicker">Celso Nicácio</p><h2>O arquiteto por trás de cada projeto.</h2><p>Antes do traço, existe a escuta. O escritório une rigor técnico e sensibilidade estética para desenhar espaços que funcionem no dia a dia e tenham identidade própria.</p><a class="text-link" href="https://www.celsonicacioarquitetura.com.br/about">Sobre o escritório ↗</a></div>
 </section>
