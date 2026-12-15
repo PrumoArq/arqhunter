@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benincasa Arquitetura e Design · Escritório de Arquitetura e Interiores em Salto/SP desde 1987</title>
+<meta name="description" content="Escritório de arquitetura e design de interiores em Salto/SP, fundado em 1987. Projetos residenciais e comerciais exclusivos, com neuroarquitetura e biofilia. Nota 5,0 no Google.">
+<meta name="theme-color" content="#0b0b0b">
+<meta name="arqhunter-criado" content="2026-12-15">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://wsrv.nl">
+<link rel="preload" as="image" media="(max-width:760px)" href="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/08/San-Diego-09-scaled.jpg&w=640&h=900&fit=cover&output=webp&q=52" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width:761px)" href="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/08/San-Diego-09-scaled.jpg&w=1440&h=850&fit=cover&output=webp&q=56" fetchpriority="high">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
+<style>
+:root{--bg:#0b0b0b;--bg2:#141414;--card:#1b1b1b;--ink:#f4f2ef;--muted:#b3afa9;--line:rgba(255,255,255,.12);--orange:#e4801e;--orange-d:#c96b10;--cream:#ececed;--cream-ink:#141414;
+  --font:"Work Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--ease:cubic-bezier(.2,.7,.2,1);
+  --wrap:1280px;--pad:clamp(20px,4vw,40px);--sec:clamp(80px,11vw,140px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.65;font-weight:300;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:var(--pad)}
+h1,h2,h3{font-weight:400;line-height:1.06;letter-spacing:-.02em}
+h1{font-size:clamp(2.6rem,6.6vw,5.4rem)}
+h2{font-size:clamp(2rem,4.4vw,3.6rem)}
+h3{font-size:1.3rem;font-weight:400}
+.k{display:block;font-size:.74rem;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--orange);margin-bottom:1rem}
+.lead{color:var(--muted);font-size:1.06rem;max-width:34rem}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.5rem;border-radius:99px;font-size:.78rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn--o{background:var(--orange);color:#fff}.btn--o:hover{background:var(--orange-d)}
+.btn--g{border:1px solid rgba(255,255,255,.45);color:#fff}.btn--g:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.ul{display:inline-flex;align-items:center;gap:.45rem;border-bottom:1px solid currentColor;padding-bottom:3px;font-size:.9rem;transition:gap .25s}
+.ul:hover{gap:.8rem}
+
+/* nav */
+.nav{position:fixed;inset:14px 0 auto;z-index:50;pointer-events:none}
+.nav__in{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;height:64px;padding:0 10px 0 22px;border-radius:99px;background:rgba(11,11,11,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);transition:background .3s}
+.nav.solid .nav__in{background:rgba(11,11,11,.9)}
+.logo{display:block;line-height:0}
+.logo img{width:150px;height:auto}
+.nav__links{display:flex;align-items:center;gap:1.8rem;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.nav__links a{opacity:.8;transition:opacity .2s,color .2s}.nav__links a:hover{opacity:1;color:var(--orange)}
+.nav__links .btn{opacity:1;padding:.75rem 1.2rem;font-size:.72rem}.nav__links .btn:hover{color:#fff}
+.burger{display:none;background:none;border:0;width:46px;height:46px;cursor:pointer;color:#fff}
+.burger span{display:block;width:22px;height:1.5px;background:currentColor;margin:6px auto;transition:.3s}
+
+/* hero: do croqui à foto */
+.hero{position:relative;height:100svh;min-height:620px;max-height:1000px;overflow:hidden;display:grid;align-items:end;isolation:isolate}
+.hero__media,.hero__sketch{position:absolute;inset:0;z-index:-2}
+.hero__media img,.hero__sketch img{width:100%;height:100%;object-fit:cover}
+.hero__media img{animation:settle 9s var(--ease) both}
+.hero__sketch{z-index:-1;background:#f3f1ec;animation:wipe 1.6s 1.4s var(--ease) both}
+.hero__sketch .s1{filter:grayscale(1) contrast(1.15) brightness(1.05)}
+.hero__sketch .s2{position:absolute;inset:0;filter:grayscale(1) invert(1) blur(1.6px);mix-blend-mode:color-dodge}
+@keyframes wipe{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
+@keyframes settle{from{transform:scale(1.08)}to{transform:none}}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,11,11,.55),rgba(11,11,11,.05) 35%,rgba(11,11,11,.35) 60%,rgba(11,11,11,.92))}
+.hero__txt{position:relative;z-index:1;padding-bottom:clamp(40px,7vw,84px)}
+.hero h1{max-width:12ch}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero .k,.hero p{text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.hero p{color:#e6e2dc;max-width:33rem;margin:1.3rem 0 2rem;font-size:1.06rem}
+.hero__cta{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center}
+.hero__foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:clamp(36px,5vw,56px);padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.2);font-size:.86rem;color:#d4d0ca}
+.stars{color:var(--orange);letter-spacing:.12em}
+
+/* números */
+.nums{background:var(--cream);color:var(--cream-ink);padding:clamp(56px,8vw,96px) 0}
+.nums__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.num{border-top:1px solid rgba(20,20,20,.2);padding-top:1.1rem}
+.num strong{display:block;font-size:clamp(2.4rem,4.6vw,3.8rem);font-weight:300;line-height:1;letter-spacing:-.03em}
+.num strong small{font-size:.45em;color:var(--orange-d);margin-left:.15em}
+.num>span{display:block;margin-top:.6rem;font-size:.92rem;color:#55524e}
+
+/* projetos: split com texto fixo */
+.split{padding:var(--sec) 0}
+.split__grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,6vw,96px);align-items:start}
+.split__txt{position:sticky;top:120px}
+.split__txt h2{margin-bottom:1.4rem}
+.steps{margin:2.2rem 0 2.4rem;display:grid;gap:0}
+.steps li{list-style:none;display:flex;gap:16px;align-items:baseline;border-top:1px solid var(--line);padding:16px 0;color:var(--muted);transition:color .4s}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps li b{font-weight:500;font-size:.7rem;letter-spacing:.2em;color:#6d6a66;transition:color .4s}
+.steps li.on{color:#fff}.steps li.on b{color:var(--orange)}
+.cats{display:grid;gap:clamp(40px,6vw,72px)}
+.cat__img{overflow:hidden;border-radius:18px;aspect-ratio:5/4;background:var(--card)}
+.cat__img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.cat:hover .cat__img img{transform:scale(1.04)}
+.cat h3{font-size:1.6rem;margin:1.2rem 0 .5rem}
+.cat p{color:var(--muted);font-size:.98rem;margin-bottom:.9rem}
+.cat .names{font-size:.84rem;color:#8d8984;margin-bottom:1.1rem}
+
+/* mostras */
+.shows{padding:0 0 var(--sec)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;margin-bottom:clamp(32px,5vw,52px)}
+.shows__grid{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:auto auto;gap:18px}
+.show{position:relative;border-radius:18px;overflow:hidden;background:var(--card)}
+.show--ba{grid-row:span 2}
+.show img{width:100%;height:100%;object-fit:cover}
+.show figcaption{position:absolute;left:18px;bottom:16px;right:18px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.show figcaption b{display:block;font-weight:400;font-size:1.2rem}
+.show figcaption small{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--orange)}
+.show::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.7));pointer-events:none;z-index:1}
+.show:not(.show--ba){aspect-ratio:16/11}
+.ba{position:relative;height:100%;min-height:420px}
+.ba img{position:absolute;inset:0}
+.ba .before{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:3;margin:0}
+.ba__bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;z-index:2;transform:translateX(-1px);pointer-events:none}
+.ba__bar::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:1rem;letter-spacing:.2em}
+.ba__lbl{position:absolute;top:16px;z-index:2;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;background:rgba(0,0,0,.55);padding:.35rem .7rem;border-radius:99px;pointer-events:none}
+.ba__lbl.l{left:16px}.ba__lbl.r{right:16px}
+
+/* imersão */
+.imm{position:relative;min-height:min(110svh,960px);overflow:hidden;display:grid;place-items:center;text-align:center;padding:var(--sec) 0}
+.imm>img{position:absolute;inset:0;width:100%;height:120%;object-fit:cover;will-change:transform}
+.imm::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(var(--bg),rgba(11,11,11,.45) 25%,rgba(11,11,11,.55) 70%,var(--bg))}
+.imm__txt{position:relative;z-index:2;max-width:880px;padding:0 var(--pad)}
+.imm__txt h2{font-size:clamp(2.2rem,5.8vw,4.6rem);margin-bottom:1.3rem}
+.imm__txt p{color:#dcd8d2;max-width:36rem;margin:0 auto}
+.pills{display:flex;justify-content:center;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
+.pills span{border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:.4rem 1rem;font-size:.82rem;background:rgba(11,11,11,.3)}
+
+/* tour 360 */
+.tour{padding:var(--sec) 0}
+.tour__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tcard{display:block;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:border-color .3s,transform .4s var(--ease)}
+.tcard:hover{border-color:var(--orange);transform:translateY(-4px)}
+.tcard__img{position:relative;aspect-ratio:5/4;overflow:hidden}
+.tcard__img img{width:100%;height:100%;object-fit:cover}
+.tcard__img::after{content:"360°";position:absolute;top:14px;left:14px;background:var(--orange);color:#fff;font-size:.72rem;font-weight:500;letter-spacing:.12em;padding:.35rem .7rem;border-radius:99px}
+.tcard__b{padding:1.1rem 1.3rem 1.3rem;display:flex;justify-content:space-between;align-items:flex-end;gap:1rem}
+.tcard__b b{display:block;font-weight:400;font-size:1.08rem}
+.tcard__b small{color:var(--muted);font-size:.85rem}
+.tcard__b i{font-style:normal;color:var(--orange);font-size:1.3rem}
+
+/* quem somos + galeria em movimento */
+.about{padding:0 0 var(--sec)}
+.about__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,90px);align-items:center}
+.about p+p{margin-top:1rem}
+.about .lead{margin:1.4rem 0 1rem}
+.marq{display:grid;grid-template-columns:1fr 1fr;gap:14px;height:min(680px,80vh);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.marq__col{display:grid;gap:14px;align-content:start;animation:mq 40s linear infinite}
+.marq__col:nth-child(2){animation-direction:reverse;animation-duration:46s}
+.marq:hover .marq__col{animation-play-state:paused}
+.marq img{border-radius:14px;width:100%;aspect-ratio:4/5;object-fit:cover}
+@keyframes mq{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+
+/* equipe */
+.team{padding:var(--sec) 0;background:var(--bg2)}
+.leaders{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);margin-bottom:clamp(40px,6vw,72px)}
+.leader{display:grid;grid-template-columns:200px 1fr;gap:1.6rem;align-items:start}
+.leader img{border-radius:16px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.leader h3{font-size:1.6rem}
+.leader .role{display:block;color:var(--orange);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin:.4rem 0 .2rem}
+.leader .cau{display:block;color:#8d8984;font-size:.8rem;margin-bottom:.9rem}
+.leader p{color:var(--muted);font-size:.96rem}
+.leader blockquote{margin-top:1rem;border-left:2px solid var(--orange);padding-left:1rem;font-size:1rem;color:#e6e2dc;font-style:italic}
+.crew{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mate{display:grid;grid-template-columns:92px 1fr;gap:1rem;align-items:center;border-top:1px solid var(--line);padding-top:1.1rem}
+.mate img{border-radius:12px;aspect-ratio:1;object-fit:cover;width:92px}
+.mate b{display:block;font-weight:400;font-size:1.08rem}
+.mate span{display:block;color:#8d8984;font-size:.82rem;line-height:1.5}
+
+/* depoimentos */
+.rev{padding:var(--sec) 0}
+.rev__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.quote{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.8rem;display:flex;flex-direction:column;gap:1.2rem}
+.quote p{color:#dedad4;font-size:1rem}
+.quote footer{margin-top:auto;font-size:.9rem;color:var(--muted)}
+.quote footer b{display:block;color:#fff;font-weight:500}
+.score{display:flex;align-items:center;gap:1rem}
+.score strong{font-size:3.2rem;font-weight:300;line-height:1}
+
+/* faq */
+.faq{padding:0 0 var(--sec)}
+.faq__grid{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(28px,6vw,90px);align-items:start}
+.acc details{border-top:1px solid var(--line)}
+.acc details:last-child{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;padding:1.25rem 0;font-size:1.12rem}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";color:var(--orange);font-size:1.4rem;line-height:1;transition:transform .3s}
+.acc details[open] summary::after{transform:rotate(45deg)}
+.acc details p{color:var(--muted);padding-bottom:1.3rem;max-width:44rem}
+
+/* contato */
+.cta{position:relative;isolation:isolate;padding:var(--sec) 0;overflow:hidden}
+.cta>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.cta::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,11,11,.95),rgba(11,11,11,.7))}
+.cta__grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,6vw,80px);align-items:end}
+.cta__alt{display:grid;gap:.5rem;margin-top:1.8rem;color:#dcd8d2}
+.cta__alt a:hover{color:var(--orange)}
+.form{background:rgba(20,20,20,.85);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,34px);display:grid;gap:.9rem;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.form h3{font-size:1.4rem;margin-bottom:.2rem}
+.form input,.form select{font:inherit;font-size:1rem;background:transparent;color:#fff;border:0;border-bottom:1px solid rgba(255,255,255,.3);padding:.7rem 0;border-radius:0;width:100%}
+.form select option{color:#111}
+.form input::placeholder{color:#9a958f}
+.form input:focus,.form select:focus{outline:0;border-color:var(--orange)}
+.form button{border:0;cursor:pointer;font-family:inherit;justify-content:center;margin-top:.6rem}
+
+/* rodapé */
+.footer{padding:clamp(56px,8vw,90px) 0 1.6rem;border-top:1px solid var(--line)}
+.footer__grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:2rem}
+.footer .fh{font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--orange);margin-bottom:1rem}
+.footer li{list-style:none;margin-bottom:.45rem;font-size:.95rem;color:#cfcbc5}
+.footer a:hover{color:var(--orange)}
+.footer address{font-style:normal;font-size:.95rem;color:#cfcbc5}
+.footer__about{font-size:.92rem;color:var(--muted);margin-top:1rem;max-width:19rem}
+.giant{font-size:clamp(3.6rem,15.5vw,14rem);font-weight:300;letter-spacing:-.04em;line-height:.85;margin:clamp(48px,7vw,90px) 0 1.6rem;white-space:nowrap;color:#fff}
+.giant span{color:var(--orange)}
+.footer__bar{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#8d8984;border-top:1px solid var(--line);padding-top:1.2rem}
+.footer__bar div{display:flex;gap:1.4rem}
+
+.wa{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 28px rgba(0,0,0,.35);transition:transform .25s;color:#fff}
+.wa:hover{transform:scale(1.07)}.wa svg{width:30px;height:30px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+@media (max-width:1000px){
+  .leaders{grid-template-columns:1fr}
+  .crew{grid-template-columns:1fr 1fr}
+  .footer__grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .nav{inset:10px 0 auto}
+  .nav__links{display:none}.burger{display:block}
+  .nav.open .nav__in{border-radius:22px}
+  .nav.open .nav__links{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;top:72px;left:var(--pad);right:var(--pad);background:rgba(11,11,11,.96);border:1px solid var(--line);border-radius:20px;padding:.6rem 1.2rem 1.2rem}
+  .nav.open .nav__links a{padding:.95rem 0;border-bottom:1px solid var(--line)}
+  .nav.open .nav__links .btn{margin-top:1rem;justify-content:center;border:0;padding:1rem}
+  .nav.open .burger span:first-child{transform:translateY(3.75px) rotate(45deg)}.nav.open .burger span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+  .hero{height:auto;min-height:100svh;max-height:none;padding-top:120px}
+  .hero::after{background:linear-gradient(180deg,rgba(11,11,11,.7),rgba(11,11,11,.5) 35%,rgba(11,11,11,.62) 60%,rgba(11,11,11,.95))}
+  .nums__grid{grid-template-columns:1fr 1fr;row-gap:28px}
+  .split__grid,.about__grid,.faq__grid,.cta__grid{grid-template-columns:1fr}
+  .split__txt{position:static}
+  .shows__grid{grid-template-columns:1fr}
+  .show--ba{grid-row:auto}
+  .ba{min-height:0;aspect-ratio:4/3;height:auto}
+  .tour__grid,.rev__grid{grid-template-columns:1fr}
+  .marq{height:520px}
+}
+@media (max-width:560px){
+  .logo img{width:128px}
+  .leader{grid-template-columns:1fr}
+  .leader img{max-width:260px}
+  .crew{grid-template-columns:1fr}
+  .footer__grid{grid-template-columns:1fr}
+  .hero__foot{font-size:.8rem}.hero__foot>span{display:none}
+  .footer{padding-bottom:92px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.rv{opacity:1;transform:none;transition:none}.hero__media img,.marq__col{animation:none}.hero__sketch{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.7 14.3c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.5-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap"><div class="nav__in">
+    <a href="#topo" class="logo" aria-label="Benincasa Arquitetura e Design, início"><img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/02/logotipo-benincasa-arquitetura-e-design.png&output=webp&q=90" width="262" height="63" alt="Benincasa Arquitetura e Design"></a>
+    <nav class="nav__links" aria-label="Menu"><a href="#projetos">Projetos</a><a href="#mostras">Mostras</a><a href="#tour">Tour 360</a><a href="#quem-somos">Quem somos</a><a class="btn btn--o" href="#contato">Contato</a></nav>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+  </div></div>
+</header>
+
+<main id="topo">
+<section class="hero">
+  <div class="hero__media">
+    <picture>
+      <source media="(max-width:760px)" srcset="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/08/San-Diego-09-scaled.jpg&w=640&h=900&fit=cover&output=webp&q=52" width="640" height="900">
+      <img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/08/San-Diego-09-scaled.jpg&w=1440&h=850&fit=cover&output=webp&q=56" width="1440" height="850" fetchpriority="high" alt="Residência com piscina, deck de madeira e jardim, projeto de arquitetura Benincasa">
+    </picture>
+  </div>
+  <div class="hero__sketch" aria-hidden="true">
+    <picture><source media="(max-width:760px)" srcset="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/08/San-Diego-09-scaled.jpg&w=640&h=900&fit=cover&output=webp&q=52"><img class="s1" src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/08/San-Diego-09-scaled.jpg&w=1440&h=850&fit=cover&output=webp&q=56" alt=""></picture>
+    <picture><source media="(max-width:760px)" srcset="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/08/San-Diego-09-scaled.jpg&w=640&h=900&fit=cover&output=webp&q=52"><img class="s2" src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/08/San-Diego-09-scaled.jpg&w=1440&h=850&fit=cover&output=webp&q=56" alt=""></picture>
+  </div>
+  <div class="wrap hero__txt">
+    <span class="k">Arquitetura e Design · Salto/SP · desde 1987</span>
+    <h1>Arquitetura que vira <em>sentimento</em></h1>
+    <p>Projetos residenciais e comerciais exclusivos, sem fórmulas prontas: equilíbrio e sofisticação atemporal para traduzir a identidade e o bem-estar de quem vive cada espaço.</p>
+    <div class="hero__cta">
+      <a class="btn btn--o" href="https://wa.me/5511995844593?text=Ol%C3%A1!%20Vim%20atrav%C3%A9s%20do%20site%20da%20Benincasa%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Fale com a Benincasa</a>
+      <a class="btn btn--g" href="#projetos">Ver projetos</a>
+    </div>
+    <div class="hero__foot"><a href="https://maps.google.com/?cid=13885719823815087710" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span>&nbsp; 5,0 · 20 avaliações no Google</a><span>Liderança de duas gerações · Tânia e Yanny Benincasa</span></div>
+  </div>
+</section>
+
+<section class="nums" aria-label="Números do escritório">
+  <div class="wrap nums__grid">
+    <div class="num rv"><strong class="cnt" data-to="1987" data-plain="1">1987</strong><span>ano de fundação do escritório</span></div>
+    <div class="num rv d1"><strong>~<span class="cnt" data-to="40">40</span><small>anos</small></strong><span>de trajetória em arquitetura</span></div>
+    <div class="num rv d2"><strong><span class="cnt" data-to="5" data-dec="1">5,0</span><small>★</small></strong><span>nota em 20 avaliações no Google</span></div>
+    <div class="num rv d3"><strong>2<small>gerações</small></strong><span>unindo tradição e inovação</span></div>
+  </div>
+</section>
+
+<section class="split" id="projetos">
+  <div class="wrap split__grid">
+    <div class="split__txt rv">
+      <span class="k">Projetos</span>
+      <h2>Equilíbrio e sofisticação atemporal</h2>
+      <p class="lead">Criamos espaços que traduzem intenção em cada escolha, da luz à sombra, do todo ao detalhe.</p>
+      <ol class="steps" id="steps">
+        <li class="on"><b>01</b>Arquitetura residencial</li>
+        <li><b>02</b>Design de interiores residencial</li>
+        <li><b>03</b>Arquitetura e interiores comercial</li>
+      </ol>
+      <a class="btn btn--o" href="https://wa.me/5511995844593?text=Ol%C3%A1!%20Gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Quero um projeto assim</a>
+    </div>
+    <div class="cats">
+      <article class="cat rv" data-i="0">
+        <div class="cat__img"><img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/07/Residencial-Salto-01-scaled.jpg&w=900&h=720&fit=cover&output=webp&q=58" width="900" height="720" loading="lazy" decoding="async" alt="Fachada de residência contemporânea em Salto com volumes claros, brises e jardim"></div>
+        <h3>Arquitetura residencial</h3>
+        <p>Casas pensadas para atravessar o tempo, com iluminação natural, circulação fluida e materiais escolhidos com intenção.</p>
+        <p class="names">Residências · Piscina e área gourmet · Habitação coletiva</p>
+        <a class="ul" href="https://benincasa.arq.br/arquitetura-residencial" target="_blank" rel="noopener">Ver projetos residenciais →</a>
+      </article>
+      <article class="cat rv" data-i="1">
+        <div class="cat__img"><img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/08/Cordoba-01-1.jpg&w=900&h=720&fit=cover&output=webp&q=58" width="900" height="720" loading="lazy" decoding="async" alt="Cozinha integrada com marcenaria em madeira, bancada clara e plantas"></div>
+        <h3>Design de interiores residencial</h3>
+        <p>Ambientes que acolhem e revelam pertencimento, com a personalidade de cada família em cada detalhe.</p>
+        <p class="names">Córdoba · Cancun · Bangalore · Kyoto · Chalet Belgrano · Frankfurt · Milão e outros</p>
+        <a class="ul" href="https://benincasa.arq.br/design-interiores-residencial/" target="_blank" rel="noopener">Ver projetos de interiores →</a>
+      </article>
+      <article class="cat rv" data-i="2">
+        <div class="cat__img"><img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/09/01-projeto-arquitetura-comercial-benincasa-restaurantescalletsalto-01.jpg&w=900&h=720&fit=cover&output=webp&q=58" width="900" height="720" loading="lazy" decoding="async" alt="Fachada noturna do Restaurante e Pizzaria Scallet em Salto, projeto Benincasa"></div>
+        <h3>Arquitetura e interiores comercial</h3>
+        <p>Restaurantes, salões, consultórios e escritórios com identidade própria e espaços que funcionam para o negócio.</p>
+        <p class="names">Restaurante Scallet · Salão Diamond · Padoca Dedo de Moça · Vila Café e Doceria · Lievito Bar · Duas Cerejas e outros</p>
+        <a class="ul" href="https://benincasa.arq.br/arquitetura-comercial" target="_blank" rel="noopener">Ver projetos comerciais →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="shows" id="mostras">
+  <div class="wrap">
+    <div class="head rv"><div><span class="k">Mostras</span><h2>Espaços que contam histórias</h2></div><p class="lead">Ambientes assinados pela Benincasa na Indaiatuba Decor e na Itu Decor.</p></div>
+    <div class="shows__grid">
+      <figure class="show show--ba rv">
+        <div class="ba" id="ba">
+          <img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/08/projeto-arquitetura-comercial-reforma-benincasa-indaiatubadecorcasadechaecafe-01depois.jpg&w=900&h=760&fit=cover&output=webp&q=58" width="900" height="760" loading="lazy" decoding="async" alt="Casa de Chá e Café depois da reforma, Indaiatuba Decor">
+          <img class="before" src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/08/projeto-arquitetura-comercial-reforma-benincasa-indaiatubadecorcasadechaecafe-01-antes.jpg&w=900&h=760&fit=cover&output=webp&q=55" width="900" height="760" loading="lazy" decoding="async" alt="Casa de Chá e Café antes da reforma">
+          <span class="ba__bar" aria-hidden="true"></span><span class="ba__lbl l">Antes</span><span class="ba__lbl r">Depois</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois">
+        </div>
+        <figcaption><span><small>Indaiatuba Decor</small><b>Casa de Chá e Café</b></span></figcaption>
+      </figure>
+      <figure class="show rv d1"><img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/08/01-9.jpg&w=640&h=440&fit=cover&output=webp&q=58" width="640" height="440" loading="lazy" decoding="async" alt="Ambiente Hobby dos Donos da Casa na Itu Decor, com quadros e iluminação cênica"><figcaption><span><small>Itu Decor</small><b>Hobby dos Donos da Casa</b></span></figcaption></figure>
+      <figure class="show rv d2"><img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/08/projeto-decoracao-residencial-benincasa-quartodosnetosgemeos-01.jpg&w=640&h=440&fit=cover&output=webp&q=58" width="640" height="440" loading="lazy" decoding="async" alt="Quarto dos netos gêmeos na Itu Decor, colorido e lúdico"><figcaption><span><small>Itu Decor</small><b>Quarto dos netos gêmeos</b></span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="imm" aria-label="Nossa forma de projetar">
+  <img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/08/01-Bar-e-piscina.jpg&w=1600&h=1100&fit=cover&output=webp&q=52" width="1600" height="1100" loading="lazy" decoding="async" alt="" id="immImg">
+  <div class="imm__txt">
+    <span class="k rv">Nossa forma de projetar</span>
+    <h2 class="rv">Mais do que estética, projetamos sensações</h2>
+    <p class="rv d1">Aplicando conceitos de neuroarquitetura e biofilia, combinamos iluminação natural, circulação fluida e materiais intencionais para criar espaços atemporais que reduzem o estresse, acolhem e melhoram a qualidade de vida.</p>
+    <div class="pills rv d2"><span>Neuroarquitetura</span><span>Biofilia</span><span>Light design</span><span>Projetos personalizados</span></div>
+  </div>
+</section>
+
+<section class="tour" id="tour">
+  <div class="wrap">
+    <div class="head rv"><div><span class="k">Tour virtual</span><h2>Uma imersão 360 graus</h2></div><p class="lead">Mergulhe nos projetos da Benincasa: espaços que acolhem e revelam pertencimento.</p></div>
+    <div class="tour__grid">
+      <a class="tcard rv" href="https://benincasa.arq.br/tour/monte-belo/virtualtour.html" target="_blank" rel="noopener"><div class="tcard__img"><img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/03/casa-milan.png&w=520&h=416&fit=cover&output=webp&q=58" width="520" height="416" loading="lazy" decoding="async" alt="Sala de estar do projeto Casa Milan"></div><div class="tcard__b"><span><b>Living and home</b><small>Casa Milan · Italy</small></span><i>↗</i></div></a>
+      <a class="tcard rv d1" href="https://benincasa.arq.br/tour/itu-casa-decor/virtualtour.html" target="_blank" rel="noopener"><div class="tcard__img"><img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/03/bemestarcasal.png&w=520&h=416&fit=cover&output=webp&q=58" width="520" height="416" loading="lazy" decoding="async" alt="Quarto e bem-estar do casal"></div><div class="tcard__b"><span><b>Quarto e bem-estar do casal</b><small>Hobby dos donos da casa</small></span><i>↗</i></div></a>
+      <a class="tcard rv d2" href="https://benincasa.arq.br/tour/indaia/virtualtour.html" target="_blank" rel="noopener"><div class="tcard__img"><img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/03/quartobebe-1.png&w=520&h=416&fit=cover&output=webp&q=58" width="520" height="416" loading="lazy" decoding="async" alt="Quarto do bebê em tons suaves"></div><div class="tcard__b"><span><b>Quarto do bebê</b><small>Casa Frankfurt · Germany</small></span><i>↗</i></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="quem-somos">
+  <div class="wrap about__grid">
+    <div class="rv">
+      <span class="k">Quem somos</span>
+      <h2>Benincasa é arquitetura que vira sentimento</h2>
+      <p class="lead">Fundada em 1987, a Benincasa Arquitetura e Design soma quase quatro décadas de trajetória pautada pela ética, rigor técnico e projetos personalizados que atravessam o tempo.</p>
+      <p style="color:var(--muted)">Hoje, o escritório une a solidez de sua história ao olhar contemporâneo de Yanny Benincasa, numa liderança de duas gerações que combina tradição, tecnologia e inovação.</p>
+      <p style="color:var(--muted)">Com foco em soluções exclusivas, sem fórmulas prontas, alia sofisticação, funcionalidade e sensibilidade. Mais do que projetar, conduz uma jornada transparente e próxima, criando ambientes atemporais com propósito e significado duradouro.</p>
+    </div>
+    <div class="marq rv d1" aria-label="Galeria de projetos">
+      <div class="marq__col">
+        <img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/08/ReginaldoPatricia-BenincasaArq-credito@zehcastedo-10.jpg&w=420&h=525&fit=cover&output=webp&q=55" width="420" height="525" loading="lazy" decoding="async" alt="Banheiro com bancada esculpida e plantas">
+        <img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/08/Cancun-01-Area-Gourmet.jpg&w=420&h=525&fit=cover&output=webp&q=55" width="420" height="525" loading="lazy" decoding="async" alt="Área gourmet com bar e iluminação azul">
+        <img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/08/01-Area-social.jpg&w=420&h=525&fit=cover&output=webp&q=55" width="420" height="525" loading="lazy" decoding="async" alt="Área social integrada com painel vazado">
+        <img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/09/Salao-Diamond-01.jpg&w=420&h=525&fit=cover&output=webp&q=55" width="420" height="525" loading="lazy" decoding="async" alt="Salão de beleza Diamond com cadeiras brancas">
+        <img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/08/Benincasa-CentralParque-credito@zehcastedo-22-1.jpg&w=420&h=525&fit=cover&output=webp&q=55" width="420" height="525" loading="lazy" decoding="async" alt="Residência com volume em madeira e gramado">
+        <img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/08/02-Bar-e-piscina.jpg&w=420&h=525&fit=cover&output=webp&q=55" width="420" height="525" loading="lazy" decoding="async" alt="Bar com vista para a piscina">
+        <img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/08/ReginaldoPatricia-BenincasaArq-credito@zehcastedo-10.jpg&w=420&h=525&fit=cover&output=webp&q=55" width="420" height="525" loading="lazy" decoding="async" alt="" aria-hidden="true">
+        <img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/08/Cancun-01-Area-Gourmet.jpg&w=420&h=525&fit=cover&output=webp&q=55" width="420" height="525" loading="lazy" decoding="async" alt="" aria-hidden="true">
+        <img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/08/01-Area-social.jpg&w=420&h=525&fit=cover&output=webp&q=55" width="420" height="525" loading="lazy" decoding="async" alt="" aria-hidden="true">
+        <img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/09/Salao-Diamond-01.jpg&w=420&h=525&fit=cover&output=webp&q=55" width="420" height="525" loading="lazy" decoding="async" alt="" aria-hidden="true">
+        <img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/08/Benincasa-CentralParque-credito@zehcastedo-22-1.jpg&w=420&h=525&fit=cover&output=webp&q=55" width="420" height="525" loading="lazy" decoding="async" alt="" aria-hidden="true">
+        <img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/08/02-Bar-e-piscina.jpg&w=420&h=525&fit=cover&output=webp&q=55" width="420" height="525" loading="lazy" decoding="async" alt="" aria-hidden="true">
+      </div>
+      <div class="marq__col">
+        <img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/08/ReginaldoPatricia-BenincasaArq-credito@zehcastedo-13.jpg&w=420&h=525&fit=cover&output=webp&q=55" width="420" height="525" loading="lazy" decoding="async" alt="Quarto de casal com cabeceira clara e iluminação suave">
+        <img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/08/San-Diego-09-scaled.jpg&w=420&h=525&fit=cover&output=webp&q=55" width="420" height="525" loading="lazy" decoding="async" alt="Piscina e deck de residência">
+        <img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/09/Salao-Toque-Final-fachada-01.jpg&w=420&h=525&fit=cover&output=webp&q=55" width="420" height="525" loading="lazy" decoding="async" alt="Fachada do Salão Toque Final com brises e jardim">
+        <img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/08/02-Area-social.jpg&w=420&h=525&fit=cover&output=webp&q=55" width="420" height="525" loading="lazy" decoding="async" alt="Sala de estar com sofá claro e painel de madeira">
+        <img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/09/projeto-arquitetura-comercial-benincasa-edificio-01.jpg&w=420&h=525&fit=cover&output=webp&q=55" width="420" height="525" loading="lazy" decoding="async" alt="Prédio comercial com fachada de vidro">
+        <img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/09/Clipboard_09-18-2026_012.jpg&w=420&h=525&fit=cover&output=webp&q=55" width="420" height="525" loading="lazy" decoding="async" alt="Fachada residencial com pedra e madeira">
+        <img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/08/ReginaldoPatricia-BenincasaArq-credito@zehcastedo-13.jpg&w=420&h=525&fit=cover&output=webp&q=55" width="420" height="525" loading="lazy" decoding="async" alt="" aria-hidden="true">
+        <img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/08/San-Diego-09-scaled.jpg&w=420&h=525&fit=cover&output=webp&q=55" width="420" height="525" loading="lazy" decoding="async" alt="" aria-hidden="true">
+        <img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/09/Salao-Toque-Final-fachada-01.jpg&w=420&h=525&fit=cover&output=webp&q=55" width="420" height="525" loading="lazy" decoding="async" alt="" aria-hidden="true">
+        <img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/08/02-Area-social.jpg&w=420&h=525&fit=cover&output=webp&q=55" width="420" height="525" loading="lazy" decoding="async" alt="" aria-hidden="true">
+        <img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/09/projeto-arquitetura-comercial-benincasa-edificio-01.jpg&w=420&h=525&fit=cover&output=webp&q=55" width="420" height="525" loading="lazy" decoding="async" alt="" aria-hidden="true">
+        <img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/09/Clipboard_09-18-2026_012.jpg&w=420&h=525&fit=cover&output=webp&q=55" width="420" height="525" loading="lazy" decoding="async" alt="" aria-hidden="true">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="team" aria-label="Equipe">
+  <div class="wrap">
+    <div class="head rv"><div><span class="k">Equipe</span><h2>Quem assina cada projeto</h2></div><p class="lead">Arquitetas registradas no CAU/SP, com formação em neuroarquitetura, design de interiores e light design.</p></div>
+    <div class="leaders">
+      <article class="leader rv">
+        <img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/05/FOTO-TANIA-e1777900253765.png&w=400&h=500&fit=cover&a=top&output=webp&q=60" width="400" height="500" loading="lazy" decoding="async" alt="Arquiteta Tânia Benincasa, fundadora">
+        <div><h3>Tânia Benincasa</h3><span class="role">Arquiteta fundadora e co-CEO</span><span class="cau">CAU/SP A139.963 · PUC Campinas · Pós em Neuroarquitetura e Light Design</span>
+          <p>Fundou a Benincasa em 1987, numa trajetória guiada por ética, rigor técnico e sensibilidade. Seu maior reconhecimento está nas relações de confiança construídas ao longo de décadas, com clientes fiéis que atravessam gerações.</p>
+          <blockquote>“Cada espaço, cada detalhe… tudo foi pensado para acolher e proporcionar bem-estar.”</blockquote></div>
+      </article>
+      <article class="leader rv d1">
+        <img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/02/YANNY-BENINCASA-DIVULGACAO-e1772030444499.jpeg&w=400&h=500&fit=cover&a=top&output=webp&q=60" width="400" height="500" loading="lazy" decoding="async" alt="Arquiteta Yanny Benincasa, sócia">
+        <div><h3>Yanny Benincasa</h3><span class="role">Arquiteta sócia e co-CEO</span><span class="cau">CAU/SP A2.548.844 · PUC Campinas</span>
+          <p>Para Yanny, a arquitetura começa nas pessoas. Com escuta genuína e foco em comportamento, bem-estar e no morar contemporâneo, alia estética, tecnologia e funcionalidade.</p>
+          <blockquote>“Projetar é transformar sonhos em espaços que contam histórias.”</blockquote></div>
+      </article>
+    </div>
+    <div class="crew">
+      <div class="mate rv"><img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/08/Ana-Flavia-Vaz-Arquiteta.jpg&w=184&h=184&fit=cover&a=top&output=webp&q=60" width="184" height="184" loading="lazy" decoding="async" alt="Arquiteta Ana Flávia Vaz"><div><b>Ana Flávia Vaz</b><span>Arquiteta · CAU/SP A335073-8<br>Arquitetura e Urbanismo pela UNISO</span></div></div>
+      <div class="mate rv d1"><img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/09/Taisa-imagem.png&w=184&h=184&fit=cover&a=top&output=webp&q=60" width="184" height="184" loading="lazy" decoding="async" alt="Arquiteta Taísa Ramos"><div><b>Taísa Ramos</b><span>Arquiteta · CAU/SP A34789-2<br>25 anos de Benincasa · Pós em Interiores e Neuroarquitetura</span></div></div>
+      <div class="mate rv d2"><img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/08/Giuliana-Souza-Arquiteta.jpg&w=184&h=184&fit=cover&a=top&output=webp&q=60" width="184" height="184" loading="lazy" decoding="async" alt="Arquiteta Giuliana Souza"><div><b>Giuliana Souza</b><span>Arquiteta · CAU/SP A295182-7<br>Arquitetura e Urbanismo pela CEUNSP</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="rev" aria-label="Depoimentos">
+  <div class="wrap">
+    <div class="head rv"><div><span class="k">Depoimentos</span><h2>O que nossos clientes dizem</h2></div>
+      <a class="score" href="https://maps.google.com/?cid=13885719823815087710" target="_blank" rel="noopener"><strong>5,0</strong><span><span class="stars" aria-hidden="true">★★★★★</span><br><span style="color:var(--muted);font-size:.9rem">20 avaliações no Google</span></span></a></div>
+    <div class="rev__grid">
+      <blockquote class="quote rv"><p>“Foi uma experiência fantástica projetar casa com a Equipe Benincasa. Foi elaborado com muita sensibilidade e bom gosto. Ela me atendeu com muita paciência, atenção e respeito. O projeto final ficou lindo e maravilhoso.”</p><footer><b>Isamu Hamahiga</b>Cliente</footer></blockquote>
+      <blockquote class="quote rv d1"><p>“A equipe Benincasa está conosco há algum tempo, foram alguns projetos, realizados desde a concepção até a execução. A sensibilidade, a paciência e o profissionalismo com que lidam com todas as etapas nos passa confiança e um resultado exatamente como aquele desejado!”</p><footer><b>Ariane Tupinambá</b>Cliente</footer></blockquote>
+      <blockquote class="quote rv d2"><p>“Atendimento personalizado, projetos com criatividade e identidade, profissionais atentas às tendências mas que priorizam a personalidade dos clientes. Eu AMO!”</p><footer><b>Cinthia Maceron Stephani</b>Cliente</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="faq" aria-label="Perguntas frequentes">
+  <div class="wrap faq__grid">
+    <div class="rv"><span class="k">Dúvidas</span><h2>Perguntas frequentes</h2><p class="lead" style="margin:1.2rem 0 1.6rem">Não achou a sua? Fale com a gente pelo WhatsApp.</p><a class="ul" href="https://wa.me/5511995844593?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20um%20projeto." target="_blank" rel="noopener">Perguntar no WhatsApp →</a></div>
+    <div class="acc rv d1">
+      <details open><summary>Quais projetos a Benincasa faz?</summary><p>Arquitetura residencial, design de interiores residencial e arquitetura e interiores comercial: casas, áreas gourmet, apartamentos, restaurantes, salões, consultórios, escritórios e edifícios.</p></details>
+      <details><summary>O que é neuroarquitetura e biofilia?</summary><p>São conceitos que usam luz natural, circulação, materiais e a presença da natureza para criar espaços que reduzem o estresse e melhoram a qualidade de vida de quem vive ou trabalha neles.</p></details>
+      <details><summary>Vocês atendem fora de Salto?</summary><p>O escritório fica no Centro de Salto/SP e tem projetos em toda a região, incluindo Itu e Indaiatuba. Fale com a gente para confirmar o seu endereço.</p></details>
+      <details><summary>Vocês acompanham até a execução?</summary><p>Conduzimos cada projeto de forma próxima e transparente, da concepção até a execução, como contam nossos clientes. Combinamos o escopo ideal para o seu caso.</p></details>
+      <details><summary>Como peço um orçamento?</summary><p>Chame no WhatsApp (11) 99584-4593, mande um e-mail para contato@benincasa.arq.br ou preencha o formulário abaixo.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contato">
+  <img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/03/001.jpg&w=1440&h=900&fit=cover&output=webp&q=50" width="1440" height="900" loading="lazy" decoding="async" alt="">
+  <div class="wrap cta__grid">
+    <div class="rv">
+      <span class="k">Contato</span>
+      <h2>Vamos conversar sobre o seu projeto?</h2>
+      <div class="cta__alt">
+        <a href="tel:+5511995844593">(11) 99584-4593</a>
+        <a href="mailto:contato@benincasa.arq.br">contato@benincasa.arq.br</a>
+        <span>Rua Monsenhor Couto, 228 · Centro · Salto/SP · 13320-210</span>
+        <a class="ul" style="justify-self:start;margin-top:.4rem" href="https://maps.google.com/?cid=13885719823815087710" target="_blank" rel="noopener">Ver no mapa →</a>
+      </div>
+    </div>
+    <form class="form rv d1" id="form">
+      <h3>Envie sua mensagem</h3>
+      <input name="nome" required autocomplete="name" placeholder="Seu nome" aria-label="Seu nome">
+      <select name="tipo" aria-label="Tipo de projeto"><option>Arquitetura residencial</option><option>Design de interiores</option><option>Projeto comercial</option><option>Outro assunto</option></select>
+      <input name="cidade" autocomplete="address-level2" placeholder="Sua cidade" aria-label="Sua cidade">
+      <button class="btn btn--o" type="submit"><svg aria-hidden="true"><use href="#wa"/></svg>Enviar pelo WhatsApp</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div><a href="#topo" class="logo" aria-label="Benincasa, voltar ao topo"><img src="https://wsrv.nl/?url=https://benincasa.arq.br/wp-content/uploads/2026/02/logotipo-benincasa-arquitetura-e-design.png&output=webp&q=90" width="262" height="63" loading="lazy" alt="Benincasa Arquitetura e Design"></a>
+        <p class="footer__about">Arquitetura e design de interiores em Salto/SP desde 1987.</p></div>
+      <div><p class="fh">Navegue</p><ul><li><a href="#projetos">Projetos</a></li><li><a href="#mostras">Mostras</a></li><li><a href="#tour">Tour 360</a></li><li><a href="#quem-somos">Quem somos</a></li></ul></div>
+      <div><p class="fh">Endereço</p><address>Rua Monsenhor Couto, 228<br>Centro · Salto/SP<br>CEP 13320-210</address></div>
+      <div><p class="fh">Contato</p><ul><li><a href="https://wa.me/5511995844593?text=Ol%C3%A1!%20Vim%20pelo%20site." target="_blank" rel="noopener">WhatsApp (11) 99584-4593</a></li><li><a href="mailto:contato@benincasa.arq.br">contato@benincasa.arq.br</a></li><li><a href="https://www.instagram.com/benincasa.arq/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/benincasaarquitetura/" target="_blank" rel="noopener">Facebook</a> · <a href="https://br.pinterest.com/benincasaarq/" target="_blank" rel="noopener">Pinterest</a></li></ul></div>
+    </div>
+    <div class="giant" aria-hidden="true">benin<span>casa</span></div>
+    <div class="footer__bar"><div><a href="https://www.instagram.com/benincasa.arq/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/benincasaarquitetura/" target="_blank" rel="noopener">Facebook</a><a href="https://br.pinterest.com/benincasaarq/" target="_blank" rel="noopener">Pinterest</a></div><span>© 2026 Benincasa Arquitetura e Design · Salto/SP</span></div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/5511995844593?text=Ol%C3%A1!%20Vim%20atrav%C3%A9s%20do%20site%20da%20Benincasa%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
+
+<script>
+(function(){
+  var body=document.body;
+  try{var d=document.querySelector('meta[name="arqhunter-criado"]');if(d){var c=new Date(d.content),dias=(Date.now()-c)/864e5;if(dias>7){body.innerHTML='<div style="font-family:Work Sans,sans-serif;min-height:100vh;display:grid;place-items:center;text-align:center;padding:40px;color:#f4f2ef;background:#0b0b0b"><div><h1 style="font-size:2rem;font-weight:400">Prévia expirada</h1><p style="color:#b3afa9;margin-top:12px">Esta demonstração ficou disponível por 7 dias. Fale com a gente para reativar.</p></div></div>';return}}}catch(e){}
+  var nav=document.getElementById('nav'),b=document.getElementById('burger');
+  function solid(){nav.classList.toggle('solid',scrollY>40)}addEventListener('scroll',solid,{passive:true});solid();
+  b.addEventListener('click',function(){var o=nav.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')});
+  nav.querySelectorAll('.nav__links a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');b.setAttribute('aria-expanded',false)})});
+  var IO='IntersectionObserver' in window,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var io=IO?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'}):null;
+  document.querySelectorAll('.rv').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+  // contador
+  if(IO&&!rm){var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;co.unobserve(e.target);var el=e.target,to=+el.dataset.to,dec=+(el.dataset.dec||0),from=el.dataset.plain?to-60:0,t0=null;
+    function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1400,1),v=from+(to-from)*(1-Math.pow(1-p,3));el.textContent=v.toFixed(dec).replace('.',',');if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)})},{threshold:.6});
+    document.querySelectorAll('.cnt').forEach(function(el){co.observe(el)})}
+  // projetos: destaca o item da lista conforme a foto
+  var li=document.querySelectorAll('#steps li');
+  if(IO){var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=+e.target.dataset.i;li.forEach(function(x,j){x.classList.toggle('on',j===i)})}})},{rootMargin:'-45% 0px -45% 0px'});
+    document.querySelectorAll('.cat').forEach(function(c){so.observe(c)})}
+  // antes e depois
+  var ba=document.getElementById('ba'),r=ba.querySelector('input');
+  r.addEventListener('input',function(){ba.style.setProperty('--x',r.value+'%')});
+  // imersão: parallax leve
+  var im=document.getElementById('immImg'),sec=im.parentElement,tk=false;
+  if(!rm)addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){var rc=sec.getBoundingClientRect();if(rc.bottom>0&&rc.top<innerHeight){im.style.transform='translateY('+(-rc.top*.12-60)+'px)'}tk=false})},{passive:true});
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();var f=e.target;
+    var t='Olá! Sou '+f.nome.value+' e vim pelo site da Benincasa. Tenho interesse em: '+f.tipo.value+(f.cidade.value?' (em '+f.cidade.value+')':'')+'.';
+    window.open('https://wa.me/5511995844593?text='+encodeURIComponent(t),'_blank','noopener')});
+})();
+</script>
+<script data-skadi-pv>(function(){try{var s=(location.pathname.match(/\/p\/([a-z0-9-]+)/)||[])[1];if(!s||/bot|crawl|spider|lighthouse|headless|pagespeed/i.test(navigator.userAgent))return;for(var i=0;i<localStorage.length;i++){if(/^sb-.*-auth-token$/.test(localStorage.key(i)||""))return}var k="skpv_"+s;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");var b=JSON.stringify({s:s});if(navigator.sendBeacon)navigator.sendBeacon("/api/pv",new Blob([b],{type:"application/json"}));else fetch("/api/pv",{method:"POST",headers:{"Content-Type":"application/json"},body:b,keepalive:true})}catch(e){}})();</script>
+</body>
+</html>
