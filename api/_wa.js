@@ -25,7 +25,7 @@ export const LABELS = { prospect: "prospectados skadi", done: "finalizados skadi
 export const ROI_STAGE = {
   abordado: "Primeiro Contato",
   followup: "Primeiro Contato",
-  conversa: "Em Negociação",
+  conversa: "Proposta Enviada",       // respondeu → Proposta Enviada (pedido dele em 15/dez; antes ia pra Em Negociação)
   fechado: "Fechado / Ganho",
   descartado: "Perdido"
 };

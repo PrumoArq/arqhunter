@@ -14,7 +14,7 @@
 // Sempre exige o login do skadi (Authorization: Bearer <token do Supabase>)
 // e só funciona pra quem é dono da chave do robô (CRON_SECRET).
 // ============================================================
-import { env, missingEnv, rpc, rest, userFromJwt, uaz, waStatus, waLimits, sendText, labelIds, syncStage, runDaily, messageFor, waPhone, wantsPreview, PUBLIC_URL } from "./_wa.js";
+import { env, missingEnv, rpc, rest, userFromJwt, uaz, roi, ROI_STAGE, waStatus, waLimits, sendText, labelIds, syncStage, runDaily, messageFor, waPhone, wantsPreview, PUBLIC_URL } from "./_wa.js";
 
 export const config = { maxDuration: 60 };
 
@@ -177,6 +177,31 @@ export default async function handler(req, res) {
       const m = (await rest(`wa_messages?select=jid,phone&lead_id=eq.${lead.id}&direction=eq.out&order=created_at.desc&limit=1`, jwt))[0];
       if (!m) return res.status(200).json({ ok: true, skip: "lead não foi abordado pelo robô" });
       return res.status(200).json({ ok: true, ...(await syncStage({ stage: lead.stage, roidata_id: lead.roidata_id, jid: m.jid, phone: m.phone })) });
+    }
+
+    // uma vez só: quem o robô levou pra "Em Negociação" no RoiData (lead em conversa no skadi) passa pra "Proposta Enviada".
+    // Confere a etapa atual no RoiData antes: se você já mexeu no lead lá, não mexe.
+    if (a === "roi_conversa") {
+      if (!ownerOk) return res.status(403).json({ error: "Só o dono do robô." });
+      const dry = !!body.dry;
+      const leads = await rest(`crm_leads?select=id,roidata_id,prospect&owner=eq.${user.id}&stage=eq.conversa&roidata_id=not.is.null`, jwt);
+      const out = { total: leads.length, movidos: [], ja_em_outra: [], erros: [] };
+      const queue = leads.slice(); const t0 = Date.now();
+      await Promise.all([0, 1, 2, 3].map(async () => {
+        while (queue.length && Date.now() - t0 < 45000) {
+          const l = queue.shift(); const nome = (l.prospect && l.prospect.nome) || l.id;
+          if (l.prospect && l.prospect.teste) continue;
+          try {
+            const cur = await roi("GET", `/${encodeURIComponent(l.roidata_id)}`);
+            const st = (cur && (cur.stage || (cur.lead && cur.lead.stage))) || "";
+            if (st !== "Em Negociação") { out.ja_em_outra.push(`${nome} (${st || "?"})`); continue; }
+            if (!dry) await roi("PATCH", `/${encodeURIComponent(l.roidata_id)}`, { stage: ROI_STAGE.conversa });
+            out.movidos.push(nome);
+          } catch (e) { out.erros.push(`${nome}: ${e.message}`); }
+        }
+      }));
+      out.faltaram = queue.length;
+      return res.status(200).json({ ok: true, dry, ...out });
     }
 
     return res.status(400).json({ error: "ação desconhecida" });
