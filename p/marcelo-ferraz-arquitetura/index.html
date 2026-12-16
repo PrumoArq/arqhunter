@@ -12,11 +12,11 @@
 <link rel="preconnect" href="https://wsrv.nl">
 <link rel="preload" as="image" media="(max-width:760px)" href="https://wsrv.nl/?url=https://assets.zyrosite.com/dWxOo3xJe9cllxLb/dsc_0260-aprimorado-nr-YKblnGWQGLiVe2w5.jpg&w=640&h=900&fit=cover&output=webp&q=52" fetchpriority="high">
 <link rel="preload" as="image" media="(min-width:761px)" href="https://wsrv.nl/?url=https://assets.zyrosite.com/dWxOo3xJe9cllxLb/dsc_0260-aprimorado-nr-YKblnGWQGLiVe2w5.jpg&w=1440&h=860&fit=cover&output=webp&q=56" fetchpriority="high">
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Lato:wght@300;400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--bg:#121212;--bg2:#1a1a1a;--card:#202020;--ink:#f4f1ec;--muted:#b4ada3;--line:rgba(255,255,255,.12);--gold:#d9a85a;--gold-d:#b8864a;--gold-g:linear-gradient(100deg,#8a6038,#e8b858 45%,#b88848);--cream:#efebe4;--cream-ink:#17150f;
-  --head:"Lato",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--font:"DM Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--ease:cubic-bezier(.2,.7,.2,1);
+  --head:"Lato",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--font:"Lato",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--ease:cubic-bezier(.2,.7,.2,1);
   --wrap:1280px;--pad:clamp(20px,4vw,40px);--sec:clamp(80px,11vw,140px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -442,7 +442,7 @@ h3{font-size:1.3rem;font-weight:400}
 <script>
 (function(){
   var body=document.body;
-  try{var d=document.querySelector('meta[name="arqhunter-criado"]');if(d){var c=new Date(d.content),dias=(Date.now()-c)/864e5;if(dias>7){body.innerHTML='<div style="font-family:DM Sans,sans-serif;min-height:100vh;display:grid;place-items:center;text-align:center;padding:40px;color:#f4f1ec;background:#121212"><div><h1 style="font-size:2rem;font-weight:400">Prévia expirada</h1><p style="color:#b4ada3;margin-top:12px">Esta demonstração ficou disponível por 7 dias. Fale com a gente para reativar.</p></div></div>';return}}}catch(e){}
+  try{var d=document.querySelector('meta[name="arqhunter-criado"]');if(d){var c=new Date(d.content),dias=(Date.now()-c)/864e5;if(dias>7){body.innerHTML='<div style="font-family:Lato,sans-serif;min-height:100vh;display:grid;place-items:center;text-align:center;padding:40px;color:#f4f1ec;background:#121212"><div><h1 style="font-size:2rem;font-weight:400">Prévia expirada</h1><p style="color:#b4ada3;margin-top:12px">Esta demonstração ficou disponível por 7 dias. Fale com a gente para reativar.</p></div></div>';return}}}catch(e){}
   var nav=document.getElementById('nav'),b=document.getElementById('burger');
   function solid(){nav.classList.toggle('solid',scrollY>40)}addEventListener('scroll',solid,{passive:true});solid();
   b.addEventListener('click',function(){var o=nav.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')});
