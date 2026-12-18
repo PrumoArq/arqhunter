@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#251914">
+<title>Tablas Engenharia Civil | Projetos e Regularização em Ribeirão Preto</title>
+<meta name="description" content="Tablas Engenharia Civil em Ribeirão Preto, SP. Projetos, regularização de imóveis, Habite-se, mudanças de uso e licenciamento.">
+<style>
+:root {
+  --night:#251914;
+  --panel:#35241d;
+  --paper:#f5eee6;
+  --ink:#2d211b;
+  --muted:#62534b;
+  --line:#d4c5b8;
+  --copper:#e9b595;
+  --white:#fff9f3;
+  --pad:clamp(1.15rem,5vw,4.75rem);
+}
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--paper); font:1rem/1.65 system-ui,sans-serif; }
+img { display:block; max-width:100%; height:auto; }
+a { color:inherit; text-underline-offset:.24em; }
+button,summary { font:inherit; }
+h1,h2,h3,p,figure { margin:0; }
+h1,h2,h3 { line-height:1.05; letter-spacing:-.045em; text-wrap:balance; }
+h1 { font-size:clamp(2.65rem,6.65vw,6.5rem); }
+h2 { font-size:clamp(2.15rem,5vw,4.7rem); }
+h3 { font-size:clamp(1.25rem,2.25vw,1.85rem); letter-spacing:-.028em; }
+:focus-visible { outline:3px solid #b65e31; outline-offset:4px; }
+.wrap { width:min(100%,1360px); padding-inline:var(--pad); margin-inline:auto; }
+.block { padding-block:clamp(3.5rem,8vw,7.6rem); }
+section[id] { scroll-margin-top:4.75rem; }
+.kicker { font-size:.71rem; font-weight:750; letter-spacing:.14em; text-transform:uppercase; }
+.skip { position:fixed; z-index:10; top:0; left:1rem; padding:.6rem; background:#fff; transform:translateY(-150%); }
+.skip:focus { transform:none; }
+.site-header { position:sticky; z-index:5; top:0; background:var(--white); border-bottom:1px solid var(--line); }
+.header { display:flex; justify-content:space-between; align-items:center; gap:.85rem; min-height:68px; }
+.brand { display:flex; align-items:center; gap:.6rem; text-decoration:none; line-height:1.16; }
+.brand img { width:39px; mix-blend-mode:multiply; }
+.brand strong { display:block; font-size:1rem; letter-spacing:.1em; text-transform:uppercase; }
+.brand small { display:block; font-size:.72rem; color:var(--muted); margin-top:.2rem; }
+.desktop-nav,.header-cta { display:none; }
+nav a { text-decoration:none; }
+.mobile summary { display:flex; align-items:center; gap:.5rem; min-height:44px; list-style:none; cursor:pointer; }
+.mobile summary::-webkit-details-marker { display:none; }
+.mobile summary::after { content:"☰"; }
+.mobile[open] summary::after { content:"×"; }
+.mobile nav { position:absolute; inset:100% 0 auto; display:grid; padding:0 var(--pad) .7rem; background:var(--white); border-bottom:1px solid var(--line); }
+.mobile nav a { border-top:1px solid var(--line); padding:.64rem 0; }
+.dark { color:var(--white); background:var(--night); }
+.dark .kicker { color:var(--copper); }
+.hero { position:relative; isolation:isolate; overflow:hidden; display:grid; align-items:center; min-height:clamp(33rem,calc(93svh - 68px),51rem); }
+.hero-copy { padding-block:4.35rem; }
+.hero h1 { max-width:14ch; margin:.7rem 0 1.05rem; }
+.hero h1 span { color:var(--copper); }
+.hero-copy p:not(.kicker) { max-width:44ch; color:#f0dfd1; }
+.actions { display:flex; gap:.65rem; align-items:center; flex-wrap:wrap; margin-top:1.25rem; }
+.button { min-height:46px; display:inline-flex; align-items:center; justify-content:center; padding:.64rem 1rem; border:1px solid transparent; background:var(--copper); color:#291a12; font-weight:750; font-size:.84rem; text-decoration:none; }
+.button:hover { background:#f8d4bf; }
+.button.secondary { background:#251914; color:var(--white); border-color:#dfb69d; }
+.hero-sketch { position:absolute; z-index:-1; inset:0; background:radial-gradient(ellipse at 100% 30%,#7a4a33 0,transparent 60%); overflow:hidden; }
+.plan {
+  position:absolute; top:14%; left:37%; width:34rem; aspect-ratio:1.38; opacity:.25;
+  transform:perspective(900px) rotateX(24deg) rotateZ(-16deg);
+  border:2px solid #e9b595;
+  background:repeating-linear-gradient(90deg,#ffceb225 0 1px,transparent 1px 29px),repeating-linear-gradient(0deg,#ffceb225 0 1px,transparent 1px 29px);
+}
+.plan i { position:absolute; border:2px solid #edbf9e; }
+.plan i:nth-child(1) { inset:9% 48% 45% 9%; border-right:0; }
+.plan i:nth-child(2) { inset:9% 9% 45% 52%; border-bottom:0; }
+.plan i:nth-child(3) { inset:60% 9% 10% 55%; border-left:0; }
+.plan i:nth-child(4) { inset:67% 55% 10% 9%; border-top:0; }
+.plan::before { content:""; position:absolute; inset:-5% -4%; border:1px dashed #f4c9a4; }
+.plan::after { content:""; position:absolute; inset:54% 9% auto; border-top:1px dashed #edbf9e; }
+.proof { border-bottom:1px solid var(--line); }
+.proof .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.4rem 1rem; padding-block:.85rem; font-size:.87rem; }
+.proof a,.link { font-weight:750; }
+.link { min-height:44px; display:inline-flex; align-items:center; }
+.section-head { margin-bottom:1.55rem; }
+.section-head h2,.split h2 { margin:.6rem 0 .85rem; }
+.split,.steps { display:grid; gap:clamp(1.4rem,5vw,5rem); }
+.section-head p:not(.kicker),.split p:not(.kicker) { max-width:55ch; }
+.split p:not(.kicker) { margin-top:.75rem; }
+.service-head { display:flex; align-items:end; justify-content:space-between; gap:.75rem; }
+.controls { display:flex; flex-shrink:0; gap:.38rem; margin-bottom:.85rem; }
+.controls button { width:44px; height:44px; border:1px solid #9c7462; color:var(--white); background:transparent; cursor:pointer; }
+.controls button:disabled { opacity:.5; cursor:default; }
+.track { display:grid; grid-auto-flow:column; grid-auto-columns:min(87%,460px); gap:.85rem; padding-bottom:.85rem; overflow-x:auto; scroll-snap-type:x mandatory; }
+.track article { scroll-snap-align:start; padding:1.3rem; background:var(--panel); border-top:2px solid var(--copper); }
+.track p { margin-top:.7rem; color:#efdfd2; }
+.steps { margin:0; padding:0; list-style:none; gap:1rem; }
+.steps li { border-top:1px solid var(--line); padding-top:1rem; }
+.steps p { color:var(--muted); margin-top:.55rem; }
+.reviews { background:#ede0d4; border-block:1px solid var(--line); }
+.score { padding-block:.85rem; border-block:1px solid var(--line); }
+.score strong { display:block; font-size:3.2rem; line-height:1; letter-spacing:-.06em; }
+.faq details { border-top:1px solid var(--line); }
+.faq details:last-child { border-bottom:1px solid var(--line); }
+.faq summary { min-height:54px; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.58rem 0; cursor:pointer; font-weight:700; list-style:none; }
+.faq summary::-webkit-details-marker { display:none; }
+.faq summary::after { content:"+"; }
+.faq details[open] summary::after { content:"−"; }
+.faq details p { margin:0 0 .9rem; color:var(--muted); }
+address { font-style:normal; overflow-wrap:anywhere; }
+address a { display:block; margin:.4rem 0; }
+footer { background:var(--night); color:var(--white); border-top:1px solid #fff3; }
+footer .wrap { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem 1.6rem; padding-block:1.1rem; padding-right:calc(var(--pad) + 3.1rem); font-size:.82rem; }
+.footer-logo img { width:78px; }
+.float { position:fixed; z-index:6; right:max(1rem,env(safe-area-inset-right)); bottom:max(1rem,env(safe-area-inset-bottom)); width:54px; height:54px; border-radius:50%; display:grid; place-items:center; background:#187c40; color:white; box-shadow:0 4px 17px #0004; }
+.float svg { width:26px; height:26px; fill:currentColor; }
+@media(min-width:760px) {
+  .mobile { display:none; }
+  .desktop-nav { display:flex; gap:clamp(.95rem,2.75vw,2.7rem); font-size:.88rem; }
+  .desktop-nav a:hover { text-decoration:underline; }
+  .header-cta { display:inline-flex; }
+  .hero-sketch { mask-image:linear-gradient(90deg,transparent 26%,black 64%); }
+  .plan { top:5%; left:48%; width:min(64vw,59rem); opacity:.62; }
+  .split { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; }
+  .steps { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .track { grid-auto-columns:min(43%,480px); }
+}
+</style>
+</head>
+<body id="inicio">
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+<header class="site-header"><div class="wrap header">
+  <a class="brand" href="#inicio"><img src="data:image/webp;base64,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" width="98" height="98" alt=""><span><strong>Tablas</strong><small>Engenharia Civil</small></span></a>
+  <nav class="desktop-nav" aria-label="Menu principal"><a href="#servicos">Serviços</a><a href="#atendimento">Atendimento</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav>
+  <a class="button header-cta" href="https://wa.me/5516981164879?text=Ol%C3%A1!%20Gostaria%20de%20conversar%20com%20a%20Tablas%20sobre%20uma%20demanda%20de%20engenharia%20civil.">Falar com a Tablas ↗</a>
+  <details class="mobile"><summary>Menu</summary><nav aria-label="Menu principal"><a href="#servicos">Serviços</a><a href="#atendimento">Atendimento</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav></details>
+</div></header>
+<main id="conteudo">
+<section class="hero dark" aria-labelledby="titulo">
+  <div class="hero-sketch" aria-hidden="true"><div class="plan"><i></i><i></i><i></i><i></i></div></div>
+  <div class="wrap hero-copy">
+    <p class="kicker">Engenharia civil · Ribeirão Preto, SP</p>
+    <h1 id="titulo">Tire seu projeto do papel <span>com clareza.</span></h1>
+    <p>Projetos, regularização de imóveis e documentação para demandas residenciais, comerciais e industriais.</p>
+    <div class="actions"><a class="button" href="https://wa.me/5516981164879?text=Ol%C3%A1!%20Gostaria%20de%20conversar%20com%20a%20Tablas%20sobre%20uma%20demanda%20de%20engenharia%20civil.">Falar no WhatsApp ↗</a><a class="button secondary" href="#servicos">Conhecer serviços ↓</a></div>
+  </div>
+</section>
+<div class="proof"><div class="wrap"><strong>Tablas Engenharia Civil · Ribeirão Preto</strong><a href="https://maps.google.com/?cid=1022394507288824876">★ 5,0 no Google · 8 avaliações ↗</a></div></div>
+<section class="dark" id="servicos"><div class="wrap block">
+  <header class="section-head service-head"><div><p class="kicker">Serviços</p><h2>Do projeto à documentação.</h2></div><div class="controls" aria-label="Navegação dos serviços"><button type="button" data-direction="-1" aria-label="Serviço anterior" disabled>←</button><button type="button" data-direction="1" aria-label="Próximo serviço">→</button></div></header>
+  <div class="track" aria-label="Serviços da Tablas">
+    <article><h3>Projetos e mudanças de uso</h3><p>Projetos de engenharia e plantas para transformação de uso residencial, comercial ou industrial.</p></article>
+    <article><h3>Regularização de imóveis</h3><p>Regularização de obras, demandas de Habite-se e retificação de área.</p></article>
+    <article><h3>Licenciamento</h3><p>Projetos e serviços relacionados ao Corpo de Bombeiros, à Vigilância Sanitária (LTA) e ao Estudo de Impacto de Vizinhança (EIV).</p></article>
+    <article><h3>Divisão e união de lotes</h3><p>Serviços de desdobro ou aglutinação de lotes, conforme as características do imóvel.</p></article>
+  </div>
+</div></section>
+<section class="wrap block" id="atendimento">
+  <header class="section-head"><p class="kicker">Atendimento</p><h2>Como iniciar a conversa.</h2></header>
+  <ol class="steps">
+    <li><h3>Conte o que você precisa</h3><p>Informe o endereço, o tipo de imóvel e o objetivo do projeto ou da regularização.</p></li>
+    <li><h3>Reúna o que já tem</h3><p>Se houver plantas ou documentos do imóvel disponíveis, informe quais você tem no primeiro contato.</p></li>
+    <li><h3>Alinhe os próximos passos</h3><p>Confirme com a equipe o escopo e as informações necessárias para seguir com a proposta.</p></li>
+  </ol>
+</section>
+<section class="reviews"><div class="wrap block split">
+  <div><p class="kicker">Avaliações</p><h2>O que dizem os clientes.</h2></div>
+  <div class="score"><strong>5,0</strong><p>8 avaliações no Google</p><a class="link" href="https://maps.google.com/?cid=1022394507288824876">Ler avaliações ↗</a></div>
+</div></section>
+<section id="duvidas" class="wrap block split faq">
+  <div><p class="kicker">Perguntas frequentes</p><h2>Antes de começar.</h2></div>
+  <div>
+    <details><summary>A Tablas atende regularização de obras?</summary><p>Sim. O escritório divulga serviços de regularização de obras, Habite-se e retificação de área. O escopo depende da situação do imóvel.</p></details>
+    <details><summary>Posso consultar sobre mudança de uso?</summary><p>Sim. A Tablas trabalha com plantas de transformação de uso residencial, comercial e industrial.</p></details>
+    <details><summary>Onde fica o escritório?</summary><p>Na Rua Dom José Lambert, 170, Quintas de São José, em Ribeirão Preto. Combine o atendimento pelo WhatsApp.</p></details>
+  </div>
+</section>
+<section id="contato" class="dark"><div class="wrap block split">
+  <div><p class="kicker">Contato</p><h2>Vamos conversar sobre seu imóvel?</h2><div class="actions"><a class="button" href="https://wa.me/5516981164879?text=Ol%C3%A1!%20Gostaria%20de%20conversar%20com%20a%20Tablas%20sobre%20uma%20demanda%20de%20engenharia%20civil.">Chamar no WhatsApp ↗</a></div></div>
+  <address><strong>Tablas Engenharia Civil</strong><p>Rua Dom José Lambert, 170 · Casa 160<br>Quintas de São José · Ribeirão Preto, SP</p><a href="tel:+5516981164879">(16) 98116-4879</a><a href="https://maps.google.com/?cid=1022394507288824876">Abrir no Google Maps ↗</a></address>
+</div></section>
+</main>
+<footer><div class="wrap"><a class="footer-logo" href="#inicio"><img loading="lazy" decoding="async" src="data:image/webp;base64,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" width="183" height="169" alt="Tablas Engenharia"></a><a href="#inicio">Voltar ao início ↑</a></div></footer>
+<a class="float" aria-label="Conversar com a Tablas no WhatsApp" href="https://wa.me/5516981164879?text=Ol%C3%A1!%20Gostaria%20de%20conversar%20com%20a%20Tablas%20sobre%20uma%20demanda%20de%20engenharia%20civil."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9.83 9.83 0 0 0-8.53 14.75L2 22l5.4-1.42a9.83 9.83 0 1 0 4.6-18.58zm0 17.97a8.1 8.1 0 0 1-4.12-1.13l-.3-.18-3.2.84.86-3.11-.2-.32A8.13 8.13 0 1 1 12 19.97zm4.47-6.09c-.24-.12-1.44-.71-1.67-.79-.22-.08-.38-.12-.55.12-.16.24-.63.8-.78.96-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.97-1.22-.73-.65-1.22-1.45-1.36-1.69-.14-.24-.02-.38.11-.5.1-.11.24-.28.36-.42.13-.15.17-.25.25-.41s.04-.31-.02-.43c-.06-.12-.55-1.33-.75-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.3-.22.24-.85.83-.85 2.03s.87 2.35.99 2.51c.12.16 1.71 2.61 4.15 3.66.58.25 1.04.4 1.39.51.58.18 1.11.16 1.53.1.47-.07 1.45-.6 1.65-1.17.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.47-.28z"/></svg></a>
+<script>
+const mobileMenu = document.querySelector('.mobile');
+mobileMenu.querySelector('nav').addEventListener('click', event => {
+  if (event.target.closest('a')) mobileMenu.open = false;
+});
+const track = document.querySelector('.track');
+const [previous, next] = document.querySelectorAll('.controls button');
+function updateControls() {
+  previous.disabled = track.scrollLeft < 2;
+  next.disabled = track.scrollWidth - track.clientWidth - track.scrollLeft < 2;
+}
+document.querySelector('.controls').addEventListener('click', event => {
+  const button = event.target.closest('button[data-direction]');
+  if (!button) return;
+  const [first, second] = track.children;
+  track.scrollBy({
+    left: Number(button.dataset.direction) * (second.offsetLeft - first.offsetLeft),
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+  });
+});
+track.addEventListener('scroll', updateControls, {passive: true});
+window.addEventListener('resize', updateControls);
+updateControls();
+</script>
+<script data-skadi-pv>(function(){try{var s=(location.pathname.match(/\/p\/([a-z0-9-]+)/)||[])[1];if(!s||/bot|crawl|spider|lighthouse|headless|pagespeed/i.test(navigator.userAgent))return;for(var i=0;i<localStorage.length;i++){if(/^sb-.*-auth-token$/.test(localStorage.key(i)||""))return}var k="skpv_"+s;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");var b=JSON.stringify({s:s});if(navigator.sendBeacon)navigator.sendBeacon("/api/pv",new Blob([b],{type:"application/json"}));else fetch("/api/pv",{method:"POST",headers:{"Content-Type":"application/json"},body:b,keepalive:true})}catch(e){}})();</script>
+</body>
+</html>
