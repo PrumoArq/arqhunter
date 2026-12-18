@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Construções Alvarez · Arquitetura, Engenharia e Construção em Sertãozinho/SP</title>
+<meta name="description" content="Escritório de arquitetura e engenharia em Sertãozinho/SP: projeto arquitetônico, engenharia e gerenciamento de obras residenciais e comerciais. Nota 5,0 no Google.">
+<meta name="theme-color" content="#111317">
+<meta name="arqhunter-criado" content="2026-12-18">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://wsrv.nl">
+<link rel="preload" as="image" media="(max-width:760px)" href="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5FUt0ucUTeWOBOBYHxH-fdvCYrBDtwOCH01MvU-x-0IAmRQWm0kn_fsou9PCtnDh6APIfgsPZWbEeWGfKScilRTNK8K-UIFMTE8AP9OdnATdWkm46McptaVgfi5Lsrn_sFPVCFUNlDRdYZ=s2000&w=640&h=900&fit=cover&output=webp&q=52" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width:761px)" href="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5FUt0ucUTeWOBOBYHxH-fdvCYrBDtwOCH01MvU-x-0IAmRQWm0kn_fsou9PCtnDh6APIfgsPZWbEeWGfKScilRTNK8K-UIFMTE8AP9OdnATdWkm46McptaVgfi5Lsrn_sFPVCFUNlDRdYZ=s2000&w=1440&h=860&fit=cover&output=webp&q=56" fetchpriority="high">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;600&display=swap" rel="stylesheet"></noscript>
+<style>
+:root{--bg:#111317;--bg2:#171a20;--card:#1d2129;--ink:#f2f4f8;--muted:#aab1be;--line:rgba(255,255,255,.12);--acc:#ec956b;--btn:linear-gradient(100deg,#a3441a,#b8501f 50%,#a2461c);--acc-g:linear-gradient(100deg,#e07a4a,#f7bb95 48%,#dc7243);--light:#eef1f6;--light-ink:#121722;
+  --font:"Barlow",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--ease:cubic-bezier(.2,.7,.2,1);
+  --wrap:1280px;--pad:clamp(20px,4vw,40px);--sec:clamp(80px,11vw,140px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:var(--pad)}
+h1,h2,h3{font-weight:300;line-height:1.1;letter-spacing:-.02em}
+h1{font-size:clamp(2.5rem,6.2vw,5.2rem)}
+h2{font-size:clamp(1.9rem,4.2vw,3.3rem)}
+h3{font-size:1.2rem;font-weight:400}
+.hl{background:var(--acc-g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.k{display:block;font-size:.7rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--acc);margin-bottom:1rem}
+.lead{color:var(--muted);font-size:1.02rem;max-width:34rem}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.5rem;border-radius:99px;font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;transition:filter .25s,background .25s,border-color .25s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn--o{background:var(--btn);color:#fff}.btn--o:hover{filter:brightness(1.12)}
+.btn--g{border:1px solid rgba(255,255,255,.45);color:#fff}.btn--g:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.ul{display:inline-flex;align-items:center;gap:.45rem;border-bottom:1px solid currentColor;padding-bottom:3px;font-size:.88rem;transition:gap .25s}
+.ul:hover{gap:.8rem}
+
+/* nav */
+.nav{position:fixed;inset:14px 0 auto;z-index:50;pointer-events:none}
+.nav__in{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;height:66px;padding:0 10px 0 24px;border-radius:99px;background:rgba(17,19,23,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);transition:background .3s}
+.nav.solid .nav__in{background:rgba(17,19,23,.92)}
+.logo{display:flex;flex-direction:column;line-height:1.1}
+.logo b{font-weight:600;font-size:.95rem;letter-spacing:.24em}
+.logo small{font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--acc);margin-top:3px}
+.nav__links{display:flex;align-items:center;gap:1.8rem;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase}
+.nav__links a{opacity:.8;transition:opacity .2s,color .2s}.nav__links a:hover{opacity:1;color:var(--acc)}
+.nav__links .btn{opacity:1;padding:.75rem 1.2rem;font-size:.7rem}.nav__links .btn:hover{color:#fff}
+.burger{display:none;background:none;border:0;width:46px;height:46px;cursor:pointer;color:#fff}
+.burger span{display:block;width:22px;height:1.5px;background:currentColor;margin:6px auto;transition:.3s}
+
+/* hero: do traço à obra pronta */
+.hero{position:relative;height:100svh;min-height:620px;max-height:1000px;overflow:hidden;display:grid;align-items:end;isolation:isolate}
+.hero__media,.hero__sketch{position:absolute;inset:0;z-index:-2}
+.hero__media img,.hero__sketch img{width:100%;height:100%;object-fit:cover}
+.hero__media img{animation:settle 9s var(--ease) both}
+.hero__sketch{z-index:-1;background:#f3f4f6;animation:wipe 1.6s 1.4s var(--ease) both}
+.hero__sketch .s1{filter:grayscale(1) contrast(1.15) brightness(1.05)}
+.hero__sketch .s2{position:absolute;inset:0;filter:grayscale(1) invert(1) blur(1.6px);mix-blend-mode:color-dodge}
+@keyframes wipe{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
+@keyframes settle{from{transform:scale(1.08)}to{transform:none}}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(17,19,23,.82),rgba(17,19,23,.55) 45%,rgba(17,19,23,0) 75%),linear-gradient(180deg,rgba(17,19,23,.6),rgba(17,19,23,.1) 30%,rgba(17,19,23,.35) 60%,rgba(17,19,23,.95))}
+.hero__txt{position:relative;z-index:1;padding-bottom:clamp(40px,7vw,84px)}
+.hero h1{max-width:15ch}
+.hero .k,.hero p,.hero h1{text-shadow:0 1px 14px rgba(0,0,0,.5)}
+.hero .hl{text-shadow:none}
+.hero p{color:#e8ebf1;max-width:35rem;margin:1.3rem 0 2rem;font-size:1.02rem}
+.hero__cta{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center}
+.hero__foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:clamp(36px,5vw,56px);padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.2);font-size:.84rem;color:#d6dbe4}
+.stars{color:#f5c04a;letter-spacing:.12em}
+
+/* números */
+.nums{background:var(--light);color:var(--light-ink);padding:clamp(56px,8vw,96px) 0}
+.nums__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.num{border-top:1px solid rgba(18,23,34,.2);padding-top:1.1rem}
+.num strong{display:block;font-size:clamp(2.2rem,4.4vw,3.6rem);font-weight:300;line-height:1;letter-spacing:-.03em}
+.num strong small{font-size:.42em;color:#a3441a;margin-left:.15em;font-weight:400;letter-spacing:0}
+.num>span{display:block;margin-top:.6rem;font-size:.9rem;color:#4c5464}
+
+/* serviços: split com texto fixo */
+.split{padding:var(--sec) 0}
+.split__grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,6vw,96px);align-items:start}
+.split__txt{position:sticky;top:120px}
+.split__txt h2{margin-bottom:1.4rem}
+.steps{margin:2.2rem 0 2.4rem;display:grid}
+.steps li{list-style:none;display:flex;gap:16px;align-items:baseline;border-top:1px solid var(--line);padding:16px 0;color:var(--muted);transition:color .4s}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps li b{font-weight:600;font-size:.68rem;letter-spacing:.2em;color:#6b7384;transition:color .4s}
+.steps li.on{color:#fff}.steps li.on b{color:var(--acc)}
+.cats{display:grid;gap:clamp(40px,6vw,72px)}
+.cat__img{overflow:hidden;border-radius:18px;aspect-ratio:5/4;background:var(--card)}
+.cat__img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.cat:hover .cat__img img{transform:scale(1.04)}
+.cat h3{font-size:1.55rem;font-weight:300;margin:1.2rem 0 .5rem}
+.cat p{color:var(--muted);font-size:.95rem;margin-bottom:1rem}
+
+/* processo */
+.proc{padding:0 0 var(--sec)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;margin-bottom:clamp(32px,5vw,52px)}
+.proc__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.6rem 1.5rem 1.7rem;transition:border-color .3s,transform .4s var(--ease)}
+.pcard:hover{border-color:rgba(236,149,107,.6);transform:translateY(-4px)}
+.pcard b{display:block;font-weight:300;font-size:2.3rem;line-height:1;margin-bottom:1.2rem}
+.pcard h3{font-size:1.08rem;font-weight:600;margin-bottom:.5rem;letter-spacing:0}
+.pcard p{color:var(--muted);font-size:.92rem}
+
+/* imersão */
+.imm{position:relative;min-height:min(100svh,880px);overflow:hidden;display:grid;place-items:center;text-align:center;padding:var(--sec) 0}
+.imm>img{position:absolute;inset:0;width:100%;height:120%;object-fit:cover;will-change:transform}
+.imm::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(var(--bg),rgba(17,19,23,.55) 25%,rgba(17,19,23,.65) 70%,var(--bg))}
+.imm__txt{position:relative;z-index:2;max-width:900px;padding:0 var(--pad)}
+.imm__txt h2{font-size:clamp(2.1rem,5.4vw,4.3rem);margin-bottom:1.3rem}
+.imm__txt p{color:#e2e6ee;max-width:36rem;margin:0 auto}
+.pills{display:flex;justify-content:center;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
+.pills span{border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:.4rem 1rem;font-size:.82rem;background:rgba(17,19,23,.4)}
+
+/* galeria */
+.gal{padding:var(--sec) 0}
+.tabs{display:inline-flex;gap:6px;padding:5px;border:1px solid var(--line);border-radius:99px;background:var(--bg2)}
+.tabs button{font:inherit;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border:0;background:none;color:var(--muted);padding:.7rem 1.2rem;border-radius:99px;cursor:pointer;transition:background .25s,color .25s}
+.tabs button[aria-selected="true"]{background:var(--btn);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;grid-auto-flow:dense;gap:14px}
+.grid[hidden]{display:none}
+.grid figure{position:relative;border-radius:16px;overflow:hidden;background:var(--card)}
+.grid figure.big{grid-column:span 2;grid-row:span 2}
+.grid figure.tall{grid-row:span 2}
+.grid figure.wide{grid-column:span 2}
+.grid img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.grid figure:hover img{transform:scale(1.05)}
+.gal__note{margin-top:1.4rem;color:#8b93a3;font-size:.86rem}
+
+/* sobre */
+.about{padding:var(--sec) 0;background:var(--bg2)}
+.about__grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,90px);align-items:center}
+.about__pic{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:var(--card)}
+.about__pic img{width:100%;height:100%;object-fit:cover}
+.about__pic figcaption{position:absolute;left:16px;bottom:16px;right:16px;background:rgba(17,19,23,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:.9rem 1.1rem;font-size:.86rem}
+.about__pic figcaption b{display:block;font-weight:400;font-size:1.1rem}
+.about__pic figcaption span{color:var(--muted)}
+.about .lead{margin:1.4rem 0 1rem}
+.about p+p{margin-top:1rem}
+.checks{margin:1.6rem 0 2rem;display:grid;gap:.7rem}
+.checks li{list-style:none;display:flex;gap:.8rem;align-items:baseline;color:#dde2ea}
+.checks li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--acc);transform:translateY(-2px)}
+
+/* depoimentos */
+.rev{padding:var(--sec) 0}
+.rate{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(24px,4vw,56px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(26px,4vw,44px);margin-bottom:18px}
+.rate strong{font-weight:300;font-size:clamp(3.6rem,8vw,6.4rem);line-height:.9}
+.rate .stars{font-size:1.2rem;display:block;margin-bottom:.4rem}
+.rate h2{font-size:clamp(1.5rem,2.8vw,2.2rem);margin-bottom:.5rem}
+.rate p{color:var(--muted)}
+.quotes{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:18px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.6rem 1.5rem;display:flex;flex-direction:column;gap:1rem}
+.q blockquote{font-size:.98rem;color:#e3e7ee}
+.q blockquote::before{content:"“";display:block;font-size:2.6rem;line-height:.6;color:var(--acc);margin-bottom:.4rem}
+.q figcaption{margin-top:auto;font-size:.84rem;color:var(--muted)}
+.q figcaption b{display:block;color:#fff;font-weight:600}
+
+/* faq */
+.faq{padding:0 0 var(--sec)}
+.faq__grid{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(28px,6vw,90px);align-items:start}
+.acc details{border-top:1px solid var(--line)}
+.acc details:last-child{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;padding:1.25rem 0;font-size:1.05rem}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";color:var(--acc);font-size:1.4rem;line-height:1;transition:transform .3s}
+.acc details[open] summary::after{transform:rotate(45deg)}
+.acc details p{color:var(--muted);padding-bottom:1.3rem;max-width:44rem}
+
+/* contato */
+.cta{position:relative;isolation:isolate;padding:var(--sec) 0;overflow:hidden}
+.cta>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.cta::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(17,19,23,.96),rgba(17,19,23,.74))}
+.cta__grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,6vw,80px);align-items:end}
+.cta__alt{display:grid;gap:.5rem;margin-top:1.8rem;color:#e0e4eb}
+.cta__alt a:hover{color:var(--acc)}
+.hours{margin-top:1.2rem;color:var(--muted);font-size:.92rem}
+.form{background:rgba(23,26,32,.9);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,34px);display:grid;gap:.9rem;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.form h3{font-size:1.35rem;font-weight:300;margin-bottom:.2rem}
+.form input,.form select{font:inherit;font-size:1rem;background:transparent;color:#fff;border:0;border-bottom:1px solid rgba(255,255,255,.3);padding:.7rem 0;border-radius:0;width:100%}
+.form select option{color:#111}
+.form input::placeholder{color:#979fae}
+.form input:focus,.form select:focus{outline:0;border-color:var(--acc)}
+.form button{border:0;cursor:pointer;font-family:inherit;justify-content:center;margin-top:.6rem}
+
+/* rodapé */
+.footer{padding:clamp(56px,8vw,90px) 0 1.6rem;border-top:1px solid var(--line);overflow:hidden}
+.footer__grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:2rem}
+.footer .fh{font-size:.7rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:1rem}
+.footer li{list-style:none;margin-bottom:.45rem;font-size:.92rem;color:#d0d5de}
+.footer a:hover{color:var(--acc)}
+.footer address{font-style:normal;font-size:.92rem;color:#d0d5de}
+.footer__about{font-size:.9rem;color:var(--muted);margin-top:1rem;max-width:19rem}
+.giant{font-size:clamp(2rem,9.4vw,8.6rem);font-weight:300;letter-spacing:.06em;line-height:.9;margin:clamp(48px,7vw,90px) 0 1.6rem;white-space:nowrap;text-transform:uppercase}
+.footer__bar{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:#8b93a3;border-top:1px solid var(--line);padding-top:1.2rem}
+
+.wa{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 28px rgba(0,0,0,.35);transition:transform .25s;color:#fff}
+.wa:hover{transform:scale(1.07)}.wa svg{width:30px;height:30px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+@media (max-width:1000px){
+  .proc__grid{grid-template-columns:1fr 1fr}
+  .footer__grid{grid-template-columns:1fr 1fr}
+  .quotes{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .nav{inset:10px 0 auto}
+  .nav__links{display:none}.burger{display:block}
+  .nav.open .nav__in{border-radius:22px}
+  .nav.open .nav__links{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;top:74px;left:var(--pad);right:var(--pad);background:rgba(17,19,23,.97);border:1px solid var(--line);border-radius:20px;padding:.6rem 1.2rem 1.2rem}
+  .nav.open .nav__links a{padding:.95rem 0;border-bottom:1px solid var(--line)}
+  .nav.open .nav__links .btn{margin-top:1rem;justify-content:center;border:0;padding:1rem}
+  .nav.open .burger span:first-child{transform:translateY(3.75px) rotate(45deg)}.nav.open .burger span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+  .hero{height:auto;min-height:100svh;max-height:none;padding-top:120px}
+  .hero::after{background:linear-gradient(180deg,rgba(17,19,23,.74),rgba(17,19,23,.62) 35%,rgba(17,19,23,.74) 60%,rgba(17,19,23,.97))}
+  .nums__grid{grid-template-columns:1fr 1fr;row-gap:28px}
+  .split__grid,.about__grid,.faq__grid,.cta__grid{grid-template-columns:1fr}
+  .split__txt{position:static}
+  .grid{grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:10px}
+  .rate{grid-template-columns:1fr;text-align:left}
+  .about__pic{max-width:440px}
+}
+@media (max-width:560px){
+  .logo b{font-size:.84rem;letter-spacing:.2em}
+  .proc__grid{grid-template-columns:1fr}
+  .footer__grid{grid-template-columns:1fr}
+  .hero__foot{font-size:.8rem}.hero__foot>span{display:none}
+  .tabs button{padding:.65rem .85rem;font-size:.66rem}
+  .footer{padding-bottom:92px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.rv{opacity:1;transform:none;transition:none}.hero__media img{animation:none}.hero__sketch{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.7 14.3c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.5-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap"><div class="nav__in">
+    <a href="#topo" class="logo" aria-label="Construções Alvarez, início"><b>ALVAREZ</b><small>Arquitetura e Engenharia</small></a>
+    <nav class="nav__links" aria-label="Menu"><a href="#servicos">Serviços</a><a href="#obras">Obras</a><a href="#sobre">Sobre</a><a href="#duvidas">Dúvidas</a><a class="btn btn--o" href="#contato">Contato</a></nav>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+  </div></div>
+</header>
+
+<main id="topo">
+<section class="hero">
+  <div class="hero__media">
+    <picture>
+      <source media="(max-width:760px)" srcset="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5FUt0ucUTeWOBOBYHxH-fdvCYrBDtwOCH01MvU-x-0IAmRQWm0kn_fsou9PCtnDh6APIfgsPZWbEeWGfKScilRTNK8K-UIFMTE8AP9OdnATdWkm46McptaVgfi5Lsrn_sFPVCFUNlDRdYZ=s2000&w=640&h=900&fit=cover&output=webp&q=52" width="640" height="900">
+      <img src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5FUt0ucUTeWOBOBYHxH-fdvCYrBDtwOCH01MvU-x-0IAmRQWm0kn_fsou9PCtnDh6APIfgsPZWbEeWGfKScilRTNK8K-UIFMTE8AP9OdnATdWkm46McptaVgfi5Lsrn_sFPVCFUNlDRdYZ=s2000&w=1440&h=860&fit=cover&output=webp&q=56" width="1440" height="860" fetchpriority="high" alt="Fachada de residência térrea moderna com palmeira, obra da Construções Alvarez em Sertãozinho">
+    </picture>
+  </div>
+  <div class="hero__sketch" aria-hidden="true">
+    <picture><source media="(max-width:760px)" srcset="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5FUt0ucUTeWOBOBYHxH-fdvCYrBDtwOCH01MvU-x-0IAmRQWm0kn_fsou9PCtnDh6APIfgsPZWbEeWGfKScilRTNK8K-UIFMTE8AP9OdnATdWkm46McptaVgfi5Lsrn_sFPVCFUNlDRdYZ=s2000&w=640&h=900&fit=cover&output=webp&q=52"><img class="s1" src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5FUt0ucUTeWOBOBYHxH-fdvCYrBDtwOCH01MvU-x-0IAmRQWm0kn_fsou9PCtnDh6APIfgsPZWbEeWGfKScilRTNK8K-UIFMTE8AP9OdnATdWkm46McptaVgfi5Lsrn_sFPVCFUNlDRdYZ=s2000&w=1440&h=860&fit=cover&output=webp&q=56" alt=""></picture>
+    <picture><source media="(max-width:760px)" srcset="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5FUt0ucUTeWOBOBYHxH-fdvCYrBDtwOCH01MvU-x-0IAmRQWm0kn_fsou9PCtnDh6APIfgsPZWbEeWGfKScilRTNK8K-UIFMTE8AP9OdnATdWkm46McptaVgfi5Lsrn_sFPVCFUNlDRdYZ=s2000&w=640&h=900&fit=cover&output=webp&q=52"><img class="s2" src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5FUt0ucUTeWOBOBYHxH-fdvCYrBDtwOCH01MvU-x-0IAmRQWm0kn_fsou9PCtnDh6APIfgsPZWbEeWGfKScilRTNK8K-UIFMTE8AP9OdnATdWkm46McptaVgfi5Lsrn_sFPVCFUNlDRdYZ=s2000&w=1440&h=860&fit=cover&output=webp&q=56" alt=""></picture>
+  </div>
+  <div class="wrap hero__txt">
+    <span class="k">Arquitetura · Engenharia · Construção · Sertãozinho/SP</span>
+    <h1>Do projeto à obra pronta, <span class="hl">num só escritório</span></h1>
+    <p>A Construções Alvarez une projeto arquitetônico e engenharia para tirar a sua casa ou o seu ponto comercial do papel, com atendimento próximo e acompanhamento em cada etapa.</p>
+    <div class="hero__cta">
+      <a class="btn btn--o" href="https://wa.me/5516992125340?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Falar no WhatsApp</a>
+      <a class="btn btn--g" href="#obras">Ver obras</a>
+    </div>
+    <div class="hero__foot"><a href="https://maps.google.com/?cid=2395343468920067227" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span>&nbsp; 5,0 · 5 avaliações no Google</a><span>Av. Affonso Trigo, 1576 · Jardim 5 de Dezembro · Sertãozinho/SP</span></div>
+  </div>
+</section>
+
+<section class="nums" aria-label="Números">
+  <div class="wrap nums__grid">
+    <div class="num rv"><strong><span class="cnt" data-to="5" data-dec="1">5,0</span><small>★</small></strong><span>nota no Google</span></div>
+    <div class="num rv d1"><strong><span class="cnt" data-to="5">5</span><small>de 5</small></strong><span>clientes deram nota máxima</span></div>
+    <div class="num rv d2"><strong>2<small>em 1</small></strong><span>arquitetura e engenharia no mesmo escritório</span></div>
+    <div class="num rv d3"><strong>Sertãozinho</strong><span>e região, obras residenciais e comerciais</span></div>
+  </div>
+</section>
+
+<section class="split" id="servicos">
+  <div class="wrap split__grid">
+    <div class="split__txt rv">
+      <span class="k">Serviços</span>
+      <h2>Tudo o que a sua obra precisa</h2>
+      <p class="lead">Você conversa com uma só equipe, do primeiro desenho até a entrega: menos retrabalho, menos surpresa e mais tranquilidade.</p>
+      <ol class="steps" id="steps">
+        <li class="on"><b>01</b>Projeto arquitetônico</li>
+        <li><b>02</b>Engenharia e gestão de obra</li>
+        <li><b>03</b>Projetos comerciais</li>
+      </ol>
+      <a class="btn btn--o" href="https://wa.me/5516992125340?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Pedir orçamento</a>
+    </div>
+    <div class="cats">
+      <article class="cat rv" data-i="0">
+        <div class="cat__img"><img src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7lukLmLO1OBvP58qdbA9XtD2OKrU2zhpNt4knpIib3H0DTmrVStU1J-Gj0dETNC96PJ2GdsBlwci-m7fqSDg47_F-19Dsqrx4QYX0Xm3GtEWk20MHWHJ5YP0uFjYZTG-esTm9CvTT2QsPN=s2000&w=900&h=720&fit=cover&output=webp&q=58" width="900" height="720" loading="lazy" decoding="async" alt="Sobrado amplo com varanda no piso superior e garagem coberta"></div>
+        <h3>Projeto arquitetônico</h3>
+        <p>Casas pensadas para o seu terreno, a sua rotina e o seu orçamento, com fachada moderna e ambientes bem resolvidos.</p>
+        <a class="ul" href="#obras">Ver residências →</a>
+      </article>
+      <article class="cat rv" data-i="1">
+        <div class="cat__img"><img src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4CZOuthaWVgnSL-E1pfiERwUkoEKN5zF6Jh2QLbasYavhmpz4eyUrAAr4P_mSwkLuLlH5xOfM71MkD2TcfmonXU2rzZvD4NNZeHK_iVdMEyfDRJH3o6A9RquGw6K4dvNit3JKJo0x0blns=s2000&w=900&h=720&fit=cover&output=webp&q=58" width="900" height="720" loading="lazy" decoding="async" alt="Sobrado construído com fachada em tons claros e volume em cor terracota"></div>
+        <h3>Engenharia e gestão de obra</h3>
+        <p>A parte técnica e o gerenciamento da construção, para a obra seguir o projeto com qualidade, controle de custo e prazo.</p>
+        <a class="ul" href="#contato">Falar sobre a minha obra →</a>
+      </article>
+      <article class="cat rv" data-i="2">
+        <div class="cat__img"><img src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4CPw0Rj0Li6UwPhWlMkIrFVVAJYi4eJvZpwzPca9aTp6UQgGg9TA90lEecgZywYTUZ0CyWWxxYUltVrMrXEcD7m7DCBfdKRBegOpWuzNObQ30MY1uJfMk75wc6n8JYppYiKqE0YBJKWFOJ=s2000&w=900&h=720&fit=cover&output=webp&q=58" width="900" height="720" loading="lazy" decoding="async" alt="Cafeteria com balcão de doces, mesas e iluminação embutida"></div>
+        <h3>Projetos comerciais</h3>
+        <p>Lojas, cafés, escritórios e galpões: espaços que funcionam para o seu negócio e causam boa impressão no cliente.</p>
+        <a class="ul" href="#obras">Ver comerciais →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="proc" aria-label="Como funciona">
+  <div class="wrap">
+    <div class="head rv"><div><span class="k">Como funciona</span><h2>Sua obra em quatro etapas</h2></div><p class="lead">Do primeiro café à entrega das chaves, você sabe sempre em que ponto a obra está.</p></div>
+    <div class="proc__grid">
+      <div class="pcard rv"><b class="hl">01</b><h3>Conversa e terreno</h3><p>Entendemos o que você precisa, o seu terreno e quanto pretende investir.</p></div>
+      <div class="pcard rv d1"><b class="hl">02</b><h3>Projeto</h3><p>Desenvolvemos o projeto arquitetônico e ajustamos com você até ficar do seu jeito.</p></div>
+      <div class="pcard rv d2"><b class="hl">03</b><h3>Engenharia</h3><p>A parte técnica e o planejamento da obra, para construir com segurança.</p></div>
+      <div class="pcard rv d3"><b class="hl">04</b><h3>Obra e entrega</h3><p>Gerenciamos a construção até a entrega, com acompanhamento de perto.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="imm" aria-label="Nosso compromisso">
+  <img src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7u9n26jDlhXSzkvFDF5Omzhst_CLy5WsjoilCDJf5WmEzLp1-wpXYzTbOp7JhAfg5AkbUXElrSL3dLDrsQFWIBOH_8hbSZ4JU_KHRC4i_eXs4tZ2EEOke6nHs-Fu-hojzuslE_8GC9tPAF=s2000&w=1600&h=1060&fit=cover&output=webp&q=50" width="1600" height="1060" loading="lazy" decoding="async" alt="" id="immImg">
+  <div class="imm__txt">
+    <span class="k rv">Nosso compromisso</span>
+    <h2 class="rv">Excelência no atendimento, qualidade no resultado</h2>
+    <p class="rv d1">É o que os nossos clientes dizem no Google. Cada projeto é tratado com cuidado, do primeiro traço até a última vistoria.</p>
+    <div class="pills rv d2"><span>Residencial</span><span>Comercial</span><span>Projeto arquitetônico</span><span>Engenharia</span><span>Gestão de obra</span><span>Estilo moderno</span></div>
+  </div>
+</section>
+
+<section class="gal" id="obras">
+  <div class="wrap">
+    <div class="head rv"><div><span class="k">Galeria</span><h2>Obras e projetos</h2></div>
+      <div class="tabs" role="tablist" aria-label="Galeria"><button role="tab" aria-selected="true" aria-controls="g1" id="t1">Residências</button><button role="tab" aria-selected="false" aria-controls="g2" id="t2">Comercial</button></div></div>
+    <div class="grid rv" id="g1" role="tabpanel" aria-labelledby="t1">
+      <figure class="big"><img src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7lukLmLO1OBvP58qdbA9XtD2OKrU2zhpNt4knpIib3H0DTmrVStU1J-Gj0dETNC96PJ2GdsBlwci-m7fqSDg47_F-19Dsqrx4QYX0Xm3GtEWk20MHWHJ5YP0uFjYZTG-esTm9CvTT2QsPN=s2000&w=760&h=620&fit=cover&output=webp&q=56" width="760" height="620" loading="lazy" decoding="async" alt="Sobrado com varanda envidraçada e garagem para dois carros"></figure>
+      <figure><img src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5FUt0ucUTeWOBOBYHxH-fdvCYrBDtwOCH01MvU-x-0IAmRQWm0kn_fsou9PCtnDh6APIfgsPZWbEeWGfKScilRTNK8K-UIFMTE8AP9OdnATdWkm46McptaVgfi5Lsrn_sFPVCFUNlDRdYZ=s2000&w=420&h=300&fit=cover&output=webp&q=55" width="420" height="300" loading="lazy" decoding="async" alt="Residência térrea moderna com palmeira na entrada"></figure>
+      <figure><img src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4CZOuthaWVgnSL-E1pfiERwUkoEKN5zF6Jh2QLbasYavhmpz4eyUrAAr4P_mSwkLuLlH5xOfM71MkD2TcfmonXU2rzZvD4NNZeHK_iVdMEyfDRJH3o6A9RquGw6K4dvNit3JKJo0x0blns=s2000&w=420&h=300&fit=cover&output=webp&q=55" width="420" height="300" loading="lazy" decoding="async" alt="Sobrado com fachada clara e detalhe terracota"></figure>
+      <figure><img src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb572SKSltKCJvisGckDqtNlrCYwJzQcHpqw5iAfXLNCsH2ZQaxB-fGI2095ow8JZxheUNoZdz-q0s8a5XySzYfPXQG02RNKjwK6KBhHvWUVJt9JVk8lotbddgVLUddtZnRUFO2CEnc9FUM=s2000&w=420&h=300&fit=cover&output=webp&q=55" width="420" height="300" loading="lazy" decoding="async" alt="Sobrado de esquina com volumes em tons terrosos"></figure>
+      <figure><img src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7l4uNC5kg05USZOK92LQOzWhcax5gb3IZ62AhVglUtVR4ZVdZKET_fjge91uhH3cGeDdR9IX9VE24gJQbh3sP5IrCvOjtSFTA-HZTchO5Y095Mkv2DqOBwBMyfijyxmm4wuLLmy9KyckH6=s2000&w=420&h=300&fit=cover&output=webp&q=55" width="420" height="300" loading="lazy" decoding="async" alt="Jardim interno com escada e vaso de planta"></figure>
+    </div>
+    <div class="grid" id="g2" role="tabpanel" aria-labelledby="t2" hidden>
+      <figure class="big"><img src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4CPw0Rj0Li6UwPhWlMkIrFVVAJYi4eJvZpwzPca9aTp6UQgGg9TA90lEecgZywYTUZ0CyWWxxYUltVrMrXEcD7m7DCBfdKRBegOpWuzNObQ30MY1uJfMk75wc6n8JYppYiKqE0YBJKWFOJ=s2000&w=760&h=620&fit=cover&output=webp&q=56" width="760" height="620" loading="lazy" decoding="async" alt="Cafeteria com balcão, mesas e piso decorado"></figure>
+      <figure class="wide"><img src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4M6ZobB0bV1Z_bmc3Wxqzz1d7-9m2wZAxMS_5MrE9KR0ar6rzefyF0TIo1JdEl8DHY4ir9d_CBTJua-tzV9cKbKzq4zYHYXWw8TV8GOZSLwAJ5DlUDYkR99p1YK6ijBeD0lLFS2cMY6WQ=s2000&w=760&h=300&fit=cover&output=webp&q=55" width="760" height="300" loading="lazy" decoding="async" alt="Prédio comercial vermelho em avenida de Sertãozinho"></figure>
+      <figure><img src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4itfOkjROT8MRN2h8L98rSjt9y-zs4nhTWM6x4-YF0s7w9CdNZ8ysWJcppMVZ91aoifkBi_yFJ5P5LMCYTRgbzP9EnjriISIahOftx1cKlq-59QwM2litQfYMYsK2qZtSDpieHkvsimUQ=s2000&w=420&h=300&fit=cover&output=webp&q=55" width="420" height="300" loading="lazy" decoding="async" alt="Cozinha planejada com ilha e armários cinza"></figure>
+      <figure><img src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7u9n26jDlhXSzkvFDF5Omzhst_CLy5WsjoilCDJf5WmEzLp1-wpXYzTbOp7JhAfg5AkbUXElrSL3dLDrsQFWIBOH_8hbSZ4JU_KHRC4i_eXs4tZ2EEOke6nHs-Fu-hojzuslE_8GC9tPAF=s2000&w=420&h=300&fit=cover&output=webp&q=55" width="420" height="300" loading="lazy" decoding="async" alt="Conjunto de imóveis com portas vermelhas"></figure>
+    </div>
+    <p class="gal__note">Fotos de obras e projetos publicadas pela Construções Alvarez no Google.</p>
+  </div>
+</section>
+
+<section class="about" id="sobre">
+  <div class="wrap about__grid">
+    <figure class="about__pic rv"><img src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/grass-cs/AL4_8Wj_eLeanXYMHXrU4bOJ14wyI10swtYKvalROMz8Qc3ZxpojjZ5frUJ7UOjiRWN1NXQeaOe6qcMr7UNLBppMxzebMkN21lc0R4dW3fO0-RXVjhELEX7AKbMw_iUhzi-SHTeuzeMLxabVYFaY=s2000&w=560&h=700&fit=cover&output=webp&q=60" width="560" height="700" loading="lazy" decoding="async" alt="Sala de reuniões do escritório Construções Alvarez em Sertãozinho"><figcaption><b>Construções Alvarez</b><span>Arquitetura e Engenharia · Sertãozinho/SP</span></figcaption></figure>
+    <div class="rv d1">
+      <span class="k">Sobre o escritório</span>
+      <h2>Arquitetura e engenharia trabalhando juntas</h2>
+      <p class="lead">Na Construções Alvarez, quem projeta conversa todos os dias com quem constrói. O resultado é uma obra mais previsível, sem aquela distância entre o que foi desenhado e o que foi entregue.</p>
+      <p style="color:var(--muted)">Atendemos obras residenciais e comerciais em Sertãozinho e região, no nosso escritório na Av. Affonso Trigo.</p>
+      <ul class="checks">
+        <li>Projeto arquitetônico e engenharia no mesmo time</li>
+        <li>Gerenciamento da obra do início à entrega</li>
+        <li>Atendimento próximo e preço justo</li>
+      </ul>
+      <a class="btn btn--o" href="https://wa.me/5516992125340?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20conversa%20no%20escrit%C3%B3rio." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Agendar uma conversa</a>
+    </div>
+  </div>
+</section>
+
+<section class="rev" aria-label="Avaliações">
+  <div class="wrap">
+    <div class="rate rv">
+      <strong class="hl">5,0</strong>
+      <div><span class="stars" aria-hidden="true">★★★★★</span><h2>Nota máxima no Google</h2><p>Todas as avaliações de clientes com 5 estrelas.</p></div>
+      <a class="btn btn--g" href="https://maps.google.com/?cid=2395343468920067227" target="_blank" rel="noopener">Ler avaliações</a>
+    </div>
+    <div class="quotes">
+      <figure class="q rv"><blockquote>Excelentes profissionais, muito satisfeito pelos serviços prestados por eles, tanto projeto arquitetônico como engenharia. Recomendo a todos.</blockquote><figcaption><b>Luiz Netto</b>Projeto e engenharia · Google</figcaption></figure>
+      <figure class="q rv d1"><blockquote>Recomendamos os serviços pela excelência no atendimento e pela qualidade nos resultados apresentados.</blockquote><figcaption><b>Luciano Camilo</b>Google</figcaption></figure>
+      <figure class="q rv d2"><blockquote>Fui muito bem atendido. Ótimo preço, gerenciamento de projetos, estilo moderno.</blockquote><figcaption><b>Jocelio da Cruz Mendes</b>Gerenciamento de projetos · Google</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="duvidas" aria-label="Perguntas frequentes">
+  <div class="wrap faq__grid">
+    <div class="rv"><span class="k">Dúvidas</span><h2>Perguntas frequentes</h2><p class="lead" style="margin:1.2rem 0 1.6rem">Não achou a sua? Chame no WhatsApp.</p><a class="ul" href="https://wa.me/5516992125340?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20um%20projeto." target="_blank" rel="noopener">Perguntar no WhatsApp →</a></div>
+    <div class="acc rv d1">
+      <details open><summary>Vocês fazem só o projeto ou também a obra?</summary><p>Os dois. Você pode contratar só o projeto arquitetônico ou seguir com a gente na engenharia e no gerenciamento da obra até a entrega.</p></details>
+      <details><summary>Atendem obras comerciais?</summary><p>Sim. Além de residências, fazemos projetos e obras para lojas, cafés, escritórios e outros pontos comerciais.</p></details>
+      <details><summary>Como começa o atendimento?</summary><p>Com uma conversa, pelo WhatsApp ou no escritório. Entendemos o que você precisa, olhamos o terreno ou o imóvel e explicamos os próximos passos.</p></details>
+      <details><summary>Quanto custa um projeto?</summary><p>Depende do tamanho e do tipo da obra. Depois da primeira conversa enviamos uma proposta clara, sem surpresa no meio do caminho.</p></details>
+      <details><summary>Onde vocês atendem?</summary><p>Em Sertãozinho e região. O escritório fica na Av. Affonso Trigo, 1576, no Jardim 5 de Dezembro.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contato">
+  <img src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb572SKSltKCJvisGckDqtNlrCYwJzQcHpqw5iAfXLNCsH2ZQaxB-fGI2095ow8JZxheUNoZdz-q0s8a5XySzYfPXQG02RNKjwK6KBhHvWUVJt9JVk8lotbddgVLUddtZnRUFO2CEnc9FUM=s2000&w=1440&h=900&fit=cover&output=webp&q=48" width="1440" height="900" loading="lazy" decoding="async" alt="">
+  <div class="wrap cta__grid">
+    <div class="rv">
+      <span class="k">Contato</span>
+      <h2>Vamos tirar a sua obra do papel?</h2>
+      <div class="cta__alt">
+        <a href="tel:+5516992125340">(16) 99212-5340</a>
+        <span>Av. Affonso Trigo, 1576 · Jardim 5 de Dezembro · Sertãozinho/SP · 14160-100</span>
+        <a class="ul" style="justify-self:start;margin-top:.4rem" href="https://maps.google.com/?cid=2395343468920067227" target="_blank" rel="noopener">Ver no mapa →</a>
+      </div>
+      <p class="hours">Atendimento em horário comercial, até as 18h.</p>
+    </div>
+    <form class="form rv d1" id="form">
+      <h3>Conte sobre a sua obra</h3>
+      <input name="nome" required autocomplete="name" placeholder="Seu nome" aria-label="Seu nome">
+      <select name="tipo" aria-label="Serviço"><option>Projeto de casa</option><option>Projeto e obra completos</option><option>Engenharia / gestão de obra</option><option>Projeto comercial</option><option>Reforma ou ampliação</option></select>
+      <input name="bairro" autocomplete="address-level2" placeholder="Bairro ou cidade da obra" aria-label="Bairro ou cidade da obra">
+      <button class="btn btn--o" type="submit"><svg aria-hidden="true"><use href="#wa"/></svg>Enviar pelo WhatsApp</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div><a href="#topo" class="logo" aria-label="Voltar ao topo"><b>ALVAREZ</b><small>Arquitetura e Engenharia</small></a>
+        <p class="footer__about">Projeto arquitetônico, engenharia e construção em Sertãozinho/SP.</p></div>
+      <div><p class="fh">Navegue</p><ul><li><a href="#servicos">Serviços</a></li><li><a href="#obras">Obras</a></li><li><a href="#sobre">Sobre</a></li><li><a href="#duvidas">Dúvidas</a></li></ul></div>
+      <div><p class="fh">Endereço</p><address>Av. Affonso Trigo, 1576<br>Jardim 5 de Dezembro · Sertãozinho/SP<br>CEP 14160-100</address></div>
+      <div><p class="fh">Contato</p><ul><li><a href="https://wa.me/5516992125340?text=Ol%C3%A1!%20Vim%20pelo%20site." target="_blank" rel="noopener">WhatsApp (16) 99212-5340</a></li><li><a href="https://maps.google.com/?cid=2395343468920067227" target="_blank" rel="noopener">Avaliações no Google</a></li></ul></div>
+    </div>
+    <div class="giant hl" aria-hidden="true">Alvarez</div>
+    <div class="footer__bar"><span>Construções Alvarez · Arquitetura e Engenharia</span><span>© 2026 Construções Alvarez · Sertãozinho/SP</span></div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/5516992125340?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
+
+<script>
+(function(){
+  var body=document.body;
+  try{var d=document.querySelector('meta[name="arqhunter-criado"]');if(d){var c=new Date(d.content),dias=(Date.now()-c)/864e5;if(dias>7){body.innerHTML='<div style="font-family:Barlow,sans-serif;min-height:100vh;display:grid;place-items:center;text-align:center;padding:40px;color:#f2f4f8;background:#111317"><div><h1 style="font-size:2rem;font-weight:400">Prévia expirada</h1><p style="color:#aab1be;margin-top:12px">Esta demonstração ficou disponível por 7 dias. Fale com a gente para reativar.</p></div></div>';return}}}catch(e){}
+  var nav=document.getElementById('nav'),b=document.getElementById('burger');
+  function solid(){nav.classList.toggle('solid',scrollY>40)}addEventListener('scroll',solid,{passive:true});solid();
+  b.addEventListener('click',function(){var o=nav.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')});
+  nav.querySelectorAll('.nav__links a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');b.setAttribute('aria-expanded',false)})});
+  var IO='IntersectionObserver' in window,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var io=IO?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'}):null;
+  document.querySelectorAll('.rv').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+  if(IO&&!rm){var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;co.unobserve(e.target);var el=e.target,to=+el.dataset.to,dec=+(el.dataset.dec||0),t0=null;
+    function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1400,1),v=to*(1-Math.pow(1-p,3));el.textContent=v.toFixed(dec).replace('.',',');if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)})},{threshold:.6});
+    document.querySelectorAll('.cnt').forEach(function(el){co.observe(el)})}
+  var li=document.querySelectorAll('#steps li');
+  if(IO){var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=+e.target.dataset.i;li.forEach(function(x,j){x.classList.toggle('on',j===i)})}})},{rootMargin:'-45% 0px -45% 0px'});
+    document.querySelectorAll('.cat').forEach(function(c){so.observe(c)})}
+  var tabs=document.querySelectorAll('[role=tab]');
+  tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on});document.getElementById(t.getAttribute('aria-controls')).classList.add('rv','in')})});
+  var im=document.getElementById('immImg'),sec=im.parentElement,tk=false;
+  if(!rm)addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){var rc=sec.getBoundingClientRect();if(rc.bottom>0&&rc.top<innerHeight){im.style.transform='translateY('+(-rc.top*.12-60)+'px)'}tk=false})},{passive:true});
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();var f=e.target;
+    var t='Olá! Sou '+f.nome.value+' e vim pelo site da Construções Alvarez. Tenho interesse em: '+f.tipo.value+(f.bairro.value?' (obra em '+f.bairro.value+')':'')+'.';
+    window.open('https://wa.me/5516992125340?text='+encodeURIComponent(t),'_blank','noopener')});
+})();
+</script>
+<script data-skadi-pv>(function(){try{var s=(location.pathname.match(/\/p\/([a-z0-9-]+)/)||[])[1];if(!s||/bot|crawl|spider|lighthouse|headless|pagespeed/i.test(navigator.userAgent))return;for(var i=0;i<localStorage.length;i++){if(/^sb-.*-auth-token$/.test(localStorage.key(i)||""))return}var k="skpv_"+s;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");var b=JSON.stringify({s:s});if(navigator.sendBeacon)navigator.sendBeacon("/api/pv",new Blob([b],{type:"application/json"}));else fetch("/api/pv",{method:"POST",headers:{"Content-Type":"application/json"},body:b,keepalive:true})}catch(e){}})();</script>
+</body>
+</html>
