@@ -225,6 +225,7 @@
       d7_after: Math.max(2, Math.min(60, parseInt(val("d7_after"), 10) || 7)),
       ...(extra || {})
     };
+    const bOn = f.querySelector("[name=busca_on]"); if (bOn) row.busca_on = bOn.checked;
     const norm = (t) => String(t || "").replace(/\r/g, "").trim();
     row.pitch_on = f.querySelector("[name=pitch_on]").checked;
     STEPS.forEach(k => {
@@ -259,11 +260,29 @@
     load();
   }
 
+  // lista da semana: toda segunda o skadi busca leads novos sozinho (api/_busca.js)
+  function buscaHtml(c, ready) {
+    if (c.busca_on === undefined) return `<p class="mcp-note wa-warnline">Lista automática de segunda: falta rodar o <b>supabase/busca.sql</b> no Supabase.</p>`;
+    const meta = (c.daily_limit || 30) * 6;
+    const d = new Date(Date.now() - 3 * 3600e3); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+    const n = c.busca_semana === d.toISOString().slice(0, 10) ? c.busca_n || 0 : 0;
+    const falta = n < meta;
+    return `
+        <label class="wa-switch">
+          <input type="checkbox" name="busca_on" ${c.busca_on ? "checked" : ""}>
+          <span class="wa-switch__ui"></span>
+          <span><b>Lista da semana automática</b><small>Toda segunda de manhã, antes do disparo, entram ${meta} leads novos no CRM: arquitetos, engenheiros, design de interiores e construtoras do Brasil todo, só com WhatsApp e sem repetir.</small></span>
+        </label>
+        <div class="mcp-row wa-busca"><span>Nesta semana: <b>${n} de ${meta}</b>${c.busca_at ? ` <small>(última busca ${ago(c.busca_at)})</small>` : ""}</span>
+          ${falta ? `<button class="mcp-mini" data-act="busca" type="button" ${ready && c.busca_on && !S.busy ? "" : "disabled"}>${S.busy === "busca" ? "Buscando…" : "Buscar agora"}</button>` : ""}</div>`;
+  }
+
   async function act(a, okMsg) {
     S.busy = a; render();
     try {
       const d = await api(a, "POST");
-      say(a === "run" ? (d.note || "Rodou.") : okMsg);
+      say(a === "run" || a === "busca" ? (d.note || "Rodou.") : okMsg);
+      if (a === "busca" && window.crmLoad) window.crmLoad();      // os leads novos já aparecem no CRM
     } catch (e) { say(e.message); }
     S.busy = ""; load(true);
   }
@@ -418,10 +437,11 @@
           <span class="wa-switch__ui"></span>
           <span><b>Disparo automático</b><small>Seg a sex das 9h às 20h e sábado das 9h ao meio-dia, com as mensagens espalhadas no período. Para sozinho se o WhatsApp desconectar ou limitar.</small></span>
         </label>
+        ${buscaHtml(c, ready)}
         <div class="wa-grid">
-          <label><span class="mcp-label">Mensagens por dia</span>
+          <label><span class="mcp-label">Pessoas novas por dia</span>
             <input class="field__input" name="daily_limit" type="number" min="1" max="60" value="${esc(c.daily_limit || 30)}">
-            <small>Até 30 por dia é um bom limite.</small></label>
+            <small>Os retornos saem à parte e não gastam esse número.</small></label>
           <label><span class="mcp-label">Seu nome nas mensagens</span>
             <input class="field__input" name="sender_name" value="${esc(c.sender_name || "")}" placeholder="Ex.: Lucas"></label>
           <label><span class="mcp-label">Seu WhatsApp pra avisos</span>
@@ -547,8 +567,12 @@
     }
     if (a === "sendlink" || a === "skiplink" || a === "sentlink") return linkAct(a, +t.dataset.i);
     if (a === "run") {
-      if (confirm("Disparar agora? O robô manda as mensagens de hoje (até o seu limite por dia) pros leads da fila.")) act("run");
+      if (confirm("Disparar agora? O robô manda as mensagens de hoje (as pessoas novas até o seu limite por dia, mais os retornos vencidos).")) act("run");
       return;
+    }
+    if (a === "busca") {
+      say("Buscando pelo Brasil… leva até 1 minuto.");
+      return act("busca");
     }
     if (a === "resetmsgs") {
       if (!confirm("Voltar as 3 mensagens pros textos padrão do skadi?")) return;

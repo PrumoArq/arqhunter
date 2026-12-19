@@ -1,6 +1,14 @@
 {
   "crons": [
     {
+      "path": "/api/busca-semana",
+      "schedule": "0 9 * * 1"
+    },
+    {
+      "path": "/api/busca-semana?vez=2",
+      "schedule": "0 10 * * 1"
+    },
+    {
       "path": "/api/wa-run",
       "schedule": "0 12 * * 1-6"
     },

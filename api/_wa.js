@@ -305,7 +305,7 @@ export function wantsPreview(text) {
 }
 
 /* nota de oportunidade (mesma lógica do lead.js) — define quem é abordado primeiro */
-function score(p) {
+export function score(p) {
   let site;
   if (!p.site) site = p.siteFraco ? 40 : 45;
   else if (hasScore(p)) site = Math.round((100 - p.siteScore) * 0.45);
@@ -336,6 +336,12 @@ export function spreadDelays(count) {
   const avg = Math.max(90, Math.floor((left * 0.85) / Math.max(1, count)));
   const min = Math.max(90, Math.round(avg * 0.8));
   return { delayMin: min, delayMax: Math.max(min + 30, Math.round(avg * 1.2)) };
+}
+
+// quantas mensagens cabem até o fim do expediente (o intervalo mínimo é de 90 a 120 s)
+function dayRoom() {
+  const { hour, minute, weekday } = brNow();
+  return Math.floor(Math.max(0, (workEnd(weekday) * 60 - (hour * 60 + minute)) * 60) / 105);
 }
 
 async function pool(items, n, fn) {
@@ -385,7 +391,8 @@ export async function runLabels() {
   return { ok: true, labeled: n, pending: (plan.to_label || []).length };
 }
 
-export async function runDaily({ manual = false } = {}) {
+// newToday: quantas pessoas NOVAS já foram chamadas hoje (o botão "Disparar agora" informa)
+export async function runDaily({ manual = false, newToday = null } = {}) {
   const { runKey } = env();
   const note = async (t) => { try { await rpc("wa_run_note", { p_key: runKey, p_note: t }); } catch (e) {} return t; };
   const plan = await rpc("wa_plan", { p_key: runKey });
@@ -403,27 +410,25 @@ export async function runDaily({ manual = false } = {}) {
   let labeled = 0;
   const labelLeft = async () => { const left = 52000 - (Date.now() - t0); if (left > 10000) labeled = await labelPending(plan, runKey, left); return labeled; };
 
-  let budget = Math.max(0, (cfg.daily_limit || 30) - (plan.sent_today || 0));
-  if (!budget) { await labelLeft(); return { ok: true, note: await note(`Limite de hoje já atingido (${cfg.daily_limit}).${labeled ? ` · ${labeled} etiquetados` : ""}`) }; }
+  // o limite por dia vale SÓ pra gente nova; os retornos (d3/d7) saem à parte e não gastam essas vagas
+  const limit = cfg.daily_limit || 30;
+  const room = dayRoom();                                       // quantas mensagens ainda cabem no horário de hoje
+  const newLeft = Math.min(room, Math.max(0, limit - (newToday == null ? (plan.sent_today || 0) : newToday)));
+  const due = plan.followups || [];
+  if (!newLeft && !due.length) { await labelLeft(); return { ok: true, note: await note(`As ${limit} pessoas novas de hoje já foram chamadas e não há retorno vencido.${labeled ? ` · ${labeled} etiquetados` : ""}`) }; }
 
   const optout = new Set(plan.optout || []);
-  const msgs = [];        // { lead, step, number, phone, jid, lid, text }
-
-  for (const f of (plan.followups || [])) {
-    if (msgs.length >= budget) break;
-    const p = f.prospect || {};
-    msgs.push({ lead: f, step: f.next, number: f.jid || f.phone, phone: f.phone, jid: f.jid, text: messageFor(p, f.next, cfg) });
-  }
+  const news = [];        // { lead, step, number, phone, jid, lid, text }
 
   const limits = await waLimits();
   const semWa = [];
-  if (msgs.length < budget && limits.canNew) {
-    const seen = new Set(msgs.map(m => m.phone));
+  if (newLeft && limits.canNew) {
+    const seen = new Set(due.map(f => f.phone));
     const fresh = (plan.fresh || [])
       .map(l => ({ l, phone: waPhone(l.prospect) }))
       .filter(x => x.phone && !optout.has(x.phone) && !seen.has(x.phone) && (seen.add(x.phone), true))
       .sort((a, b) => score(b.l.prospect || {}) - score(a.l.prospect || {}))
-      .slice(0, Math.min(80, (budget - msgs.length) * 3));
+      .slice(0, Math.min(80, newLeft * 3));
     if (fresh.length) {
       const chk = await uaz("POST", "/chat/check", { numbers: fresh.map(x => x.phone) }).catch(() => null);
       const byQuery = new Map((Array.isArray(chk) ? chk : []).map(c => [String(c.query || "").replace(/\D/g, ""), c]));
@@ -431,12 +436,16 @@ export async function runDaily({ manual = false } = {}) {
         const c = byQuery.get(x.phone);
         if (!c) continue;                                   // sem resposta da checagem: tenta amanhã
         if (!c.isInWhatsapp) { semWa.push({ lead_id: x.l.id, phone: x.phone, step: "sem_wa", direction: "out" }); continue; }
-        if (msgs.length >= budget) continue;
-        msgs.push({ lead: x.l, step: "d0", number: c.jid || x.phone, phone: x.phone, jid: c.jid || null, lid: c.lid || null,
+        if (news.length >= newLeft) continue;
+        news.push({ lead: x.l, step: "d0", number: c.jid || x.phone, phone: x.phone, jid: c.jid || null, lid: c.lid || null,
                     text: messageFor(x.l.prospect || {}, "d0", cfg) });
       }
     }
   }
+  // retornos: todos os vencidos (se não couberem no horário, o resto sai no próximo dia)
+  const fupsOut = due.slice(0, Math.max(0, room - news.length))
+    .map(f => ({ lead: f, step: f.next, number: f.jid || f.phone, phone: f.phone, jid: f.jid, text: messageFor(f.prospect || {}, f.next, cfg) }));
+  const msgs = [...fupsOut, ...news];
   if (semWa.length) await rpc("wa_log", { p_key: runKey, p_rows: semWa }).catch(() => null);
 
   if (!msgs.length) {

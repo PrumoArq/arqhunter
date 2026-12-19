@@ -10,11 +10,14 @@
 //   POST /api/wa?a=skiplink → tira o lead da lista "Querem ver a prévia" ({sent:true} = "já mandei por fora")
 //   POST /api/wa?a=sendfile → manda uma imagem ou PDF (proposta, orçamento…) pro lead, com legenda
 //   POST /api/wa?a=run    → roda o disparo agora (fora do horário automático)
+//   POST /api/wa?a=busca  → completa a lista da semana agora (api/_busca.js)
 //   POST /api/wa?a=sync   → etapa mudou no CRM → RoiData + etiquetas
 // Sempre exige o login do skadi (Authorization: Bearer <token do Supabase>)
 // e só funciona pra quem é dono da chave do robô (CRON_SECRET).
 // ============================================================
 import { env, missingEnv, rpc, rest, userFromJwt, uaz, roi, ROI_STAGE, waStatus, waLimits, sendText, labelIds, syncStage, runDaily, messageFor, waPhone, wantsPreview, PUBLIC_URL } from "./_wa.js";
+
+import { listaDaSemana } from "./_busca.js";
 
 export const config = { maxDuration: 60 };
 
@@ -167,7 +170,18 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
 
-    if (a === "run") return res.status(200).json(await runDaily({ manual: true }));
+    // completa a lista da semana agora (a mesma busca que roda sozinha na segunda)
+    if (a === "busca") {
+      if (!ownerOk) return res.status(403).json({ error: "Só o dono do robô." });
+      const { notify_number, ...r } = await listaDaSemana();
+      return res.status(200).json(r);
+    }
+
+    if (a === "run") {
+      const day = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
+      const n = await rest(`wa_messages?select=id&direction=eq.out&step=eq.d0&created_at=gte.${day}T03:00:00Z`, jwt).catch(() => null);
+      return res.status(200).json(await runDaily({ manual: true, newToday: Array.isArray(n) ? n.length : null }));
+    }
 
     if (a === "sync") {
       const ext = String(body.ext_id || "");
