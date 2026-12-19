@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171817">
+<title>JC Engenharia e Soluções | Eng. Júlio Cesar · Sertãozinho</title>
+<meta name="description" content="JC Engenharia e Soluções, do Eng. Júlio Cesar, em Sertãozinho, SP. Fale sobre sua demanda de engenharia e solicite um orçamento pelo WhatsApp.">
+<link rel="preconnect" href="https://lh3.googleusercontent.com">
+<style>
+:root{color-scheme:dark;--bg:#171817;--panel:#242422;--text:#f6f2ea;--soft:#c9c4bc;--accent:#ffc18d;--line:#ffffff37}
+*,*::before,*::after{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.6 system-ui,sans-serif}h1,h2,h3,p,figure,blockquote{margin:0}
+a{color:inherit}a:hover{color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.wrap{width:min(72rem,100% - 2.5rem);margin-inline:auto}.skip{position:fixed;z-index:9;top:.5rem;left:.5rem;background:var(--accent);color:var(--bg);padding:.65rem;transform:translateY(-160%)}.skip:focus{transform:none}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}.bar{min-height:4.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.65rem;font-size:.9rem;line-height:1.16;font-weight:760;text-decoration:none}.brand b{display:grid;place-items:center;width:2.25rem;height:2.25rem;border:1px solid var(--line);color:var(--accent)}.brand small{display:block;color:var(--soft);font-weight:500;margin-top:.2rem}
+.menu{position:relative}.menu summary{list-style:none;border:1px solid var(--line);padding:.55rem .8rem;cursor:pointer}.menu summary::-webkit-details-marker{display:none}.menu nav{position:absolute;right:0;top:calc(100% + .55rem);min-width:12rem;padding:.5rem;border:1px solid var(--line);background:var(--panel)}.menu a,.desktop a{display:block;padding:.55rem .7rem;text-decoration:none}.desktop{display:none}
+[id]{scroll-margin-top:5rem}
+.hero{padding-block:3rem 1.25rem;display:grid;gap:2.4rem}.tag{color:var(--accent);font-weight:750;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:1rem}h1,h2{font-weight:400;font-family:Georgia,serif;line-height:1.04;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(3rem,6.1vw,6rem);max-width:13ch}h1 em{color:var(--accent);font-style:normal}h2{font-size:clamp(2.35rem,4.5vw,4.5rem)}h3{font-size:1.125rem;line-height:1.35}p.desc,.copy,.steps p,.faq p,address p{color:var(--soft)}p.desc{margin-top:1.1rem;max-width:40ch;font-size:1.08rem}
+.actions{display:flex;gap:.65rem;flex-wrap:wrap;margin-top:1.55rem}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:.65rem 1rem;background:var(--accent);color:#21170e;text-decoration:none;font-weight:750}.btn:hover{background:#ffdbc0;color:#21170e}.btn.secondary{background:transparent;border:1px solid var(--line);color:var(--text)}.btn.secondary:hover{background:var(--panel)}
+.visual{position:relative;display:grid;place-items:center;min-height:16rem;overflow:hidden;background:#fff;border:1px solid var(--line);aspect-ratio:5/4}.visual img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}.visual figcaption{position:absolute;bottom:.7rem;left:.9rem;color:#41413d;font-size:.75rem}
+.croqui{position:absolute;inset:0;display:grid;place-items:center;background:repeating-linear-gradient(0deg,transparent 0 27px,#ffffff13 28px),repeating-linear-gradient(90deg,#222622 0 27px,#ffffff29 28px);color:var(--accent);pointer-events:none;animation:reveal .65s .1s ease-out both}.croqui svg{width:73%;height:auto}@keyframes reveal{from{clip-path:inset(0)}to{clip-path:inset(0 0 0 100%);visibility:hidden}}
+.proof{border-block:1px solid var(--line);background:var(--panel)}.proof .wrap{display:flex;gap:.45rem 1rem;justify-content:space-between;align-items:center;flex-wrap:wrap;padding-block:.95rem}.proof strong{color:var(--accent);margin-right:.25rem}
+.block{padding-block:clamp(3.5rem,8vw,6rem)}.split{display:grid;gap:1.5rem}.copy{margin-top:1rem;max-width:52ch}.steps{padding:0;list-style:none;counter-reset:item;margin:0}.steps li{position:relative;border-top:1px solid var(--line);padding:1rem 0 1rem 2.7rem;counter-increment:item}.steps li::before{content:counter(item,decimal-leading-zero);color:var(--accent);position:absolute;left:0;top:.95rem;font-weight:750}.steps p{margin-top:.4rem}
+.reviews,.contact{background:var(--panel)}.reviews h2{margin-bottom:1.5rem}.track{display:flex;overflow:auto;scroll-snap-type:x mandatory;gap:.9rem;scrollbar-color:var(--accent) var(--bg);padding-bottom:.7rem}.track blockquote{flex:0 0 min(78%,24rem);scroll-snap-align:start;padding:1.4rem;background:var(--bg);border-top:2px solid var(--accent)}.track blockquote p{font-family:Georgia,serif;font-size:1.35rem;line-height:1.35}.track cite{display:block;margin-top:1rem;color:var(--soft);font-style:normal;font-size:.85rem}.reviews .more{display:inline-block;margin-top:1rem}
+.faq h2{margin-bottom:1.15rem}.faq details{border-bottom:1px solid var(--line);padding:.9rem 0}.faq p{margin:.55rem 0 0 1rem;max-width:62ch}.faq summary{cursor:pointer;font-weight:680}
+.contact address{font-style:normal}.contact address p{margin:.5rem 0}.contact address a{display:inline-block;margin-top:.4rem}.more{text-underline-offset:.2em}.contact .split{align-items:center}
+footer .wrap{padding:2rem 0 4rem;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.float{position:fixed;z-index:4;right:1rem;bottom:1rem;width:3rem;height:3rem;border-radius:50%;display:grid;place-items:center;background:#196b47;color:white;box-shadow:0 3px 12px #0007}.float:hover{color:white;background:#217d55}.float svg{width:1.45rem;height:1.45rem}
+@media(min-width:48rem){.wrap{width:min(72rem,100% - 5rem)}.menu{display:none}.desktop{display:flex;gap:.5rem}.hero,.split{grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem)}.hero{align-items:center;padding-block:clamp(2.5rem,5vw,5.25rem)}.track blockquote{flex-basis:calc((100% - 1.8rem)/3)}.proof .wrap{padding-right:1.5rem}}
+@media(prefers-reduced-motion:reduce){.croqui{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#inicio">Ir para o conteúdo</a>
+<header><div class="wrap bar">
+<a class="brand" href="#inicio"><b aria-hidden="true">JC</b><span>JC Engenharia e Soluções<small>Eng. Júlio Cesar</small></span></a>
+<nav class="desktop" aria-label="Menu principal"><a href="#atuacao">Atuação</a><a href="#avaliacoes">Avaliações</a><a href="#contato">Contato</a></nav>
+<details class="menu"><summary>Menu</summary><nav aria-label="Menu principal"><a href="#atuacao">Atuação</a><a href="#avaliacoes">Avaliações</a><a href="#contato">Contato</a></nav></details>
+</div></header>
+<main id="inicio">
+<section class="hero wrap" aria-labelledby="titulo">
+<div><p class="tag">Engenharia · Sertãozinho, SP</p><h1 id="titulo">Uma solução técnica para <em>o seu projeto.</em></h1><p class="desc">Converse com a JC Engenharia e Soluções, do Eng. Júlio Cesar, sobre sua demanda e os próximos passos.</p>
+<div class="actions"><a class="btn" href="https://wa.me/5516991337647?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20JC%20Engenharia%20e%20Solu%C3%A7%C3%B5es%20e%20gostaria%20de%20conversar%20sobre%20um%20or%C3%A7amento.">Falar no WhatsApp ↗</a><a class="btn secondary" href="#atuacao">Conhecer a atuação ↓</a></div></div>
+<figure class="visual">
+<img src="https://lh3.googleusercontent.com/grass-cs/AL4_8WgCqPLJs7XNA0nVIfaaegifa8cpU3fcFAw7UzXL-xNZzQlgmARORXZSHuFs7EIDjv69655Ko1vxAeqIUh1hp7cX9li7nhAAbfpa4CkHJV0StGizKmJS_5KawGOG2Z0LvuDvtZb3wEjKM4Ys=w560-h560-k-no" width="560" height="560" alt="Logo JC Engenharia e Soluções, com engrenagem e chave em laranja" fetchpriority="high">
+<div class="croqui" aria-hidden="true"><svg viewBox="0 0 400 230" fill="none" stroke="currentColor"><path opacity=".5" stroke-dasharray="5 6" d="M20 115h360M200 12v204M78 29v171M320 29v171M78 188h242"/><circle cx="200" cy="115" r="72" stroke-width="2"/><circle cx="200" cy="115" r="54" stroke-width="2"/><circle cx="200" cy="115" r="17"/><path stroke-width="2" d="M188 43V28h24v15m-24 144v15h24v-15M128 103h-14v24h14m144-24h14v24h-14M153 60l-10-11-17 17 10 11m111-17 10-11 17 17-10 11m-111 92-10 11-17-17 10-11m111 17 10 11 17-17-10-11"/><path d="M128 211h144m-144-7v14m144-14v14"/></svg></div>
+<figcaption>Marca da JC Engenharia e Soluções</figcaption>
+</figure>
+</section>
+<section class="proof" aria-label="Nota no Google"><div class="wrap"><span><strong>5,0 ★</strong> de 5 no Google · 4 avaliações</span><a class="more" href="#avaliacoes">Conheça as avaliações ↓</a></div></section>
+<section class="block wrap split" id="atuacao">
+<div><p class="tag">Atuação</p><h2>Engenharia a partir da sua demanda.</h2><p class="copy">A JC Engenharia e Soluções atende em Sertãozinho, SP. Apresente o que você precisa ao Eng. Júlio Cesar para conversar sobre o escopo do serviço.</p></div>
+<ol class="steps"><li><h3>Explique o que precisa resolver</h3><p>Conte qual é o objetivo do trabalho e em que etapa está o projeto.</p></li><li><h3>Compartilhe as referências</h3><p>Se tiver desenhos, fotos, medidas ou especificações, envie junto com a descrição do pedido.</p></li><li><h3>Alinhe o escopo e o orçamento</h3><p>Combine com a JC quais informações ainda são necessárias e como seguir com a proposta.</p></li></ol>
+</section>
+<section class="reviews block" id="avaliacoes"><div class="wrap">
+<p class="tag">Avaliações</p><h2>O que dizem os clientes.</h2>
+<div class="track" tabindex="0" role="region" aria-label="Relatos de clientes no Google">
+<blockquote><p>“Tive uma ótima experiência com a equipe da JC Engenharia e Soluções.”</p><cite>Avaliação no Google</cite></blockquote>
+<blockquote><p>“Empresa qualificada e com profissional competente e ético!”</p><cite>Avaliação no Google</cite></blockquote>
+<blockquote><p>“Responsabilidade, competência e comprometimento, recomendo!”</p><cite>Avaliação no Google</cite></blockquote>
+</div><a class="more" href="https://maps.google.com/?cid=14786398984589246641">Ler no Google Maps ↗</a></div></section>
+<section class="faq block wrap" aria-labelledby="duvidas"><p class="tag">Perguntas frequentes</p><h2 id="duvidas">Antes do primeiro contato.</h2>
+<details><summary>Como solicito um orçamento?</summary><p>Chame pelo WhatsApp e descreva o que precisa, em que etapa está o trabalho e a localização do projeto.</p></details>
+<details><summary>Posso enviar um projeto ou desenho que já tenho?</summary><p>Sim. Compartilhe os arquivos que já tem para facilitar a conversa sobre o escopo e as informações necessárias.</p></details>
+<details><summary>Onde fica a JC Engenharia e Soluções?</summary><p>Na Avenida José Siena, 645, no Jardim Veneto I, em Sertãozinho. O link para o mapa está abaixo.</p></details>
+</section>
+<section class="contact block" id="contato"><div class="wrap split"><div><h2>Vamos conversar sobre o seu projeto?</h2><div class="actions"><a class="btn" href="https://wa.me/5516991337647?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20JC%20Engenharia%20e%20Solu%C3%A7%C3%B5es%20e%20gostaria%20de%20conversar%20sobre%20um%20or%C3%A7amento.">Chamar no WhatsApp ↗</a></div></div>
+<address><strong>JC Engenharia e Soluções · Eng. Júlio Cesar</strong><p>Av. José Siena, 645 · Jardim Veneto I<br>Sertãozinho, SP · 14169-170</p><a href="tel:+5516991337647">(16) 99133-7647</a><br><a class="more" href="https://maps.google.com/?cid=14786398984589246641">Abrir no Google Maps ↗</a></address>
+</div></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#inicio"><b aria-hidden="true">JC</b><span>JC Engenharia e Soluções<small>Eng. Júlio Cesar</small></span></a><a class="more" href="#inicio">Voltar ao início ↑</a></div></footer>
+<a class="float" href="https://wa.me/5516991337647?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20JC%20Engenharia%20e%20Solu%C3%A7%C3%B5es%20e%20gostaria%20de%20conversar%20sobre%20um%20or%C3%A7amento." aria-label="Conversar com a JC Engenharia no WhatsApp">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.5l-4.4 1.2 1.2-4.3a8.5 8.5 0 1 1 15.8-4.4Z"/><path fill="currentColor" stroke="none" d="M8.1 7.3c.5-.3 1.1-.2 1.4.5l.8 1.8c.1.4-.1.7-.7 1.4.5 1.2 1.7 2.4 3.1 3 .5-.6.8-1.1 1.2-1l1.9.9c.6.3.5 1 .2 1.5-.5.7-1.6 1-2.6.7-2.9-.8-5.4-3-6.4-5.8-.4-1.2-.1-2.3 1.1-3Z"/></svg>
+</a>
+<script>
+const menu = document.querySelector('.menu');
+menu.addEventListener('click', event => {
+  if (event.target.closest('a')) menu.open = false;
+});
+menu.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.open) {
+    menu.open = false;
+    menu.querySelector('summary').focus();
+  }
+});
+</script>
+<script data-skadi-pv>(function(){try{var s=(location.pathname.match(/\/p\/([a-z0-9-]+)/)||[])[1];if(!s||/bot|crawl|spider|lighthouse|headless|pagespeed/i.test(navigator.userAgent))return;for(var i=0;i<localStorage.length;i++){if(/^sb-.*-auth-token$/.test(localStorage.key(i)||""))return}var k="skpv_"+s;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");var b=JSON.stringify({s:s});if(navigator.sendBeacon)navigator.sendBeacon("/api/pv",new Blob([b],{type:"application/json"}));else fetch("/api/pv",{method:"POST",headers:{"Content-Type":"application/json"},body:b,keepalive:true})}catch(e){}})();</script>
+</body>
+</html>
