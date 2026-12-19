@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D ArqDesign | Projetos de casas, interiores e comércios em Sumaré/SP</title>
+<meta name="description" content="Escritório de arquitetura e interiores em Sumaré/SP. Veja sua casa, seu ambiente ou seu comércio em 3D antes da obra. Nota 5,0 no Google. Peça orçamento pelo WhatsApp.">
+<meta name="theme-color" content="#e6e8ea">
+<meta name="arqhunter-criado" content="2026-12-19">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" media="(max-width:760px)" href="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6yFowMQpw214BK3UbbAR8MszgI0-7Le7FSt0n0t9GlYbGYgaRlqiZ5cZDRrZPy3hN8599Us-xBgAcemo6OLb7jdKJl0tJ34JrEeNLK4w094VJjYnSIuXGltlMtoCDAZl5BoiydcA%3Ds1600&cx=170&cy=180&cw=1280&ch=1126&w=760&precrop&output=webp&q=56" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width:761px)" href="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5zpywHr1SsEMCvhxgPzOlvl6KqeN48OJKMNgxOx5FVoVC49EjNj-e4jle9gMk_U7jKFE8Ct5Um0Y4lLHuonLcJP6JDlcioVMndahoVS_kiWa8sOlQulSxECV9lu8v86yw3TeyO%3Ds1600&w=1600&output=webp&q=60" fetchpriority="high">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&display=swap" rel="stylesheet"></noscript>
+<style>
+:root{--bg:#e6e8ea;--sf:#fff;--ink:#1a1c20;--mut:#4d525a;--dk:#1a1c20;--dk2:#272a30;--dmut:#b9bec6;--or:#f2824a;--ord:#9c3d12;--line:#cdd1d5;--dline:rgba(255,255,255,.16);--r:22px;--ease:cubic-bezier(.2,.7,.2,1);--pad:clamp(20px,4vw,56px);--sec:clamp(76px,9.5vw,136px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{font-family:"Red Hat Display",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:500;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ord);outline-offset:3px}
+.sv :focus-visible,.hero :focus-visible,.foot :focus-visible{outline-color:var(--or)}
+.wrap{width:100%;max-width:1400px;margin:0 auto;padding-inline:var(--pad)}
+h1,h2,h3{font-weight:700;line-height:1.06;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(2.35rem,5vw,4.6rem);line-height:1.01}
+h2{font-size:clamp(2.05rem,4vw,3.5rem)}
+h3{font-size:1.42rem;letter-spacing:-.015em;line-height:1.2}
+.lead{color:var(--mut);font-size:1.12rem;max-width:30rem;margin-top:1.2rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:54px;padding:.75rem 1.5rem;border-radius:16px;font-weight:700;border:0;cursor:pointer;transition:background .25s,color .25s}
+.btn svg{width:21px;height:21px;flex:none}
+.btn--o{background:var(--or);color:var(--ink)}.btn--o:hover{background:#ff9c68}
+.btn--w{background:#fff;color:var(--ink)}.btn--w:hover{background:var(--or)}
+.btn--k{background:var(--ink);color:#fff}.btn--k:hover{background:#3a3e46}
+.row{display:flex;flex-wrap:wrap;gap:.7rem}
+
+.nav{position:sticky;top:10px;z-index:50;margin:10px 10px 0;background:var(--sf);border-radius:var(--r);transition:box-shadow .3s}
+.nav.solid{box-shadow:0 8px 28px rgba(26,28,32,.14)}
+.nav__in{display:flex;align-items:center;justify-content:space-between;height:68px;padding:0 10px 0 22px}
+.logo{font-size:1.45rem;font-weight:700;letter-spacing:-.035em;min-height:44px;display:flex;align-items:center;gap:.3em}
+.links{display:flex;align-items:center;gap:1.9rem;font-size:1.02rem}
+.links a:not(.btn):hover{color:var(--ord)}
+.links .btn{min-height:48px;padding:.5rem 1.2rem;border-radius:14px}
+.burger{display:none;width:48px;height:48px;background:none;border:0;cursor:pointer}
+.burger span{display:block;width:24px;height:2.5px;border-radius:2px;background:var(--ink);margin:6px auto;transition:transform .3s}
+
+.hero{position:relative;margin:10px 10px 0;border-radius:var(--r);overflow:hidden;background:var(--dk);color:#fff;height:calc(100svh - 98px);min-height:560px;max-height:980px;display:grid;align-items:end}
+.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:zoom 2.2s var(--ease)}
+@keyframes zoom{from{transform:scale(1.07)}to{transform:none}}
+.hero::after{content:"";position:absolute;inset:34% 0 0;background:linear-gradient(transparent,rgba(17,19,22,.72) 55%,rgba(17,19,22,.92))}
+.hero__t{position:relative;z-index:2;padding:0 clamp(20px,3.4vw,48px) clamp(24px,3vw,44px);display:grid;grid-template-columns:1.6fr 1fr;gap:1.5rem clamp(28px,6vw,96px);align-items:end}
+.hero h1{max-width:12em}
+.hero p{font-size:1.14rem;max-width:27rem;margin-bottom:1.3rem}
+
+.cp{padding:var(--sec) 0}
+.cp__g{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(32px,6vw,96px);align-items:center}
+.cp ul{list-style:none;margin-top:2.2rem;display:grid}
+.cp li{padding:1rem 0;border-top:1px solid var(--line);color:var(--mut)}
+.cp li b{display:block;color:var(--ink);font-size:1.2rem;font-weight:700}
+.cmp{--x:50%;position:relative;aspect-ratio:1/1;max-height:min(760px,80svh);width:100%;border-radius:var(--r);overflow:hidden;background:#f3f3f1;touch-action:pan-y}
+.cmp img,.cmp__d{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp__d{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp__d img{filter:url(#traco);will-change:transform}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y;-webkit-appearance:none;appearance:none}
+.cmp input::-webkit-slider-thumb{-webkit-appearance:none;width:64px;height:2000px}
+.cmp i{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:var(--or);pointer-events:none}
+.cmp i svg{position:absolute;top:50%;left:50%;width:56px;height:56px;max-width:none;margin:-28px 0 0 -28px;background:var(--or);border-radius:50%;color:var(--ink)}
+.cmp input:focus-visible~i svg{outline:3px solid var(--ink);outline-offset:2px}
+.cmp span{position:absolute;bottom:16px;background:#fff;border-radius:10px;padding:.3rem .8rem;font-weight:700;font-size:1rem;pointer-events:none}
+.cmp span:nth-of-type(1){left:16px}.cmp span:nth-of-type(2){right:16px}
+
+.pj{padding-bottom:var(--sec)}
+.pj__h{display:flex;justify-content:space-between;align-items:end;gap:1.5rem 3rem;flex-wrap:wrap;margin-bottom:clamp(28px,3.4vw,46px)}
+.ar{display:flex;gap:.6rem}
+.ar button{width:54px;height:54px;border-radius:16px;border:0;background:#fff;cursor:pointer;display:grid;place-items:center;transition:background .25s,opacity .25s}
+.ar button:hover{background:var(--or)}.ar button:disabled{opacity:.45;cursor:default;background:#fff}
+.ar svg{width:22px;height:22px}
+.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:max(var(--pad),calc((100vw - 1400px)/2 + var(--pad)));scroll-padding-inline:max(var(--pad),calc((100vw - 1400px)/2 + var(--pad)))}
+.car::-webkit-scrollbar{display:none}
+.car figure{flex:none;scroll-snap-align:start}
+.car img{height:clamp(380px,44vw,600px);width:auto;max-width:none;object-fit:cover;border-radius:var(--r);background:#d5d8db}
+.car .q img{aspect-ratio:1/1}.car .p img{aspect-ratio:4/5}
+.car figcaption{padding:.85rem .2rem 0;font-size:1.08rem}
+
+.sv{margin:0 10px;border-radius:var(--r);background:var(--dk);color:#fff;padding:clamp(60px,8vw,116px) 0}
+.sv ul{list-style:none;margin-top:clamp(32px,4vw,56px)}
+.sv li a{display:grid;grid-template-columns:150px 1fr 1.15fr 54px;gap:clamp(18px,3vw,44px);align-items:center;padding:1.15rem 0;border-top:1px solid var(--dline)}
+.sv li:last-child a{border-bottom:1px solid var(--dline)}
+.sv img{width:150px;height:100px;object-fit:cover;border-radius:14px}
+.sv h3{font-size:clamp(1.45rem,2.2vw,1.95rem);letter-spacing:-.025em}
+.sv p{color:var(--dmut)}
+.sv li svg{width:54px;height:54px;padding:15px;border-radius:16px;background:var(--dk2);transition:background .25s,color .25s}
+.sv li a:hover svg{background:var(--or);color:var(--ink)}
+
+.al{padding:var(--sec) 0}
+.al__g{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+.al figure{overflow:hidden;border-radius:var(--r);position:relative}
+.al img{width:100%;height:100%;object-fit:cover}
+.al__b{background:var(--sf);border-radius:var(--r);padding:clamp(26px,3.4vw,52px);display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
+.al__b blockquote p{font-size:1.14rem;color:var(--mut)}
+.al footer,.tm footer{font-weight:700;margin-top:.9rem}
+.al__s{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.al__s figure{aspect-ratio:16/11}
+
+.tm{padding-bottom:var(--sec)}
+.tm__g{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:14px;margin-top:clamp(28px,3.4vw,46px)}
+.tm__g>*{border-radius:var(--r)}
+.tm blockquote{background:var(--sf);padding:clamp(24px,2.4vw,36px);display:flex;flex-direction:column;justify-content:space-between}
+.tm blockquote p{font-size:1.12rem}
+.tm .big{grid-row:span 2}.tm .big p{font-size:clamp(1.4rem,2.1vw,1.85rem);font-weight:700;line-height:1.24;letter-spacing:-.02em}
+.nt{background:var(--or);padding:clamp(24px,2.4vw,36px);display:flex;flex-direction:column;justify-content:space-between;min-height:230px;transition:background .25s}.nt:hover{background:#ff9c68}
+.nt b{font-size:5.4rem;line-height:.9;letter-spacing:-.05em}
+.nt span{font-weight:700}.nt u{text-underline-offset:4px;text-decoration-thickness:1px}
+
+.fq{padding-bottom:var(--sec)}
+.fq__g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,96px);align-items:start}
+.fq details{background:var(--sf);border-radius:18px;margin-bottom:10px}
+.fq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.15rem 1.5rem;font-size:1.18rem;font-weight:700;line-height:1.3;border-radius:18px}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary::after{content:"+";font-size:1.7rem;line-height:1;color:var(--ord);transition:transform .3s}
+.fq details[open] summary::after{transform:rotate(45deg)}
+.fq details p{color:var(--mut);padding:0 1.5rem 1.35rem;max-width:42rem}
+
+.ct{margin:0 10px;border-radius:var(--r);background:var(--or);padding:clamp(48px,7vw,100px) 0}
+.ct__g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,96px);align-items:start}
+.ct h2{font-size:clamp(2.2rem,4.6vw,4.1rem)}
+.ct dl{display:grid;gap:1.3rem;margin-top:clamp(28px,3.4vw,48px)}
+.ct dt{font-weight:700}.ct dd a{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.ct dd a:hover{text-decoration-thickness:2px}
+.ct :focus-visible,.nt:focus-visible{outline-color:var(--ink)}
+.form{display:grid;gap:1.15rem;background:var(--sf);border-radius:var(--r);padding:clamp(24px,3vw,44px)}
+.form label{display:grid;gap:.35rem;font-weight:700;font-size:1.02rem}
+.form input,.form select{width:100%;min-height:54px;padding:.7rem 1rem;background:#f4f5f6;border:1px solid #7b8089;border-radius:14px;font-size:1.06rem;font-weight:500}
+.form input::placeholder{color:#5c616a}
+.foot{padding:clamp(36px,4vw,56px) 0 34px;font-size:1rem;color:var(--mut)}
+.foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem 2rem;flex-wrap:wrap}
+.foot .logo{color:var(--ink)}
+.foot a:last-child{margin-right:76px;min-height:44px;display:flex;align-items:center}
+.wa{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.28);transition:opacity .3s,visibility .3s}
+.nav:not(.solid)~.wa{opacity:0;visibility:hidden}
+.wa svg{width:31px;height:31px}
+
+@media (max-width:1000px){
+  .burger{display:block}.links{display:none}
+  .nav.open{border-radius:var(--r) var(--r) 0 0}
+  .nav.open .links{display:grid;gap:0;position:absolute;top:67px;left:0;right:0;background:var(--sf);border-radius:0 0 var(--r) var(--r);padding:.2rem 22px 22px;box-shadow:0 18px 28px rgba(26,28,32,.14)}
+  .nav.open .links a:not(.btn){padding:1rem 0;border-bottom:1px solid var(--line);font-size:1.15rem}
+  .nav.open .links .btn{margin-top:1.1rem;min-height:54px}
+  .nav.open .burger span:first-child{transform:translateY(4px) rotate(45deg)}.nav.open .burger span:last-child{transform:translateY(-4px) rotate(-45deg)}
+  .hero__t{grid-template-columns:1fr}
+  .cp__g,.al__g,.fq__g,.ct__g{grid-template-columns:minmax(0,1fr)}
+  .tm__g{grid-template-columns:1fr 1fr}.tm .big{grid-column:1/-1;grid-row:auto}
+  .sv li a{grid-template-columns:110px 1fr 54px}.sv li p{grid-column:2;margin-top:-.8rem}.sv li img{width:110px;height:90px;grid-row:span 2}.sv li svg{grid-column:3;grid-row:1/span 2}
+}
+@media (max-width:760px){
+  .hero{height:auto;max-height:none;min-height:0}
+  .hero picture img{position:static;height:auto;aspect-ratio:1/.88;object-position:50% 50%}
+  .hero::after{display:none}
+  .hero__t{padding-top:22px;gap:1rem}
+  .hero p{font-size:1.07rem;margin-bottom:1.15rem}
+  .hero .btn{flex:1 1 100%}
+  .car img{height:auto;width:78vw}.car figure{width:78vw}.car .q img{aspect-ratio:4/5}
+  .ar{display:none}
+  .sv li a{grid-template-columns:92px 1fr;gap:.5rem 16px}.sv li svg{display:none}.sv li img{width:92px;height:92px}.sv li h3{align-self:end}.sv li p{margin:0;align-self:start;font-size:1.02rem;line-height:1.4}
+  .tm__g{grid-template-columns:1fr}
+  .tm blockquote{gap:.4rem}
+  .foot{padding-bottom:40px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.7 14.3c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.5-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></symbol>
+  <symbol id="r" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="l" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <filter id="traco" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix values=".3 .6 .1 0 0 .3 .6 .1 0 0 .3 .6 .1 0 0 0 0 0 1 0"/><feGaussianBlur stdDeviation=".8"/><feConvolveMatrix order="3" kernelMatrix="1 1 1 1 -8 1 1 1 1" divisor="1" bias="0" preserveAlpha="true" edgeMode="duplicate"/><feColorMatrix values="-5 0 0 0 .97 0 -5 0 0 .97 0 0 -4.6 0 .96 0 0 0 1 0"/></filter>
+</svg>
+
+<header class="nav" id="nav"><div class="nav__in">
+  <a class="logo" href="#topo">3D ArqDesign</a>
+  <nav class="links" id="links" aria-label="Menu"><a href="#projetos">Projetos</a><a href="#servicos">O que fazemos</a><a href="#clientes">Clientes</a><a href="#duvidas">Dúvidas</a><a class="btn btn--k" href="#contato">Pedir orçamento</a></nav>
+  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
+</div></header>
+
+<main id="topo">
+<section class="hero">
+  <picture><source media="(max-width:760px)" srcset="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6yFowMQpw214BK3UbbAR8MszgI0-7Le7FSt0n0t9GlYbGYgaRlqiZ5cZDRrZPy3hN8599Us-xBgAcemo6OLb7jdKJl0tJ34JrEeNLK4w094VJjYnSIuXGltlMtoCDAZl5BoiydcA%3Ds1600&cx=170&cy=180&cw=1280&ch=1126&w=760&precrop&output=webp&q=56" width="760" height="669"><img src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5zpywHr1SsEMCvhxgPzOlvl6KqeN48OJKMNgxOx5FVoVC49EjNj-e4jle9gMk_U7jKFE8Ct5Um0Y4lLHuonLcJP6JDlcioVMndahoVS_kiWa8sOlQulSxECV9lu8v86yw3TeyO%3Ds1600&w=1600&output=webp&q=60" width="1600" height="900" fetchpriority="high" alt="Projeto 3D de casa com painel de madeira, muro de pedra, garagem coberta e jardim iluminado"></picture>
+  <div class="hero__t">
+    <h1>Veja seu projeto em 3D antes de começar a obra</h1>
+    <div><p>Casas, interiores e espaços comerciais, projetados em Sumaré pelo Caio e equipe.</p>
+      <div class="row"><a class="btn btn--o" href="https://wa.me/5519974107963?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%203D%20ArqDesign.%20Quero%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Pedir orçamento</a><a class="btn btn--w" href="#projetos">Ver projetos</a></div></div>
+  </div>
+</section>
+
+<section class="cp"><div class="wrap cp__g">
+  <div><h2>Do desenho à imagem, sem surpresa no final</h2><p class="lead">Arraste para ver o mesmo ambiente em linhas e em 3D.</p>
+    <ul><li><b>Você entende o espaço</b>A imagem mostra móveis, cores e luz no lugar.</li><li><b>Você decide antes</b>Mudar de ideia na tela custa menos do que na obra.</li><li><b>Você explica fácil</b>Marceneiro, pedreiro e família olham para a mesma imagem.</li></ul></div>
+  <div class="cmp" id="cmp"><img src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7fRNnTD4cc65ZDjlyMoShGJaCul0SEn_MG80-mtPumLSATNyblvhK2TD6GHAtOJ2VUP582fkQy4Ts1iT-auMmwAos0RZ9Hqg41HkD4e_UV8tfRzY5SYI9cBYJf7ZN5t83a3P3t%3Ds1600&w=900&output=webp&q=66" width="900" height="900" loading="lazy" alt="Projeto 3D de escritório em casa com sofá azul, mesa de madeira, luminária suspensa e violão na parede">
+    <div class="cmp__d" aria-hidden="true"><img src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7fRNnTD4cc65ZDjlyMoShGJaCul0SEn_MG80-mtPumLSATNyblvhK2TD6GHAtOJ2VUP582fkQy4Ts1iT-auMmwAos0RZ9Hqg41HkD4e_UV8tfRzY5SYI9cBYJf7ZN5t83a3P3t%3Ds1600&w=900&output=webp&q=66" width="900" height="900" loading="lazy" alt=""></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Comparar desenho e 3D">
+    <i aria-hidden="true"><svg viewBox="0 0 56 56"><path d="M22 20l-8 8 8 8M34 20l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span aria-hidden="true">Desenho</span><span aria-hidden="true">3D</span></div>
+</div></section>
+
+<section class="pj" id="projetos">
+  <div class="wrap pj__h"><h2>Projetos para morar bem</h2><div class="ar"><button type="button" id="ant" aria-label="Projetos anteriores"><svg aria-hidden="true"><use href="#l"/></svg></button><button type="button" id="prox" aria-label="Próximos projetos"><svg aria-hidden="true"><use href="#r"/></svg></button></div></div>
+  <div class="car" id="car" tabindex="0" role="group" aria-label="Galeria de projetos">
+    <figure class="q"><picture><source media="(max-width:760px)" srcset="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5zpywHr1SsEMCvhxgPzOlvl6KqeN48OJKMNgxOx5FVoVC49EjNj-e4jle9gMk_U7jKFE8Ct5Um0Y4lLHuonLcJP6JDlcioVMndahoVS_kiWa8sOlQulSxECV9lu8v86yw3TeyO%3Ds1600&cx=330&cy=0&cw=720&ch=900&w=700&precrop&output=webp&q=66"><img src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6yFowMQpw214BK3UbbAR8MszgI0-7Le7FSt0n0t9GlYbGYgaRlqiZ5cZDRrZPy3hN8599Us-xBgAcemo6OLb7jdKJl0tJ34JrEeNLK4w094VJjYnSIuXGltlMtoCDAZl5BoiydcA%3Ds1600&w=800&output=webp&q=66" width="800" height="800" loading="lazy" alt="Projeto 3D de fachada de casa com garagem coberta, luz embutida e jardim"></picture><figcaption>Casa com garagem coberta e luz embutida</figcaption></figure>
+    <figure class="p"><img src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4rU1HaGOzaLlwRgaByBSxp6pTvEwr9q-UlWe-lLXiGh5hrJAxUJiJrr_8VfNN-1atmLB9rjYaac_0ytGJ21m7cHGQnUvscXg8pBc0jYoFZor-adUJkcbkcY9BF4iBgg_b9aFEgyQ%3Ds1600&w=720&output=webp&q=66" width="720" height="900" loading="lazy" alt="Projeto 3D de sala com pé-direito duplo, cortinas longas e poltronas azuis"><figcaption>Sala com pé-direito duplo</figcaption></figure>
+    <figure class="p"><img src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4UlwemnEtg0WxVMe78Eit8yAjKo7JtgfyMioOPmTux-0UVpzR1hJ6YDpaiKugn6aiPWV9B9XiHffl-QbbCt6zQeuqAiv7kvT3cF0WC5S7kNh-LPrZ4xsyV374nA7HkXI6Hpn5HvQ%3Ds1600&w=720&output=webp&q=66" width="720" height="900" loading="lazy" alt="Projeto 3D de quarto claro com molduras na parede, cama estofada e lustre dourado"><figcaption>Quarto com boiserie</figcaption></figure>
+    <figure class="q"><img src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6OyZn--278-hPoqwuf9xaAyv1544pMAHLSlegpoiieY_QWO8T85y0H5LvZRMCAthXaOAS8XzpeTORTKkBJ6hyDtZX35oY4vRWT1m0d2ehBz6GCTrxRPDwdNGwAL8YJ3hbBDnmr%3Ds1600&w=800&output=webp&q=66" width="800" height="800" loading="lazy" alt="Projeto 3D de cozinha cinza com bancada preta e máquina de lavar embutida"><figcaption>Cozinha com lavanderia integrada</figcaption></figure>
+    <figure class="q"><img src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb48j8wat4l2cac3IYrgVWrtwsBMUctUwaPqg28VJkM5wSr1ADqJueyqsXGmCCa90Aqg0bOX5dviOXMpwN5Fo9A8RgFwCFldjxFScnSp7nMWM6aH2G7sRqSWILp5SbznJ2MEXSZC%3Ds1600&w=800&output=webp&q=66" width="800" height="800" loading="lazy" alt="Projeto 3D de varanda gourmet aberta, com pergolado florido e garagem"><figcaption>Varanda gourmet e garagem</figcaption></figure>
+    <figure class="q"><img src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7E65Pd5jhPZVHzofchNYG6deXFtvK0gSKXaV3kDcldtsZuhHjtVK-XSjxj-9FT1CtvM-SspHn2bIiYBVAa0FfxeYvXHUNinMwmItsxumr9eEmXkClT4bNXBarp6qbs0HjnUcr4%3Ds1600&w=800&output=webp&q=66" width="800" height="800" loading="lazy" alt="Projeto 3D de sala com painel de TV claro, frisos dourados e móvel suspenso"><figcaption>Painel de TV com frisos dourados</figcaption></figure>
+    <figure class="p"><img src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4aTL54pcEPQTn_-vNp6SToYVcv10T33Yx-ugW7kPR3EAKzDYrVmVloCf4R5LFo770o9XzKuCTRbwYn4jSjQEGFkOrfuf8NHPPFHdFNxw56_wKHaWgPmR4wUBZI64mhiEgjWrCD%3Ds1600&cx=0&cy=60&cw=966&ch=1208&w=720&precrop&output=webp&q=66" width="720" height="900" loading="lazy" alt="Projeto 3D de lavabo com parede de mármore escuro, espelho redondo e bancada preta"><figcaption>Lavabo com mármore escuro</figcaption></figure>
+  </div>
+</section>
+
+<section class="sv" id="servicos"><div class="wrap"><h2>O que você quer projetar?</h2>
+  <ul>
+    <li><a href="https://wa.me/5519974107963?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%203D%20ArqDesign.%20Quero%20falar%20sobre%20uma%20casa." target="_blank" rel="noopener"><img src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb48j8wat4l2cac3IYrgVWrtwsBMUctUwaPqg28VJkM5wSr1ADqJueyqsXGmCCa90Aqg0bOX5dviOXMpwN5Fo9A8RgFwCFldjxFScnSp7nMWM6aH2G7sRqSWILp5SbznJ2MEXSZC%3Ds1600&w=320&output=webp&q=62" width="320" height="320" loading="lazy" alt=""><h3>Casas e fachadas</h3><p>A casa inteira desenhada por fora e por dentro, com garagem, varanda e jardim.</p><svg aria-hidden="true"><use href="#r"/></svg></a></li>
+    <li><a href="https://wa.me/5519974107963?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%203D%20ArqDesign.%20Quero%20falar%20sobre%20interiores." target="_blank" rel="noopener"><img src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4UlwemnEtg0WxVMe78Eit8yAjKo7JtgfyMioOPmTux-0UVpzR1hJ6YDpaiKugn6aiPWV9B9XiHffl-QbbCt6zQeuqAiv7kvT3cF0WC5S7kNh-LPrZ4xsyV374nA7HkXI6Hpn5HvQ%3Ds1600&w=320&output=webp&q=62" width="320" height="400" loading="lazy" alt=""><h3>Interiores</h3><p>Sala, cozinha, quarto, lavabo ou home office, com móveis e luz definidos.</p><svg aria-hidden="true"><use href="#r"/></svg></a></li>
+    <li><a href="https://wa.me/5519974107963?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%203D%20ArqDesign.%20Quero%20falar%20sobre%20um%20espa%C3%A7o%20comercial." target="_blank" rel="noopener"><img src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/grass-cs/AL4_8WgF8gZAeEChdwgniKHdQt39SAJy15x_iZpfs4AKiMyl4inJuSJk7SQNnPQFeHcGIMbTGg6vaWHT1JGh2UptlLPy8cLuZcNGWEm9xG-DDXrB1ZWqAGuf3a35eFTd1xmPfPbCdZt_tA%3Ds1600&w=320&output=webp&q=62" width="320" height="180" loading="lazy" alt=""><h3>Lojas, salões e comércios</h3><p>Um espaço com a cara da sua marca, pensado para receber clientes.</p><svg aria-hidden="true"><use href="#r"/></svg></a></li>
+    <li><a href="https://wa.me/5519974107963?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%203D%20ArqDesign.%20Quero%20falar%20sobre%20imagens%20em%203D." target="_blank" rel="noopener"><img src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4rU1HaGOzaLlwRgaByBSxp6pTvEwr9q-UlWe-lLXiGh5hrJAxUJiJrr_8VfNN-1atmLB9rjYaac_0ytGJ21m7cHGQnUvscXg8pBc0jYoFZor-adUJkcbkcY9BF4iBgg_b9aFEgyQ%3Ds1600&w=320&output=webp&q=62" width="320" height="400" loading="lazy" alt=""><h3>Imagens em 3D</h3><p>Imagens realistas do projeto para você aprovar ou apresentar.</p><svg aria-hidden="true"><use href="#r"/></svg></a></li>
+  </ul></div></section>
+
+<section class="al" id="clientes"><div class="wrap al__g">
+  <figure><img src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/grass-cs/AL4_8WgF8gZAeEChdwgniKHdQt39SAJy15x_iZpfs4AKiMyl4inJuSJk7SQNnPQFeHcGIMbTGg6vaWHT1JGh2UptlLPy8cLuZcNGWEm9xG-DDXrB1ZWqAGuf3a35eFTd1xmPfPbCdZt_tA%3Ds1600&w=1000&output=webp&q=68" width="1000" height="720" loading="lazy" alt="Projeto 3D de salão de beleza com espelhos redondos iluminados, bancada de madeira e cadeiras pretas"></figure>
+  <div class="al__b"><h2>Um salão pensado para as clientes da Aline</h2>
+    <blockquote><p>“Sempre sonhei em ter um ambiente pensado em minhas clientes e achava impossível, até que por indicação tivemos acesso a essa empresa maravilhosa, que nos tratou com respeito e dedicação. Temos um lugar incrível e acolhedor.”</p><footer>Aline Araujo</footer></blockquote></div>
+  <div class="al__s"><figure><img src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/grass-cs/AL4_8WjdEpOr2l_TVRJQ4D2mqnnFoQs9SKJKzMwwrUZ4KirowJXYq4EuqEFr-eOuowZfefPKZCsibjTPeFppgx48jwFatfYIL0Z9fV4Q8gP_qfvFuFVhsTjrAGEGmHmJJnGhohVhKeUs%3Ds1600&w=800&output=webp&q=66" width="800" height="550" loading="lazy" alt="Recepção do salão com ripado cinza, placa Aline Araújo e sofás pretos"></figure><figure><img src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/grass-cs/AL4_8WgP1Iwvlsf6Em4-sDjOCM-j-BM0aERRjVI4rareYnM9bq8pPzMh_3U_fRLKlS93zs-CQt6FLeYRbMrqzHMQrYUbh90xjAeCaUjp4bhy8J1lDYVP6Bo0Z6m8wd8tYHp4mbwFsTJO%3Ds1600&w=800&output=webp&q=66" width="800" height="550" loading="lazy" alt="Espera do salão com parede verde, cantinho do café e poltronas pretas"></figure></div>
+</div></section>
+
+<section class="tm"><div class="wrap"><h2>Quem já fez projeto conta</h2>
+  <div class="tm__g">
+    <blockquote class="big"><p>“Já fiz vários projetos e desenhos na 3D ArqDesign, sempre acima da minha expectativa. Sempre fui bem atendido e todos os prazos cumpridos.”</p><footer>Ednei Santos</footer></blockquote>
+    <blockquote><p>“Parabéns pelo excelente trabalho, Caio. Entregue antes do prazo estipulado e valor bem acessível!”</p><footer>Jamisson Dantas</footer></blockquote>
+    <a class="nt" href="https://maps.google.com/?cid=9025896059260272842" target="_blank" rel="noopener"><b>5,0</b><span>no Google, com 7 avaliações. <u>Ver todas</u></span></a>
+    <blockquote><p>“Uma empresa séria e de muita competência! Super indico!”</p><footer>Anelize Felipe</footer></blockquote>
+    <blockquote><p>“Projetos maravilhosos, agilidade e qualidade.”</p><footer>Andressa Masini</footer></blockquote>
+  </div>
+</div></section>
+
+<section class="fq" id="duvidas"><div class="wrap fq__g">
+  <h2>Perguntas antes de começar</h2>
+  <div>
+    <details open><summary>Quanto custa um projeto?</summary><p>Depende do tamanho e do tipo de espaço. Mande as medidas ou a planta pelo WhatsApp e receba um orçamento.</p></details>
+    <details><summary>Quanto tempo demora?</summary><p>O prazo é combinado com você junto com o orçamento.</p></details>
+    <details><summary>Vocês projetam lojas e salões?</summary><p>Sim. O salão da Aline Araujo é um exemplo, com recepção, espera e área de atendimento.</p></details>
+    <details><summary>Dá para projetar só um cômodo?</summary><p>Sim. Pode ser a cozinha, o quarto, a sala ou o lavabo. Conte qual é o ambiente e mande umas fotos.</p></details>
+    <details><summary>Posso ir até o escritório?</summary><p>Pode, de segunda a sexta, das 9h às 17h. A entrada e o banheiro são acessíveis para cadeira de rodas. Avise pelo WhatsApp antes de ir.</p></details>
+  </div>
+</div></section>
+
+<section class="ct" id="contato"><div class="wrap ct__g">
+  <div><h2>Conte o que você quer ver em 3D</h2>
+    <dl>
+      <div><dt>Telefone e WhatsApp</dt><dd><a href="tel:+5519974107963">(19) 97410-7963</a></dd></div>
+      <div><dt>Horário</dt><dd>Segunda a sexta, das 9h às 17h</dd></div>
+      <div><dt>Endereço</dt><dd>R. Lysi de Lara Lopes Diniz, 30<br>Jardim Bom Retiro (Nova Veneza), Sumaré/SP<br><a href="https://maps.google.com/?cid=9025896059260272842" target="_blank" rel="noopener">Abrir no mapa</a></dd></div>
+      <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/3darqdesign/" target="_blank" rel="noopener">@3darqdesign</a></dd></div>
+    </dl></div>
+  <form class="form" id="form">
+    <label>Seu nome<input name="nome" required autocomplete="name"></label>
+    <label>O que vamos projetar?<select name="tipo"><option>Casa ou fachada</option><option>Interiores</option><option>Loja, salão ou comércio</option><option>Outro projeto</option></select></label>
+    <label>Cidade<input name="cidade" autocomplete="address-level2" placeholder="Sumaré"></label>
+    <button class="btn btn--k" type="submit"><svg aria-hidden="true"><use href="#wa"/></svg>Enviar pelo WhatsApp</button>
+  </form>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap"><a class="logo" href="#topo">3D ArqDesign</a><span>© 2026 3D ArqDesign, Sumaré/SP</span><a href="#topo">Voltar ao topo</a></div></footer>
+
+<a class="wa" href="https://wa.me/5519974107963?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%203D%20ArqDesign.%20" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
+
+<script>
+(function(){
+  try{var d=document.querySelector('meta[name="arqhunter-criado"]');if(d&&(Date.now()-new Date(d.content))/864e5>7){document.body.innerHTML='<div style="min-height:100vh;display:grid;place-items:center;text-align:center;padding:40px"><div><h1 style="font-size:2rem">Prévia expirada</h1><p style="margin-top:12px">Esta demonstração ficou disponível por 7 dias. Fale com a gente para reativar.</p></div></div>';return}}catch(e){}
+  var $=function(i){return document.getElementById(i)},nav=$('nav'),b=$('burger');
+  function solid(){nav.classList.toggle('solid',scrollY>60)}addEventListener('scroll',solid,{passive:true});solid();
+  function menu(o){nav.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')}
+  b.addEventListener('click',function(){menu(!nav.classList.contains('open'))});
+  nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu(false)})});
+  var c=$('cmp'),r=c.querySelector('input'),t=0;
+  function set(v){c.style.setProperty('--x',v+'%')}
+  r.addEventListener('input',function(){t=1;set(r.value)});
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconnect();var s=performance.now();
+    (function f(n){if(t)return;var p=Math.min((n-s)/1900,1),v=p<.5?92-74*(1-Math.cos(p*2*Math.PI))/2:18+32*(1-Math.cos((p-.5)*2*Math.PI))/2;set(v);r.value=v;if(p<1)requestAnimationFrame(f)})(s)},{threshold:.55}).observe(c)}
+  var g=$('car'),x=$('ant'),y=$('prox');
+  function go(s){g.scrollBy({left:s*(g.firstElementChild.offsetWidth+14),behavior:'smooth'})}
+  x.addEventListener('click',function(){go(-1)});y.addEventListener('click',function(){go(1)});
+  function st(){x.disabled=g.scrollLeft<8;y.disabled=g.scrollLeft>g.scrollWidth-g.clientWidth-8}
+  g.addEventListener('scroll',st,{passive:true});addEventListener('load',st);x.disabled=true;
+  $('form').addEventListener('submit',function(e){e.preventDefault();var f=e.target.elements;
+    window.open('https://wa.me/5519974107963?text='+encodeURIComponent('Olá! Sou '+f.nome.value+' e vim pelo site da 3D ArqDesign. Quero projetar: '+f.tipo.value.toLowerCase()+(f.cidade.value?' (em '+f.cidade.value+')':'')+'.'),'_blank','noopener')});
+})();
+</script>
+<script data-skadi-pv>(function(){try{var s=(location.pathname.match(/\/p\/([a-z0-9-]+)/)||[])[1];if(!s||/bot|crawl|spider|lighthouse|headless|pagespeed/i.test(navigator.userAgent))return;for(var i=0;i<localStorage.length;i++){if(/^sb-.*-auth-token$/.test(localStorage.key(i)||""))return}var k="skpv_"+s;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");var b=JSON.stringify({s:s});if(navigator.sendBeacon)navigator.sendBeacon("/api/pv",new Blob([b],{type:"application/json"}));else fetch("/api/pv",{method:"POST",headers:{"Content-Type":"application/json"},body:b,keepalive:true})}catch(e){}})();</script>
+</body>
+</html>
