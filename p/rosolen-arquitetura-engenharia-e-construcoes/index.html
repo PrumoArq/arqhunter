@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rosolen | Arquitetura, engenharia e construção em Campinas/SP</title>
+<meta name="description" content="Há mais de 30 anos em Campinas: projetos residenciais, comerciais e industriais, interiores, regularização de imóveis e execução de obras com uma equipe só.">
+<meta name="theme-color" content="#2c3147">
+<meta name="arqhunter-criado" content="2026-12-28">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://wsrv.nl">
+<link rel="preload" as="image" media="(max-width:760px)" href="https://wsrv.nl/?url=rosolen.eng.br/assets/residencia-sr-mobile-v3-Cm26C4fl.png&w=760&output=webp&q=58" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width:761px)" href="https://wsrv.nl/?url=rosolen.eng.br/assets/residencia-sr-banner-v2-B3GhI-pU.png&w=1672&output=webp&q=66" fetchpriority="high">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap"></noscript>
+<style>
+:root{--nv:#2c3147;--dp:#212539;--go:#d2a355;--lt:#eef0f4;--mut:#555b72;--mutd:#b9bdcd;--ln:rgba(44,49,71,.22);--lnd:rgba(255,255,255,.2);--pad:clamp(20px,5vw,76px);--sec:clamp(84px,10vw,156px);--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{font-family:Jost,Futura,"Century Gothic",sans-serif;background:var(--nv);color:#fff;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--go);outline-offset:4px}
+.li :focus-visible,.rg :focus-visible{outline-color:var(--nv)}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:var(--pad)}
+h1,h2,h3{font-weight:300;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2.7rem,6.3vw,5.8rem);line-height:1.02}
+h2{font-size:clamp(2.3rem,4.6vw,4.2rem)}
+h3{font-size:1.5rem;font-weight:400;letter-spacing:-.01em}
+.lead{font-size:1.16rem;color:var(--mutd);max-width:34rem;text-wrap:pretty}
+.li{background:var(--lt);color:var(--nv)}.li .lead,.li p{color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:56px;padding:.6rem 1.6rem;background:var(--go);color:var(--nv);font-weight:500;transition:background .25s,color .25s}
+.btn:hover{background:#fff}
+.btn svg{width:21px;flex:none}
+.ul{display:inline-flex;align-items:center;min-height:48px;font-weight:500;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
+.ul:hover{text-decoration-thickness:2px}
+.row{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;align-items:center}
+
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s}
+.nav.solid,.nav.open{background:var(--nv)}
+.nav .in{display:flex;align-items:center;justify-content:space-between;height:80px;padding-inline:var(--pad)}
+.logo{display:flex;align-items:center;min-height:48px}.logo svg{width:180px;height:20px}
+.links{display:flex;align-items:center;gap:2.1rem}
+.links a:not(.btn){padding:.6rem 0}.links a:not(.btn):hover{text-decoration:underline;text-underline-offset:7px}
+.links .btn{min-height:46px;padding:.3rem 1.2rem}
+.burger{display:none;width:48px;height:48px;margin-right:-10px}
+.burger span{display:block;width:27px;height:2px;background:#fff;margin:7px auto;transition:transform .3s}
+
+/* abertura: do desenho ao ambiente pronto */
+.hero{position:relative;height:100svh;min-height:640px;max-height:1060px;display:flex;align-items:flex-end;overflow:hidden}
+.hero picture,.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bp{position:absolute;inset:0;background:var(--nv);transition:clip-path 1.5s var(--ease);clip-path:inset(0)}
+.pronto .bp{clip-path:inset(0 0 0 100%)}
+.sk{position:absolute;inset:0;isolation:isolate;filter:invert(1);mix-blend-mode:screen;opacity:.75}
+.sk img{filter:grayscale(1) contrast(1.15)}
+.sk picture+picture{mix-blend-mode:color-dodge}
+.sk picture+picture img{filter:grayscale(1) invert(1) blur(1.7px)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(33,37,57,.94),rgba(33,37,57,.5) 42%,rgba(33,37,57,0) 68%),linear-gradient(180deg,rgba(33,37,57,.6),rgba(33,37,57,0) 22%)}
+.hero .wrap{position:relative;z-index:2;width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:1.6rem 3rem;padding-bottom:clamp(28px,4vw,60px)}
+.hero h1{max-width:13em}
+.hero .lead{color:#fff;margin:1.3rem 0 1.7rem}
+.sw{display:flex;border:1px solid var(--lnd);background:rgba(33,37,57,.6);flex:none}
+.sw button{min-height:48px;padding:0 1.2rem;transition:background .25s,color .25s}
+.sw [aria-pressed=true]{background:#fff;color:var(--nv)}
+
+/* projetos: índice fixo, imagens correndo */
+.pj{padding:var(--sec) 0}
+.pj__g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:2.6rem clamp(32px,6vw,110px);align-items:start}
+.pj__t{position:sticky;top:118px}
+.pj .lead{margin:1.2rem 0 1.8rem}
+.ix{list-style:none}
+.ix a{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:54px;border-top:1px solid var(--lnd);color:var(--mutd);transition:color .3s,padding .4s var(--ease)}
+.ix li:last-child a{border-bottom:1px solid var(--lnd)}
+.ix span{font-size:.95rem}
+.ix a:hover{color:#fff}.ix .on{color:var(--go);padding-left:14px}
+.pj__i{display:grid;gap:clamp(40px,5vw,72px)}
+.card{display:block;width:100%;text-align:left}
+.card span{display:block;overflow:hidden;position:relative}
+.card img{width:100%;height:auto;transition:transform 1.2s var(--ease)}
+.card:hover img{transform:scale(1.03)}
+.card span::after{content:"";position:absolute;inset:14px;border:1px solid var(--go);opacity:0;transition:opacity .35s}
+.card:hover span::after{opacity:1}
+.card h3{margin-top:1rem}
+.card p{color:var(--mutd);display:flex;justify-content:space-between;gap:1rem}
+.card u{color:var(--go);text-underline-offset:5px;flex:none}
+
+/* regularização */
+.rg{background:var(--go);color:var(--nv);padding:var(--sec) 0}
+.rg__g{display:grid;grid-template-columns:1.1fr 1fr;gap:2.6rem clamp(32px,6vw,110px);align-items:center}
+.rg .lead{color:var(--nv);margin:1.3rem 0 1.8rem}
+.rg .btn{background:var(--nv);color:#fff}.rg .btn:hover{background:#fff;color:var(--nv)}
+.rg ul{list-style:none;border:1px solid var(--nv);padding:clamp(22px,3vw,44px)}
+.rg li{padding:1.1rem 0;font-size:clamp(1.2rem,1.7vw,1.5rem);line-height:1.3}
+.rg li+li{border-top:1px solid rgba(44,49,71,.35)}
+
+/* o que fazem e como */
+.sv{padding:var(--sec) 0}
+.sv__r{margin-top:clamp(32px,4vw,60px)}
+.sv__r>div{display:grid;grid-template-columns:1fr 1.2fr;gap:.5rem clamp(32px,6vw,110px);align-items:baseline;padding:clamp(22px,2.6vw,38px) 0;border-top:1px solid var(--ln)}
+.sv__r h3{font-size:clamp(2rem,3.6vw,3.3rem);font-weight:300;letter-spacing:-.02em}
+.sv__r p{font-size:1.12rem;max-width:36rem}
+.st{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem clamp(20px,2.6vw,44px);margin-top:clamp(56px,7vw,104px)}
+.st li{counter-increment:s;border-top:3px solid var(--go);padding-top:1.1rem}
+.st h3::before{content:counter(s) ". "}
+.st p{margin-top:.3rem}
+
+/* 3D: galeria em movimento */
+.td{padding:var(--sec) 0;overflow:hidden}
+.td__g{display:grid;grid-template-columns:1fr 1.15fr;gap:2.8rem clamp(32px,6vw,110px);align-items:center}
+.td .lead{margin:1.4rem 0 1.6rem}
+.mq{display:grid;grid-template-columns:1fr 1fr;gap:16px;height:min(720px,84vh);overflow:hidden}
+.mq>div{animation:mq 46s linear infinite;height:max-content}
+.mq>div+div{animation-direction:reverse;animation-duration:54s}
+.mq:hover>div{animation-play-state:paused}
+.mq img{width:100%;height:auto;margin-bottom:16px}
+@keyframes mq{to{transform:translateY(-50%)}}
+
+/* escritório */
+.es{padding:var(--sec) 0}
+.es__g{display:grid;grid-template-columns:1fr 1.2fr;gap:2.6rem clamp(32px,6vw,110px);align-items:start}
+.es .lead{margin-top:1.3rem}
+.es dl>div{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;border-top:1px solid var(--ln)}
+.es dl>div:last-child{border-bottom:1px solid var(--ln)}
+.es dt{font-size:1.25rem}.es dd{color:var(--mut);text-align:right}
+.es__q{display:grid;grid-template-columns:1fr 1.2fr;gap:2rem clamp(32px,6vw,110px);margin-top:clamp(56px,7vw,100px)}
+.es blockquote{font-size:clamp(1.4rem,2.2vw,2rem);line-height:1.28;font-weight:300;text-wrap:pretty}
+.es cite{display:block;font-style:normal;font-size:1rem;color:var(--mut);margin-top:.7rem;font-weight:400}
+
+/* dúvidas e contato */
+.fq{padding:0 0 var(--sec)}
+.fq__g{display:grid;grid-template-columns:1fr 1.2fr;gap:1.6rem clamp(32px,6vw,110px);align-items:start}
+.fq details{border-top:1px solid var(--ln)}.fq details:last-child{border-bottom:1px solid var(--ln)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:72px;font-size:1.25rem;line-height:1.3}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:16px;height:16px;flex:none;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat;transition:transform .3s var(--ease)}
+[open]>summary::after{transform:rotate(45deg)}
+.fq details p{padding-bottom:1.5rem;max-width:40rem}
+.ct{padding:var(--sec) 0}
+.ct__g{display:grid;grid-template-columns:1fr 1fr;gap:3rem clamp(32px,6vw,110px);align-items:start}
+.ct dl{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 2rem;margin-top:2.4rem}
+.ct .w{grid-column:1/-1}.ct dt{color:var(--go)}
+.ct dd a{display:flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+form{display:grid;gap:1.2rem;border:1px solid var(--go);padding:clamp(20px,3vw,44px)}
+label{display:grid;gap:.35rem}
+form input,form select,form textarea{width:100%;min-height:56px;padding:.6rem 1rem;background:var(--dp);border:1px solid #7e849c;border-radius:0;appearance:none}
+form textarea{min-height:110px;resize:vertical}
+form :is(input,select,textarea):focus{outline:0;border-color:var(--go)}
+form select{background:var(--dp) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23d2a355' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 18px center/13px}
+.ft{background:var(--dp);padding:44px 0}
+.ft .wrap{display:flex;justify-content:space-between;align-items:center;gap:1.6rem 3rem;flex-wrap:wrap}
+.ft svg{width:112px;height:150px}
+.ft p{color:var(--mutd)}
+.ft a{margin-right:76px}
+.wa{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:opacity .3s,visibility .3s}
+.nav:not(.solid)~.wa{opacity:0;visibility:hidden}
+.wa svg{width:31px;height:31px}
+
+/* galeria do projeto */
+dialog{margin:auto;width:min(1180px,100vw);max-width:100vw;max-height:100dvh;border:0;background:var(--dp);color:#fff;overflow:auto}
+dialog::backdrop{background:rgba(20,22,35,.88)}
+.dg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.dg img{width:100%;height:min(82dvh,760px);object-fit:cover;background:var(--nv)}
+.dg>div{padding:clamp(20px,3vw,44px);display:flex;flex-direction:column;gap:1rem}
+.dg h2{font-size:2.3rem}.dg p{color:var(--mutd)}
+.dg .row{margin-top:auto;gap:.6rem}
+.dg button{min-width:48px;min-height:48px;border:1px solid var(--lnd);padding:0 1rem}.dg button:hover{background:#fff;color:var(--nv)}
+.dg #fx{align-self:flex-end}
+
+@media (max-width:980px){
+  .burger{display:block}.links{display:none}
+  .open .links{display:grid;gap:0;position:absolute;top:80px;left:0;right:0;background:var(--nv);padding:0 var(--pad) 1.8rem}
+  .open .links a:not(.btn){padding:1rem 0;border-bottom:1px solid var(--lnd);font-size:1.15rem}
+  .open .links .btn{margin-top:1.4rem;min-height:56px}
+  .open .burger span:first-child{transform:translateY(4.5px) rotate(45deg)}.open .burger span:last-child{transform:translateY(-4.5px) rotate(-45deg)}
+  .pj__g,.rg__g,.td__g,.es__g,.fq__g,.ct__g{grid-template-columns:minmax(0,1fr)}
+  .pj__t{position:static}.ix{display:none}.pj .lead{margin-bottom:0}
+  .st{grid-template-columns:1fr 1fr}
+  .hero .wrap{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:700px){
+  .hero .btn{width:100%}
+  .hero .wrap>div:first-child{width:100%}
+  .sw{order:-1}
+  .sv__r>div,.es__q,.st,.dg{grid-template-columns:minmax(0,1fr)}
+  .ct dl{grid-template-columns:minmax(0,1fr)}
+  .mq{height:520px;gap:10px}.mq img{margin-bottom:10px}
+  .dg img{height:44dvh}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.7 14.3c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.5-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></symbol>
+  <symbol id="lg" viewBox="0 0 810 90"><path fill="currentColor" d="M2 4L37 4C42 4 47 5 51 7C55 8 58 10 61 13C63 15 64 17 65 20C66 23 67 26 67 29L67 29C67 33 66 36 65 38C64 41 63 44 61 46C59 48 56 49 54 51C51 52 48 53 45 53L70 87L58 87L34 55L11 55L11 87L2 87ZM36 47C39 47 42 46 45 45C47 45 50 44 52 42C53 41 55 39 56 37C57 35 58 32 58 30L58 29C58 24 56 20 52 17C48 15 43 13 36 13L11 13L11 47ZM158 88C152 88 146 87 141 85C136 83 131 80 128 76C124 72 121 67 119 62C117 57 116 52 116 46L116 46C116 40 117 35 119 30C121 24 124 20 128 16C132 12 136 9 141 7C146 4 152 3 158 3C165 3 170 4 176 6C181 9 185 12 189 16C192 20 195 24 197 29C199 34 200 40 200 46L200 46C200 51 199 57 197 62C195 67 192 72 189 76C185 80 180 83 175 85C170 87 164 88 158 88ZM158 80C163 80 167 79 171 77C175 75 179 73 182 70C184 67 187 63 188 59C190 55 191 51 191 46L191 46C191 41 190 37 188 32C187 28 184 25 182 22C179 19 175 16 171 14C167 13 163 12 158 12C153 12 149 13 145 14C141 16 138 19 135 22C132 25 130 28 128 32C127 36 126 41 126 46L126 46C126 50 127 55 128 59C130 63 132 67 135 70C138 73 141 75 145 77C149 79 154 80 158 80ZM281 88C274 88 268 87 263 85C257 83 252 80 247 75L253 68C257 72 262 75 266 77C270 79 275 80 281 80C287 80 291 78 294 76C298 73 299 70 299 66L299 66C299 64 299 62 298 60C298 59 297 58 295 56C294 55 292 54 289 53C286 52 282 51 278 50C273 49 269 48 266 46C262 45 259 43 257 42C255 40 253 38 252 35C251 32 250 30 250 26L250 26C250 23 251 20 252 17C254 14 256 12 258 10C260 8 263 6 267 5C270 4 274 3 277 3C284 3 289 4 293 6C298 8 302 10 306 14L301 21C297 18 293 15 289 14C286 12 281 12 277 12C272 12 268 13 264 16C261 18 260 21 260 25L260 25C260 27 260 29 261 30C261 32 262 34 264 35C266 36 268 37 271 38C274 39 277 40 282 41C291 43 298 46 302 50C307 53 309 58 309 65L309 65C309 68 308 72 307 74C305 77 303 80 301 82C298 84 296 86 292 87C289 88 285 88 281 88ZM399 88C393 88 387 87 382 85C377 83 372 80 369 76C365 72 362 67 360 62C358 57 357 52 357 46L357 46C357 40 358 35 360 30C362 24 365 20 369 16C372 12 377 9 382 7C387 4 393 3 399 3C406 3 411 4 416 6C422 9 426 12 430 16C434 20 436 24 438 29C440 34 441 40 441 46L441 46C441 51 440 57 438 62C436 67 433 72 430 76C426 80 422 83 416 85C411 87 405 88 399 88ZM399 80C404 80 408 79 412 77C416 75 420 73 423 70C425 67 428 63 429 59C431 55 432 51 432 46L432 46C432 41 431 37 429 32C428 28 425 25 422 22C420 19 416 16 412 14C408 13 404 12 399 12C394 12 390 13 386 14C382 16 379 19 376 22C373 25 371 28 369 32C368 36 367 41 367 46L367 46C367 50 368 55 369 59C371 63 373 67 376 70C379 73 382 75 386 77C390 79 395 80 399 80ZM494 4L503 4L503 78L550 78L550 87L494 87ZM736 4L745 4L797 71L797 4L806 4L806 87L798 87L745 19L745 87L736 87ZM605 4H681V13H605ZM605 40H681V49H605ZM605 78H681V88H605Z"/></symbol>
+</svg>
+
+<header class="nav" id="nav"><div class="in">
+  <a class="logo" href="#topo" aria-label="Rosolen, início"><svg aria-hidden="true"><use href="#lg"/></svg></a>
+  <nav class="links" id="links" aria-label="Menu"><a href="#projetos">Projetos</a><a href="#regularizar">Regularização</a><a href="#servicos">O que fazemos</a><a href="#escritorio">Escritório</a><a class="btn" href="#contato">Conversar</a></nav>
+  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
+</div></header>
+
+<main id="topo">
+<section class="hero" id="hero">
+  <picture><source media="(max-width:760px)" srcset="https://wsrv.nl/?url=rosolen.eng.br/assets/residencia-sr-mobile-v3-Cm26C4fl.png&w=760&output=webp&q=58" width="760" height="1352"><img src="https://wsrv.nl/?url=rosolen.eng.br/assets/residencia-sr-banner-v2-B3GhI-pU.png&w=1672&output=webp&q=66" width="1672" height="941" fetchpriority="high" alt="Sala de estar da Residência SR, com sofás cinza, tapete geométrico e estante de madeira"></picture>
+  <div class="bp" aria-hidden="true"><div class="sk"><picture><source media="(max-width:760px)" srcset="https://wsrv.nl/?url=rosolen.eng.br/assets/residencia-sr-mobile-v3-Cm26C4fl.png&w=760&output=webp&q=58" width="760" height="1352"><img src="https://wsrv.nl/?url=rosolen.eng.br/assets/residencia-sr-banner-v2-B3GhI-pU.png&w=1672&output=webp&q=66" width="1672" height="941" alt=""></picture><picture><source media="(max-width:760px)" srcset="https://wsrv.nl/?url=rosolen.eng.br/assets/residencia-sr-mobile-v3-Cm26C4fl.png&w=760&output=webp&q=58" width="760" height="1352"><img src="https://wsrv.nl/?url=rosolen.eng.br/assets/residencia-sr-banner-v2-B3GhI-pU.png&w=1672&output=webp&q=66" width="1672" height="941" alt=""></picture></div></div>
+  <div class="wrap">
+    <div><h1>Projeto, engenharia e obra com uma equipe só</h1>
+      <p class="lead">Há mais de 30 anos, a Rosolen desenha, aprova e constrói casas, clínicas e escritórios em Campinas e região.</p>
+      <div class="row"><a class="btn" href="https://wa.me/5519991723324?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Rosolen.%20Quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Conversar no WhatsApp</a><a class="ul" href="#projetos">Ver projetos</a></div></div>
+    <div class="sw" id="sw" role="group" aria-label="Ver a sala no desenho ou pronta"><button aria-pressed="true">Desenho</button><button aria-pressed="false">Ambiente</button></div>
+  </div>
+</section>
+
+<section class="pj" id="projetos"><div class="wrap pj__g">
+  <div class="pj__t"><h2>Seis projetos para ver por dentro</h2><p class="lead">Toque na imagem para abrir o projeto inteiro.</p><ul class="ix" id="ix"></ul></div>
+  <div class="pj__i" id="cards"></div>
+</div></section>
+
+<section class="rg" id="regularizar"><div class="wrap rg__g">
+  <div><h2>Imóvel irregular ou obra sem aprovação?</h2><p class="lead">Área construída que não está na planta trava venda, financiamento e alvará. A Rosolen levanta o imóvel, prepara os documentos e acompanha o processo até o fim.</p><a class="btn" href="https://wa.me/5519991723324?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Rosolen.%20Preciso%20regularizar%20um%20im%C3%B3vel.%20Podem%20me%20ajudar%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Explicar o meu caso</a></div>
+  <ul><li>Aprovação nas prefeituras de Campinas e região</li><li>Regularização em cartório e na Receita Federal</li><li>Processos no Corpo de Bombeiros e na Sanasa</li><li>Laudos técnicos</li></ul>
+</div></section>
+
+<section class="sv li" id="servicos"><div class="wrap">
+  <h2>Três áreas que trabalham juntas</h2>
+  <div class="sv__r">
+    <div><h3>Arquitetura</h3><p>Projetos residenciais, comerciais e industriais. Em interiores, layout, marcenaria, materiais e iluminação.</p></div>
+    <div><h3>Engenharia</h3><p>Estudo de viabilidade, orçamento e cronograma. Modelagem 3D e BIM para achar os conflitos antes da obra.</p></div>
+    <div><h3>Construção</h3><p>Execução com acompanhamento técnico, do alicerce ao acabamento.</p></div>
+  </div>
+  <ol class="st"><li><h3>Entender</h3><p>Ouvimos o que você precisa, vemos o imóvel e estudamos se o projeto é viável.</p></li><li><h3>Projetar</h3><p>Da primeira ideia ao projeto executivo, com imagens em 3D.</p></li><li><h3>Planejar</h3><p>Aprovações, orçamento, cronograma e etapas da obra.</p></li><li><h3>Construir</h3><p>Gestão e execução, até a entrega.</p></li></ol>
+</div></section>
+
+<section class="td"><div class="wrap td__g">
+  <div><h2>Veja o ambiente pronto antes da obra</h2><p class="lead">Com o projeto em 3D, você confere a luz, a marcenaria e a circulação. Se algo não agradar, a mudança é feita no desenho.</p><a class="ul" href="https://wa.me/5519991723324?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Rosolen.%20Quero%20ver%20como%20fica%20o%20projeto%20em%203D." target="_blank" rel="noopener">Perguntar sobre o projeto em 3D</a></div>
+  <div class="mq" id="mq" aria-label="Imagens de projetos da Rosolen">
+    <div><img src="https://wsrv.nl/?url=rosolen.eng.br/assets/residencia-sr-3-CAv_F2QB.jpg&w=560&output=webp&q=62" width="560" height="560" loading="lazy" alt="Sala da Residência SR vista do jantar"><img src="https://wsrv.nl/?url=rosolen.eng.br/assets/apto-cn-ecoflora-3-DtWCQCAZ.jpg&w=560&output=webp&q=62" width="560" height="560" loading="lazy" alt="Sala do Apartamento CN com painel ripado e jardim vertical"><img src="https://wsrv.nl/?url=rosolen.eng.br/assets/clinica-vittalle-3-DLp3Q79y.jpg&w=560&output=webp&q=62" width="560" height="560" loading="lazy" alt="Sala de pilates da Clínica Vittalle"></div>
+    <div><img src="https://wsrv.nl/?url=rosolen.eng.br/assets/residencia-jv-3-BxjTzPh_.jpg&w=560&output=webp&q=62" width="560" height="560" loading="lazy" alt="Sala de jantar da Residência JV com lustres circulares"><img src="https://wsrv.nl/?url=rosolen.eng.br/assets/clinica-jd-londres-4-YfeGnHGe.jpg&w=560&output=webp&q=62" width="560" height="560" loading="lazy" alt="Divisória de madeira vazada na Clínica Multidisciplinar"><img src="https://wsrv.nl/?url=rosolen.eng.br/assets/residencia-sr-2-BBtiI6lO.jpg&w=560&output=webp&q=62" width="560" height="560" loading="lazy" alt="Sala de estar da Residência SR com painel de madeira"></div>
+  </div>
+</div></section>
+
+<section class="es li" id="escritorio"><div class="wrap">
+  <div class="es__g">
+    <div><h2>Mais de 30 anos em Campinas</h2><p class="lead">Arquitetos, engenheiro e gestão financeira olham para o mesmo projeto desde o estudo de viabilidade. Assim, o desenho já nasce cabendo no terreno e no orçamento.</p></div>
+    <dl><div><dt>Mateus Rosolen</dt><dd>Arquiteto e urbanista</dd></div><div><dt>Mariana Rosolen</dt><dd>Arquiteta e urbanista</dd></div><div><dt>Rafael Rossi</dt><dd>Arquiteto</dd></div><div><dt>Eric Picoli</dt><dd>Engenheiro civil</dd></div><div><dt>Artur Rosolen</dt><dd>Economista</dd></div><div><dt>Miriam Rosolen</dt><dd>Administrativo</dd></div></dl>
+  </div>
+  <div class="es__q"><blockquote>“Excelente engenheiro, ótima equipe! Recomendo!!”<cite>Marcio Henrique, no Google</cite></blockquote><blockquote>“Muito prestativos e sempre esclarecendo as dúvidas.”<cite>Alessandra Fortunato, no Google</cite></blockquote></div>
+</div></section>
+
+<section class="fq li" id="duvidas"><div class="wrap fq__g">
+  <h2>Dúvidas comuns</h2>
+  <div>
+    <details open><summary>Posso contratar só o projeto?</summary><p>Pode. O projeto, a regularização e a obra podem ser contratados separados ou juntos.</p></details>
+    <details><summary>O que mando na primeira mensagem?</summary><p>O endereço ou bairro do imóvel, o que você quer fazer e, se tiver, a planta e algumas fotos.</p></details>
+    <details><summary>Vocês fazem projeto comercial e industrial?</summary><p>Sim. Escritórios, clínicas, lojas, galpões e plantas industriais, além de casas e apartamentos.</p></details>
+    <details><summary>Atendem fora de Campinas?</summary><p>Sim. Há projetos em Paulínia nesta página. Para outras cidades, mande o endereço e a equipe confirma.</p></details>
+  </div>
+</div></section>
+
+<section class="ct" id="contato"><div class="wrap ct__g">
+  <div><h2>Conte o que você quer construir, reformar ou regularizar</h2>
+    <dl><div><dt>WhatsApp</dt><dd><a href="https://wa.me/5519991723324?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Rosolen.%20Quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">(19) 99172-3324</a></dd></div><div><dt>Telefone</dt><dd><a href="tel:+551932691420">(19) 3269-1420</a></dd></div><div><dt>E-mail</dt><dd><a href="mailto:rosolen@rosolen.eng.br">rosolen@rosolen.eng.br</a></dd></div><div><dt>Instagram</dt><dd><a href="https://www.instagram.com/rosolen.arquitetura" target="_blank" rel="noopener">@rosolen.arquitetura</a></dd></div><div class="w"><dt>Escritório</dt><dd>Rua Domício Pacheco e Silva, 1335<br>Campinas/SP, 13060-190<a href="https://www.google.com/maps/search/?api=1&query=Rua%20Dom%C3%ADcio%20Pacheco%20e%20Silva%2C%201335%2C%20Campinas" target="_blank" rel="noopener">Como chegar</a></dd></div></dl></div>
+  <form id="form">
+    <label>Seu nome<input name="nome" required autocomplete="name"></label>
+    <label>Do que você precisa?<select name="tipo"><option>Projeto residencial</option><option>Projeto comercial</option><option>Projeto industrial</option><option>Interiores</option><option>Regularização de imóvel</option><option>Execução de obra</option></select></label>
+    <label>Conte um pouco<textarea name="msg"></textarea></label>
+    <button class="btn" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Enviar pelo WhatsApp</button>
+  </form>
+</div></section>
+</main>
+
+<footer class="ft"><div class="wrap">
+  <svg viewBox="0 0 390 520" role="img" aria-label="Rosolen" fill="none"><rect x="3" y="3" width="384" height="514" stroke="#d2a355" stroke-width="3"/><svg x="38" y="42" width="202" height="90" viewBox="0 0 202 90"><use href="#lg" width="810" height="90"/></svg><svg x="38" y="212" width="196" height="90" viewBox="247 0 196 90"><use href="#lg" width="810" height="90"/></svg><svg x="38" y="382" width="318" height="90" viewBox="490 0 318 90"><use href="#lg" width="810" height="90"/></svg></svg>
+  <p>© 2026 Rosolen Arquitetura, Engenharia e Construções<br>CNPJ 47.033.219/0001-50</p><a class="ul" href="#topo">Voltar ao topo</a></div></footer>
+
+<dialog id="dg" aria-labelledby="dt"><div class="dg"><img id="di" src="data:," alt="" width="1100" height="1100"><div><button id="fx">Fechar</button><h2 id="dt"></h2><p id="dl"></p><p id="dx"></p><a class="ul" id="dw" target="_blank" rel="noopener">Quero algo assim</a><div class="row"><button id="pv" aria-label="Imagem anterior">←</button><button id="nx" aria-label="Próxima imagem">→</button><span id="dn" aria-live="polite"></span></div></div></div></dialog>
+
+<a class="wa" href="https://wa.me/5519991723324?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Rosolen." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
+
+<script>
+/* projetos: nome, lugar, tipo, texto, imagens (a primeira é a capa) */
+var P=[
+['Residência SR','Condomínio Serena, Campinas','Estar e jantar integrados, com iluminação linear embutida e marcenaria sob medida.',['residencia-sr-1-DC8n_hKM','residencia-sr-2-BBtiI6lO','residencia-sr-3-CAv_F2QB'],'Sala ampla com sofás cinza e luz embutida no teto'],
+['Residência JV','Campinas','Pé-direito generoso, painel de TV em pedra e madeira ripada e luz quente em todo o ambiente.',['residencia-jv-1-D6rPvH76','residencia-jv-2-B7Uad60T','residencia-jv-3-BxjTzPh_'],'Sala clara com sofá bege, espelho orgânico e jantar ao fundo'],
+['Clínica Multidisciplinar','Jardim Londres, Campinas','Um galpão comercial virou clínica: salas claras, circulação ampla e acabamento fácil de manter.',['clinica-jd-londres-5-vhSw7vQG','clinica-jd-londres-3-DscQE6aF','clinica-jd-londres-1-C7CPc68A','clinica-jd-londres-4-YfeGnHGe','clinica-jd-londres-2-DMd0WPR-'],'Recepção de clínica com balcão de madeira e parede verde'],
+['Apartamento CN','Condomínio Eco Flora, Paulínia','Estar, jantar e espaço do café no mesmo ambiente, com marcenaria azul-profundo.',['apto-cn-ecoflora-1-CY0scn3x','apto-cn-ecoflora-2-CkBh7NoU','apto-cn-ecoflora-3-DtWCQCAZ','apto-cn-ecoflora-4-B61o6Bvz'],'Mesa de jantar de vidro com lustre e marcenaria azul'],
+['Clínica Vittalle','Paulínia','Consultórios acolhedores, recepção em mármore e dourado e uma sala de pilates integrada.',['clinica-vittalle-2-D6HP2eUZ','clinica-vittalle-1-Be7D96q_','clinica-vittalle-3-DLp3Q79y'],'Recepção em mármore com poltronas azuis'],
+['Escritório JR','Campinas','Painel de madeira ripada, luz de destaque e estações de trabalho junto da sala de reunião.',['escritorio-jr-1-COzKFnEl','escritorio-jr-2-B0xSna1I','escritorio-jr-3-dIq8P7CU'],'Escritório com mesa branca, painel de madeira e luminária linear']];
+(function(){
+  try{var d=document.querySelector('meta[name="arqhunter-criado"]');if(d&&(Date.now()-new Date(d.content))/864e5>7){document.body.innerHTML='<div style="min-height:100vh;display:grid;place-items:center;text-align:center;padding:40px"><div><h1 style="font-size:2rem">Prévia expirada</h1><p style="margin-top:12px">Esta demonstração ficou disponível por 7 dias. Fale com a gente para reativar.</p></div></div>';return}}catch(e){}
+  var $=function(i){return document.getElementById(i)},W='https://wa.me/5519991723324?text=',Z='Olá! Vim pelo site da Rosolen. ';
+  function u(n,w){return 'https://wsrv.nl/?url=rosolen.eng.br/assets/'+n+'.jpg&w='+w+'&output=webp&q=66'}
+  var nav=$('nav'),b=$('burger');
+  function solid(){nav.classList.toggle('solid',scrollY>60)}addEventListener('scroll',solid,{passive:true});solid();
+  function menu(o){nav.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')}
+  b.addEventListener('click',function(){menu(!nav.classList.contains('open'))});
+  nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu(false)})});
+
+  /* abertura: começa no desenho e revela o ambiente; o botão volta quando quiser */
+  var sb=$('sw').children,mexeu=false;
+  function ver(p){$('hero').classList.toggle('pronto',p);sb[0].setAttribute('aria-pressed',!p);sb[1].setAttribute('aria-pressed',p)}
+  [0,1].forEach(function(i){sb[i].addEventListener('click',function(){mexeu=true;ver(!!i)})});
+  addEventListener('load',function(){setTimeout(function(){if(!mexeu)ver(true)},1300)});
+
+  /* projetos */
+  $('ix').innerHTML=P.map(function(p,i){return '<li><a href="#p'+i+'">'+p[0]+'<span>'+p[1].split(', ').pop()+'</span></a></li>'}).join('');
+  $('cards').innerHTML=P.map(function(p,i){return '<button class="card" id="p'+i+'"><span><img src="'+u(p[3][0],900)+'" width="900" height="'+(i==5?1125:900)+'" loading="lazy" alt="'+p[4]+'"></span><h3>'+p[0]+'</h3><p>'+p[1]+'<u>'+p[3].length+' imagens</u></p></button>'}).join('');
+  var ix=$('ix').querySelectorAll('a'),c=0,k=0,dg=$('dg');
+  function mostra(){var p=P[c],n=p[3].length;$('di').src=u(p[3][k],1100);$('di').alt=p[0]+', imagem '+(k+1);$('dt').textContent=p[0];$('dl').textContent=p[1];$('dx').textContent=p[2];$('dn').textContent=(k+1)+' de '+n;$('dw').href=W+encodeURIComponent(Z+'Gostei do projeto '+p[0]+' e quero algo assim.')}
+  function anda(s){var n=P[c][3].length;k=(k+s+n)%n;mostra()}
+  document.querySelectorAll('.card').forEach(function(e,i){
+    e.addEventListener('click',function(){c=i;k=0;mostra();dg.showModal()});
+    new IntersectionObserver(function(s){if(s[0].isIntersecting)ix.forEach(function(a,j){a.classList.toggle('on',j===i)})},{rootMargin:'-45% 0px -45% 0px'}).observe(e)});
+  $('pv').addEventListener('click',function(){anda(-1)});$('nx').addEventListener('click',function(){anda(1)});
+  $('fx').addEventListener('click',function(){dg.close()});
+  dg.addEventListener('click',function(e){if(e.target===dg)dg.close()});
+  dg.addEventListener('keydown',function(e){if(e.key==='ArrowRight')anda(1);if(e.key==='ArrowLeft')anda(-1)});
+
+  /* galeria em movimento: duplica as imagens para o laço não ter emenda */
+  document.querySelectorAll('#mq>div').forEach(function(m){[].slice.call(m.children).forEach(function(i){var n=i.cloneNode();n.alt='';m.appendChild(n)})});
+
+  $('form').addEventListener('submit',function(e){e.preventDefault();var f=e.target.elements;
+    window.open(W+encodeURIComponent('Olá! Sou '+f.nome.value+' e vim pelo site da Rosolen. Preciso de: '+f.tipo.value+'.'+(f.msg.value?' '+f.msg.value:'')),'_blank','noopener')});
+})();
+</script>
+<script data-skadi-pv>(function(){try{var s=(location.pathname.match(/\/p\/([a-z0-9-]+)/)||[])[1];if(!s||/bot|crawl|spider|lighthouse|headless|pagespeed/i.test(navigator.userAgent))return;for(var i=0;i<localStorage.length;i++){if(/^sb-.*-auth-token$/.test(localStorage.key(i)||""))return}var k="skpv_"+s;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");var b=JSON.stringify({s:s});if(navigator.sendBeacon)navigator.sendBeacon("/api/pv",new Blob([b],{type:"application/json"}));else fetch("/api/pv",{method:"POST",headers:{"Content-Type":"application/json"},body:b,keepalive:true})}catch(e){}})();</script>
+</body>
+</html>
