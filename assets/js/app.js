@@ -661,6 +661,7 @@ function buildClaudePrompt(p) {
    mais combinam com o tipo de negócio, e o Claude escolhe olhando o site atual. */
 const TEMPLATES = [
   { slug: "arquitetura-traco",   nome: "Traço",             tags: "arquitet constru engenh alto padrão casa", desc: "arquitetura e construção de casas, escuro e sofisticado, abertura que vira do croqui pra foto, galeria em movimento" },
+  { slug: "arquitetura-varanda", nome: "Varanda",           tags: "arquitet engenh interior design casa", desc: "arquitetura, interiores e obra, claro e editorial, abertura que troca de projeto, projetos em degraus, casa de dia e à noite" },
   { slug: "arquitetura-aurora",  nome: "Aurora",            tags: "arquitet alto padrão",     desc: "arquitetura de alto padrão, cards arredondados, carrossel de projetos, moderno" },
   { slug: "interiores-atrio",    nome: "Átrio",             tags: "interior design reforma",  desc: "interiores e reforma, quente e editorial, títulos fortes, portfólio grande" },
   { slug: "interiores-oliva",    nome: "Oliva",             tags: "interior móve mobili marcenar", desc: "interiores e mobiliário autoral, verde-oliva, serifa elegante" },
