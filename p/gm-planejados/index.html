@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4efe6">
+<title>GM Planejados | Móveis Sob Medida em Campinas</title>
+<meta name="description" content="Móveis planejados sob medida em Campinas. Conheça o trabalho da GM Planejados em cozinhas, quartos e salas e converse sobre seu orçamento.">
+<link rel="preconnect" href="https://lh3.googleusercontent.com">
+<style>
+:root {
+  color-scheme:light;
+  --paper:#f4efe6;
+  --light:#fffaf2;
+  --ink:#24201b;
+  --muted:#5d5348;
+  --line:#d5c8b6;
+  --wood:#e4cba8;
+  --dark:#30271f;
+  --display:"Arial Narrow","Aptos Narrow",Arial,sans-serif;
+}
+*,*::before,*::after { box-sizing:border-box; }
+body { margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif; }
+h1,h2,h3,p,figure { margin:0; }
+h1,h2,h3 { font-family:var(--display);line-height:1.04; }
+h1,h2 { text-wrap:balance;letter-spacing:-.055em; }
+h1 { font-size:clamp(3.25rem,7.3vw,7.2rem);font-weight:900;text-transform:uppercase; }
+h2 { font-size:clamp(2.45rem,5.3vw,5rem);font-weight:800; }
+h3 { font-size:1.35rem; }
+a { color:inherit; }
+a:hover { color:#80512f; }
+:focus-visible { outline:3px solid #a35e2c;outline-offset:4px; }
+img { display:block;width:100%;height:auto; }
+.wrap { width:min(74rem,100% - 2.5rem);margin-inline:auto; }
+section[id],main[id] { scroll-margin-top:5rem; }
+.skip { position:fixed;z-index:9;top:.5rem;left:.5rem;padding:.6rem;background:var(--light);transform:translateY(-180%); }
+.skip:focus { transform:none; }
+header { position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line); }
+.bar { min-height:4.55rem;display:flex;align-items:center;justify-content:space-between;gap:1rem; }
+.brand { display:inline-flex;align-items:baseline;gap:.35rem;text-decoration:none;font-weight:790;white-space:nowrap; }
+.brand strong { font:900 1.8rem/1 var(--display);letter-spacing:-.075em; }
+.brand span { font-size:.85rem; }
+.desktop,.header-action { display:none; }
+.menu { position:relative; }
+.menu summary { list-style:none;cursor:pointer;border:1px solid var(--line);padding:.56rem .85rem; }
+.menu summary::-webkit-details-marker { display:none; }
+.menu nav { position:absolute;right:0;top:calc(100% + .5rem);min-width:13rem;background:var(--light);border:1px solid var(--line);padding:.45rem; }
+.menu a,.desktop a { display:block;padding:.55rem .75rem;text-decoration:none; }
+.hero { display:grid;gap:1.9rem;padding-block:clamp(2.8rem,6vw,6rem) 2rem; }
+.label { color:#744a32;text-transform:uppercase;font-size:.76rem;letter-spacing:.13em;font-weight:750;margin-bottom:.85rem; }
+.hero h1 strong { display:block;font-weight:inherit;color:#744a32; }
+.hero p:not(.label) { max-width:41ch;color:var(--muted);margin-top:1.2rem;font-size:1.08rem; }
+.actions { display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.5rem; }
+.button { display:inline-flex;justify-content:center;align-items:center;min-height:3rem;padding:.63rem 1rem;background:var(--wood);color:var(--ink);font-weight:730;text-decoration:none;border:1px solid transparent; }
+.button:hover { background:#dabc95;color:var(--ink); }
+.button.secondary { background:transparent;border-color:#9c8974; }
+.button.secondary:hover { background:var(--light); }
+.hero figure { margin:0; }
+.hero img { aspect-ratio:5/4;object-fit:cover;object-position:center 47%;background:#c9b6a0; }
+figcaption { margin-top:.5rem;color:var(--muted);font-size:.85rem; }
+.proof { background:var(--wood); }
+.proof .wrap { display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.4rem 1.1rem;padding-block:1rem; }
+.more { text-underline-offset:.22em;font-weight:650; }
+.block { padding-block:clamp(3.25rem,8vw,7rem); }
+.split,.services-grid,.project-grid { display:grid;gap:1.4rem; }
+.copy,.services-grid p,.process p,.faq p,.contact address p { color:var(--muted); }
+.copy { margin-top:.75rem;max-width:54ch; }
+.services { border-top:1px solid var(--line); }
+.head { margin-bottom:1.6rem; }
+.services-grid article { padding:1.4rem;background:var(--light);border-top:2px solid #b68356; }
+.services-grid p { margin-top:.55rem; }
+.gallery { background:var(--dark);color:var(--light); }
+.gallery .label { color:#e8c49e; }
+.gallery a:hover { color:#f8d9ba; }
+.gallery figcaption { color:#eddfd1;font-size:.95rem; }
+.project-grid img { aspect-ratio:5/4;object-fit:cover;background:#5f4b3a; }
+.gallery .more { display:inline-block;margin-top:1.45rem; }
+.process ol { padding-left:1.4rem;margin:0; }
+.process li { padding:1rem 0 1rem .45rem;border-top:1px solid var(--line); }
+.process li::marker { color:#79492c;font-weight:780; }
+.process p { margin-top:.35rem; }
+.faq details { padding:.9rem 0;border-bottom:1px solid var(--line); }
+.faq summary { cursor:pointer;font-weight:680; }
+.faq p { margin:.55rem 0 0 .9rem;max-width:58ch; }
+.contact { background:#e9ddcc; }
+.contact address { font-style:normal; }
+.contact address p { margin:.55rem 0; }
+.contact address a { display:inline-block;margin:.25rem 0; }
+footer .wrap { display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;padding:2rem 0 4rem; }
+.float { position:fixed;z-index:4;right:1rem;bottom:1rem;width:3rem;height:3rem;border-radius:50%;display:grid;place-items:center;background:#1c6949;color:white;box-shadow:0 3px 12px #0004; }
+.float:hover { background:#15543a;color:white; }
+.float svg { width:1.4rem;height:1.4rem; }
+@media(min-width:48rem) {
+  .wrap { width:min(74rem,100% - 5rem); }
+  .menu { display:none; }
+  .desktop { display:flex;gap:.6rem; }
+  .header-action { display:inline-flex; }
+  .hero { grid-template-columns:.88fr 1.12fr;align-items:center;gap:clamp(2.1rem,5vw,5rem); }
+  .hero img { aspect-ratio:1.22; }
+  .split { grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem); }
+  .services-grid,.project-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .proof .wrap { padding-right:3rem; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#inicio">Ir para o conteúdo</a>
+<header><div class="wrap bar">
+<a class="brand" href="#inicio"><strong>GM</strong><span>Planejados</span></a>
+<nav class="desktop" aria-label="Menu principal"><a href="#sobre">Sobre</a><a href="#servicos">Ambientes</a><a href="#projetos">Projetos</a><a href="#processo">Como funciona</a></nav>
+<a class="button header-action" href="https://wa.me/5519988173595?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20GM%20Planejados%20e%20gostaria%20de%20conversar%20sobre%20m%C3%B3veis%20sob%20medida.">Pedir orçamento ↗</a>
+<details class="menu"><summary>Menu</summary><nav aria-label="Menu principal"><a href="#sobre">Sobre</a><a href="#servicos">Ambientes</a><a href="#projetos">Projetos</a><a href="#processo">Como funciona</a></nav></details>
+</div></header>
+<main id="inicio">
+<section class="hero wrap" aria-labelledby="titulo">
+<div><p class="label">Móveis planejados · Campinas</p><h1 id="titulo">Móveis para <strong>o seu espaço.</strong></h1>
+<p>Cozinhas, quartos e salas com marcenaria sob medida para aproveitar melhor cada ambiente.</p>
+<div class="actions"><a class="button" href="https://wa.me/5519988173595?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20GM%20Planejados%20e%20gostaria%20de%20conversar%20sobre%20m%C3%B3veis%20sob%20medida.">Pedir orçamento ↗</a><a class="button secondary" href="#projetos">Ver ambientes ↓</a></div></div>
+<figure><picture><source media="(max-width:767px)" srcset="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5FwGU5FgR5dgEC0bGMx6xoA9CDQLLT3aEmXhg7aGaPgYUGua8LX_ImGGnv42AnxdzkH59mede2Ts-JZcQIaknqCkDv962P7w5AXS_Yym03ZfuDOrcFe3vuXnfJIzPFIYOK2kRVkA=w650-h365-k-no-rw"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5FwGU5FgR5dgEC0bGMx6xoA9CDQLLT3aEmXhg7aGaPgYUGua8LX_ImGGnv42AnxdzkH59mede2Ts-JZcQIaknqCkDv962P7w5AXS_Yym03ZfuDOrcFe3vuXnfJIzPFIYOK2kRVkA=w1000-h562-k-no-rw" width="1000" height="562" alt="Cozinha com armários claros, nicho em madeira e bancada de pedra" fetchpriority="high"></picture><figcaption>Cozinha planejada · Foto de Luciane Costante no Google Maps</figcaption></figure>
+</section>
+<section class="proof" aria-label="Avaliações no Google"><div class="wrap"><span><strong>4,0 de 5</strong> no Google · 4 avaliações</span><a class="more" href="https://maps.google.com/?cid=12963417061151884574">Ver avaliações ↗</a></div></section>
+<section class="block wrap split" id="sobre">
+<div><p class="label">Sobre a GM</p><h2>Marcenaria sob medida em Campinas.</h2></div>
+<p class="copy">A GM Planejados fabrica móveis e apresenta propostas em 3D. Na conversa com a equipe, você pode levar as medidas do espaço e as referências de materiais e acabamentos para o projeto.</p>
+</section>
+<section class="services block" id="servicos"><div class="wrap">
+<div class="head"><p class="label">Ambientes</p><h2>O que você quer planejar?</h2></div>
+<div class="services-grid">
+<article><h3>Cozinhas</h3><p>Armários, gavetas e nichos para organizar os utensílios e aproveitar as áreas ao redor da bancada.</p></article>
+<article><h3>Quartos</h3><p>Guarda-roupas e painéis pensados para guardar o que você usa sem comprometer a circulação.</p></article>
+<article><h3>Salas</h3><p>Painéis, racks e móveis de apoio que se encaixam no espaço e nos usos da sala.</p></article>
+</div>
+</div></section>
+<section class="gallery block" id="projetos"><div class="wrap">
+<div class="head"><p class="label">Portfólio</p><h2>Veja os móveis nos ambientes.</h2></div>
+<div class="project-grid">
+<figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7dV5bvG0qwrVlu-mgmO_oqhVqqxxuBRSFzkNdsVSGQgb8Lxmm2m4NU_QvrurbNOQ2VW5O1r515pK6FA8wTGkrlkap0aBRdPoyEXT1xPKEpCB8NwzsU0w5HWpoem4U3tpYobTzDDXFR6pzY=w420-h910-k-no-rw" width="420" height="910" alt="Armários de cozinha em cinza com iluminação na bancada" loading="lazy" decoding="async"><figcaption>Cozinha · Armários e bancada</figcaption></figure>
+<figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6T0U28FpMCdXb60I5VPAtfSsLzJq8HT6sXvvGVrrbiZ0i6v4EBUwehQm6TtTHAro-x5vXHY4UajThog6VJdbcBRz10OHhZZDCAs_qIFvuGMTSovFBCPjBM-sg-Ncx2_Qq5JFt7pv78sTQZ=w610-h275-k-no-rw" width="610" height="275" alt="Painel em madeira, móvel suspenso e armário cinza ao lado" loading="lazy" decoding="async"><figcaption>Painel e móvel suspenso</figcaption></figure>
+<figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb59XdUY2WrJzD_Ik8vKGJv8zMpggHAqzobq2csaFzqCuZSSerq1Dj5eK60wwA2nyu64TMqGRzz4dItolDfGbrXNOv8_RbllM_yecrM-ogueB4F6wgN8-nE6mFqUGR5uJMdqcPOy0Q=w640-h480-k-no-rw" width="640" height="480" alt="Quarto com iluminação indireta junto à cabeceira" loading="lazy" decoding="async"><figcaption>Quarto · Cabeceira</figcaption></figure>
+</div>
+<a class="more" href="https://maps.google.com/?cid=12963417061151884574">Mais fotos no perfil da GM Planejados ↗</a>
+</div></section>
+<section class="process block wrap split" id="processo">
+<div><p class="label">Como começar</p><h2>Da medida ao projeto.</h2></div>
+<ol><li><h3>Mostre o ambiente</h3><p>Envie fotos e medidas aproximadas para explicar onde os móveis vão ficar.</p></li>
+<li><h3>Conte o que precisa guardar</h3><p>Compartilhe suas prioridades, os acabamentos de que gosta e as referências que tiver.</p></li>
+<li><h3>Converse sobre o projeto e o orçamento</h3><p>Alinhe com a GM o escopo, a proposta em 3D e os próximos passos.</p></li></ol>
+</section>
+<section class="faq block wrap split" aria-labelledby="duvidas">
+<div><p class="label">Perguntas frequentes</p><h2 id="duvidas">Antes de pedir o orçamento.</h2></div>
+<div>
+<details><summary>Preciso ter as medidas exatas?</summary><p>Para começar, mande as medidas aproximadas e fotos. A equipe pode orientar sobre a conferência das medidas para o projeto.</p></details>
+<details><summary>Posso enviar uma referência de acabamento?</summary><p>Sim. Envie as imagens que você tem em mente para conversar sobre opções e compatibilidade com o ambiente.</p></details>
+<details><summary>Onde fica a GM Planejados?</summary><p>Na Rua Romeu Micheloni, 85, antiga Rua 22, no Residencial Novo Mundo, em Campinas.</p></details>
+</div></section>
+<section class="contact block" id="contato"><div class="wrap split">
+<div><p class="label">Contato</p><h2>Vamos planejar seu ambiente?</h2><div class="actions"><a class="button" href="https://wa.me/5519988173595?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20GM%20Planejados%20e%20gostaria%20de%20conversar%20sobre%20m%C3%B3veis%20sob%20medida.">Chamar no WhatsApp ↗</a></div></div>
+<address><strong>GM Planejados</strong><p>Rua Romeu Micheloni, 85 · antiga Rua 22<br>Residencial Novo Mundo · Campinas, SP · 13058-303</p><a href="tel:+5519988173595">(19) 98817-3595</a><br><a class="more" href="https://maps.google.com/?cid=12963417061151884574">Abrir no Google Maps ↗</a></address>
+</div></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#inicio"><strong>GM</strong><span>Planejados</span></a><a class="more" href="#inicio">Voltar ao início ↑</a></div></footer>
+<a class="float" href="https://wa.me/5519988173595?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20GM%20Planejados%20e%20gostaria%20de%20conversar%20sobre%20m%C3%B3veis%20sob%20medida." aria-label="Conversar com a GM Planejados no WhatsApp">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.5l-4.4 1.2 1.2-4.3a8.5 8.5 0 1 1 15.8-4.4Z"/><path fill="currentColor" stroke="none" d="M8.1 7.3c.5-.3 1.1-.2 1.4.5l.8 1.8c.1.4-.1.7-.7 1.4.5 1.2 1.7 2.4 3.1 3 .5-.6.8-1.1 1.2-1l1.9.9c.6.3.5 1 .2 1.5-.5.7-1.6 1-2.6.7-2.9-.8-5.4-3-6.4-5.8-.4-1.2-.1-2.3 1.1-3Z"/></svg>
+</a>
+<script>
+const menu = document.querySelector('.menu');
+menu.addEventListener('click', event => {
+  if (event.target.closest('a')) menu.open = false;
+});
+menu.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.open) {
+    menu.open = false;
+    menu.querySelector('summary').focus();
+  }
+});
+</script>
+<script data-skadi-pv>(function(){try{var s=(location.pathname.match(/\/p\/([a-z0-9-]+)/)||[])[1];if(!s||/bot|crawl|spider|lighthouse|headless|pagespeed/i.test(navigator.userAgent))return;for(var i=0;i<localStorage.length;i++){if(/^sb-.*-auth-token$/.test(localStorage.key(i)||""))return}var k="skpv_"+s;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");var b=JSON.stringify({s:s});if(navigator.sendBeacon)navigator.sendBeacon("/api/pv",new Blob([b],{type:"application/json"}));else fetch("/api/pv",{method:"POST",headers:{"Content-Type":"application/json"},body:b,keepalive:true})}catch(e){}})();</script>
+</body>
+</html>
